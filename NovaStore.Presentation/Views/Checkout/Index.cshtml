@@ -1,3 +1,184 @@
 @model CheckoutInput
-@{ViewData["Title"]="Checkout";var lines=(List<CartDisplay>)ViewBag.Lines;var sub=lines.Sum(x=>x.Total);}
-<section class="page-banner"><div class="container"><div class="eyebrow">ALMOST THERE</div><h1>Make it <em>yours.</em></h1><p>Just a few details and you're all set.</p></div></section><div class="container checkout-layout"><form asp-action="Index" method="post" class="checkout-form"><h2>Shipping information</h2><div asp-validation-summary="All" class="validation"></div><div class="form-grid"><label>Full name<input asp-for="FullName" placeholder="Your full name" required/></label><label>Email address<input asp-for="Email" type="email" placeholder="you@example.com" required/></label><label>Phone number<input asp-for="Phone" placeholder="Your phone number" required/></label><label>City<input asp-for="City" placeholder="Your city" required/></label><label class="wide">Delivery address<input asp-for="Address" placeholder="Street, building, apartment" required/></label><label class="wide">Order notes (optional)<textarea asp-for="Notes" rows="4" placeholder="Anything we should know?"></textarea></label></div><div class="payment-notice">✧ <div><b>Cash on delivery — demo mode</b><p>This sample storefront does not charge cards or process real payments.</p></div></div><button class="btn btn-dark full">Place order ↗</button></form><aside class="summary"><h3>Your order</h3>@foreach(var item in lines){<div class="checkout-line"><img src="@item.Product.Image" alt=""/><span>@item.Product.Name <small>Qty: @item.Quantity</small></span><b>$@item.Total.ToString("0.00")</b></div>}<div><span>Subtotal</span><b>$@sub.ToString("0.00")</b></div><div><span>Shipping</span><b>@(sub>=200?"FREE":"$15.00")</b></div><div class="summary-total"><span>Total</span><b>$@((sub+(sub>=200?0:15)).ToString("0.00"))</b></div></aside></div>
+@{
+    ViewData["Title"] = "Checkout";
+    var lines = (List<CartDisplay>)ViewBag.Lines;
+    var sub = lines.Sum(x => x.Total);
+}
+<section class="page-banner">
+    <div class="container">
+        <div class="eyebrow">ALMOST THERE</div>
+        <h1>Make it <em>yours.</em></h1>
+        <p>Just a few details and you're all set.</p>
+    </div>
+</section>
+<div class="container checkout-layout">
+
+    <form asp-action="Index" method="post" class="checkout-form">
+
+        <h2>Shipping information</h2>
+
+        <div asp-validation-summary="All" class="validation"></div>
+
+        <div class="form-grid">
+
+            <label>
+                Full name
+                <input asp-for="FullName" placeholder="Your full name" />
+            </label>
+
+            <label>
+                Email address
+                <input asp-for="Email" type="email" placeholder="you@example.com" />
+            </label>
+
+            <label>
+                Phone number
+                <input asp-for="Phone" placeholder="Your phone number" />
+            </label>
+
+            <label>
+                City
+                <input asp-for="City" placeholder="Your city" />
+            </label>
+
+            <label class="wide">
+                Delivery address
+                <input asp-for="Address" placeholder="Street, building, apartment" />
+            </label>
+
+            <label class="wide">
+                Order notes (optional)
+                <textarea asp-for="Notes" rows="4"
+                          placeholder="Anything we should know?"></textarea>
+            </label>
+
+        </div>
+
+        <h2>Payment method</h2>
+
+        <label class="wide">
+            Choose payment method
+            <select asp-for="PaymentMethod" id="paymentMethod">
+                <option value="Cash">Cash on delivery</option>
+                <option value="Card">Credit / Debit Card (Demo)</option>
+                <option value="Wallet">Mobile Wallet (Demo)</option>
+            </select>
+        </label>
+
+        <div id="cardFields" class="form-grid" style="display:none;">
+
+            <label class="wide">
+                Cardholder name
+                <input asp-for="CardholderName" placeholder="Name on card" />
+            </label>
+
+            <label class="wide">
+                Card number (Demo only)
+                <input asp-for="CardNumber" placeholder="Demo card number"
+                       inputmode="numeric" />
+            </label>
+
+            <label>
+                Expiry month
+                <input asp-for="ExpiryMonth" placeholder="MM" maxlength="2" />
+            </label>
+
+            <label>
+                Expiry year
+                <input asp-for="ExpiryYear" placeholder="YY" maxlength="2" />
+            </label>
+
+            <label>
+                CVV (Demo only)
+                <input asp-for="CVV" placeholder="CVV" maxlength="4" />
+            </label>
+
+        </div>
+
+        <div id="walletFields" class="form-grid" style="display:none;">
+
+            <label class="wide">
+                Wallet provider
+                <select asp-for="WalletProvider">
+                    <option value="">Choose wallet</option>
+                    <option value="Vodafone Cash">Vodafone Cash</option>
+                    <option value="Orange Cash">Orange Cash</option>
+                    <option value="Etisalat Cash">Etisalat Cash</option>
+                    <option value="WE Pay">WE Pay</option>
+                </select>
+            </label>
+
+            <label class="wide">
+                Wallet phone number
+                <input asp-for="WalletPhone" placeholder="01xxxxxxxxx" />
+            </label>
+
+        </div>
+
+        <div class="payment-notice">
+            ✧
+            <div>
+                <b>Demo payment mode</b>
+                <p>This sample store does not process real payments.</p>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-dark full">
+            Place order ↗
+        </button>
+
+    </form>
+
+    <aside class="summary">
+
+        <h3>Your order</h3>
+
+        @foreach (var item in lines)
+        {
+            <div class="checkout-line">
+                <img src="@item.Product.Image" alt="" />
+
+                <span>
+                    @item.Product.Name
+                    <small>Qty: @item.Quantity</small>
+                </span>
+
+                <b>$@item.Total.ToString("0.00")</b>
+            </div>
+        }
+
+        <div>
+            <span>Subtotal</span>
+            <b>$@sub.ToString("0.00")</b>
+        </div>
+
+        <div>
+            <span>Shipping</span>
+            <b>@(sub >= 200 ? "FREE" : "$15.00")</b>
+        </div>
+
+        <div class="summary-total">
+            <span>Total</span>
+            <b>$@((sub + (sub >= 200 ? 0 : 15)).ToString("0.00"))</b>
+        </div>
+
+    </aside>
+
+</div>
+
+<script>
+    const paymentMethod = document.getElementById("paymentMethod");
+    const cardFields = document.getElementById("cardFields");
+    const walletFields = document.getElementById("walletFields");
+
+    function updatePaymentFields() {
+        cardFields.style.display =
+            paymentMethod.value === "Card" ? "grid" : "none";
+
+        walletFields.style.display =
+            paymentMethod.value === "Wallet" ? "grid" : "none";
+    }
+
+    paymentMethod.addEventListener("change", updatePaymentFields);
+    updatePaymentFields();
+</script>
