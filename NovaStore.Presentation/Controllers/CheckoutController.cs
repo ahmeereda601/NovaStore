@@ -2,7 +2,10 @@ using Microsoft.AspNetCore.Mvc;
 using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
 namespace NovaStore.Presentation.Controllers;
-public class CheckoutController(IStoreService store) : Controller
+public class CheckoutController(
+    IStoreService store,
+    PaymentService paymentService
+) : Controller
 {
     public IActionResult Index()
     {
@@ -23,6 +26,14 @@ public class CheckoutController(IStoreService store) : Controller
 
         if (lines.Count == 0)
             return RedirectToAction("Index", "Cart");
+
+        if (!paymentService.IsValidPaymentMethod(input.PaymentMethod))
+        {
+            ModelState.AddModelError(
+                nameof(input.PaymentMethod),
+                "Please select a valid payment method."
+            );
+        }
 
         if (!ModelState.IsValid)
         {
@@ -51,7 +62,6 @@ public class CheckoutController(IStoreService store) : Controller
                  DateTime.UtcNow.ToString("yyyyMMdd") +
                  "-" +
                  Guid.NewGuid().ToString("N")[..6].ToUpperInvariant(),
-
             Customer = input,
             Subtotal = sub,
             Shipping = shipping,
@@ -64,7 +74,6 @@ public class CheckoutController(IStoreService store) : Controller
                 Image = x.Product.Image
             }).ToList()
         };
-
         store.AddOrder(order);
 
         foreach (var line in lines)
@@ -94,4 +103,3 @@ public class CheckoutController(IStoreService store) : Controller
         return View(order);
     }
 }
-
