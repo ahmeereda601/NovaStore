@@ -20,23 +20,28 @@ public class CheckoutInput : IValidatableObject
     [Required] public string City { get; set; } = "";
     public string Notes { get; set; } = "";
 
-    [Required] public string PaymentMethod { get; set; } = "Cash";
-[System.Text.Json.Serialization.JsonIgnore]
-public string CardholderName { get; set; } = "";
+    [Required]
+    public string PaymentMethod { get; set; } = "Cash";
 
-[System.Text.Json.Serialization.JsonIgnore]
-public string CardNumber { get; set; } = "";
     [System.Text.Json.Serialization.JsonIgnore]
-public string ExpiryMonth { get; set; } = "";
+    public string CardholderName { get; set; } = "";
 
-[System.Text.Json.Serialization.JsonIgnore]
-public string ExpiryYear { get; set; } = "";
- [System.Text.Json.Serialization.JsonIgnore]
-public string CVV { get; set; } = "";
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string CardNumber { get; set; } = "";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ExpiryMonth { get; set; } = "";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ExpiryYear { get; set; } = "";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string CVV { get; set; } = "";
 
     public string WalletProvider { get; set; } = "";
-   [System.Text.Json.Serialization.JsonIgnore]
-public string WalletPhone { get; set; } = "";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string WalletPhone { get; set; } = "";
 
     public IEnumerable<ValidationResult> Validate(ValidationContext context)
     {
@@ -46,24 +51,26 @@ public string WalletPhone { get; set; } = "";
                 CardholderName.Trim().Length < 2)
                 yield return new("Invalid cardholder name");
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(
-                CardNumber ?? "", @"^\d{13,19}$"))
+            var number = new string((CardNumber ?? "")
+                .Where(char.IsDigit).ToArray());
+
+            if (number.Length < 13 || number.Length > 19)
                 yield return new("Invalid card number");
 
             if (!System.Text.RegularExpressions.Regex.IsMatch(
                 CVV ?? "", @"^\d{3,4}$"))
                 yield return new("Invalid CVV");
 
-           if (!int.TryParse(ExpiryMonth, out var month) ||
-    !int.TryParse(ExpiryYear, out var year) ||
-    month < 1 || month > 12 ||
-    year < DateTime.UtcNow.Year % 100 ||
-    (year == DateTime.UtcNow.Year % 100 &&
-     month < DateTime.UtcNow.Month))
-{
-    yield return new("Invalid or expired card");
-}
-        
+            if (!int.TryParse(ExpiryMonth, out var month) ||
+                !int.TryParse(ExpiryYear, out var year) ||
+                month < 1 || month > 12 ||
+                year < DateTime.UtcNow.Year % 100 ||
+                (year == DateTime.UtcNow.Year % 100 &&
+                 month < DateTime.UtcNow.Month))
+            {
+                yield return new("Invalid or expired card");
+            }
+        }
         else if (PaymentMethod == "Wallet")
         {
             if (!new[] { "Vodafone Cash", "Orange Cash",
@@ -75,7 +82,9 @@ public string WalletPhone { get; set; } = "";
                 yield return new("Invalid wallet phone");
         }
         else if (PaymentMethod != "Cash")
+        {
             yield return new("Invalid payment method");
+        }
     }
 }
 
