@@ -59,6 +59,14 @@ public class ShopController(IStoreService store) : Controller
             .Take(4)
             .ToList();
 
+        var accountIdValue = HttpContext.Session.GetString("AccountId");
+
+        var account = int.TryParse(accountIdValue, out int accountId)
+            ? store.FindAccount(accountId)
+            : null;
+
+        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
+
         return View(p);
     }
 
