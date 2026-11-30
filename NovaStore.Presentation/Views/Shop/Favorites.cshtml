@@ -1,13 +1,14 @@
-
 @model List<NovaStore.DataAccess.Models.Product>
 
 @{
     ViewData["Title"] = "My Favorites";
+    ViewBag.FavoriteProductIds = Model?.Select(p => p.Id).ToList() ?? new List<int>();
 }
 
 <section class="page-banner">
     <div class="container">
-        <h1>My Favorites</h1>
+        <div class="eyebrow">HOME / FAVORITES</div>
+        <h1>My <em>Favorites.</em></h1>
         <p>Your favorite products, all in one place.</p>
     </div>
 </section>
@@ -15,47 +16,37 @@
 <section class="container py-5">
     @if (Model == null || !Model.Any())
     {
-        <div class="text-center py-5">
-            <h3>No favorites yet</h3>
+        <div class="empty text-center">
+            <h2>No favorites yet</h2>
             <p>Products you add to your favorites will appear here.</p>
-            <a asp-controller="Shop" asp-action="Index" class="btn btn-primary">
-                Explore Products
+            <a asp-controller="Shop"
+               asp-action="Index"
+               class="btn btn-dark">
+                Explore Products ↗
             </a>
         </div>
     }
     else
     {
-        <div class="row g-4">
+        <div class="product-grid shop-grid">
             @foreach (var product in Model)
             {
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">@product.Name</h5>
-                            <p class="card-text">@product.Description</p>
-                            <p class="fw-bold">@product.Price.ToString("C")</p>
+                <div>
+                    <partial name="_ProductCard" model="product" />
 
-                            <a asp-controller="Shop"
-                               asp-action="Details"
-                               asp-route-id="@product.Id"
-                               class="btn btn-outline-primary">
-                                View Product
-                            </a>
+                    <form asp-controller="Shop"
+                          asp-action="RemoveFavorite"
+                          method="post"
+                          class="mt-2">
+                        @Html.AntiForgeryToken()
 
-                            <form asp-controller="Shop"
-                                  asp-action="RemoveFavorite"
-                                  method="post"
-                                  class="mt-2">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="id" value="@product.Id" />
-                                <input type="hidden" name="returnUrl" value="/Shop/Favorites" />
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <input type="hidden" name="returnUrl" value="/Shop/Favorites" />
 
-                                <button type="submit" class="btn btn-outline-danger w-100">
-                                    Remove from Favorites
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                        <button type="submit" class="btn btn-dark w-100">
+                            Remove from Favorites
+                        </button>
+                    </form>
                 </div>
             }
         </div>
