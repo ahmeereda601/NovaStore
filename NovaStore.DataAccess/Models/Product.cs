@@ -21,11 +21,18 @@ public class CheckoutInput : IValidatableObject
     public string Notes { get; set; } = "";
 
     [Required] public string PaymentMethod { get; set; } = "Cash";
+[System.Text.Json.Serialization.JsonIgnore]
+public string CardholderName { get; set; } = "";
 
-    public string CardholderName { get; set; } = "";
-    public string CardNumber { get; set; } = "";
-    public string ExpiryDate { get; set; } = "";
-    public string CVV { get; set; } = "";
+[System.Text.Json.Serialization.JsonIgnore]
+public string CardNumber { get; set; } = "";
+    [System.Text.Json.Serialization.JsonIgnore]
+public string ExpiryMonth { get; set; } = "";
+
+[System.Text.Json.Serialization.JsonIgnore]
+public string ExpiryYear { get; set; } = "";
+ [System.Text.Json.Serialization.JsonIgnore]
+public string CVV { get; set; } = "";
 
     public string WalletProvider { get; set; } = "";
     public string WalletPhone { get; set; } = "";
