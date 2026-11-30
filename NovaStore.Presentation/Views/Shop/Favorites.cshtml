@@ -19,7 +19,6 @@
         <div class="empty text-center">
             <h2>No favorites yet</h2>
             <p>Products you add to your favorites will appear here.</p>
-
             <a asp-controller="Shop"
                asp-action="Index"
                class="btn btn-dark">
@@ -32,8 +31,24 @@
         <div class="product-grid shop-grid">
             @foreach (var product in Model)
             {
-                <partial name="_ProductCard" model="product" />
+                <div>
+                    <partial name="_ProductCard" model="product" />
+
+                    <form asp-controller="Shop"
+                          asp-action="RemoveFavorite"
+                          method="post"
+                          class="mt-2">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <input type="hidden" name="returnUrl" value="/Shop/Favorites" />
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Remove from Favorites
+                        </button>
+                    </form>
+                </div>
             }
         </div>
     }
-</section>
+</section> عدل ده
