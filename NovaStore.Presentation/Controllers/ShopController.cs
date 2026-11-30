@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.BusinessLogic.Services;
 
@@ -16,6 +17,11 @@ public class ShopController(IStoreService store) : Controller
             all = all.Where(x =>
                 x.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
                 x.Description.Contains(q, StringComparison.OrdinalIgnoreCase));
+
+        if (sort == "under")
+            all = all.Where(x => x.Price < 200);
+        else if (sort == "over")
+            all = all.Where(x => x.Price > 200);
 
         all = sort switch
         {
