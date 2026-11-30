@@ -1,4 +1,6 @@
+
 namespace NovaStore.BusinessLogic.Services;
+
 public class PaymentService
 {
     private static readonly string[] PaymentMethods =
@@ -10,7 +12,8 @@ public class PaymentService
 
     public bool IsValidPaymentMethod(string paymentMethod)
     {
-        return PaymentMethods.Contains(paymentMethod);
+        return !string.IsNullOrWhiteSpace(paymentMethod) &&
+               PaymentMethods.Contains(paymentMethod);
     }
 
     public string GetPaymentMethodName(string paymentMethod)
@@ -31,9 +34,9 @@ public class PaymentService
 
         return paymentMethod switch
         {
-            "Cash" => "Cash on delivery selected",
-            "Card" => "Demo card payment selected. No payment processed.",
-            "Wallet" => "Demo wallet payment selected. No payment processed.",
+            "Cash" => "Cash on delivery selected.",
+            "Card" => "Demo only. No real payment processed.",
+            "Wallet" => "Demo only. No real payment processed.",
             _ => "Invalid payment method"
         };
     }
