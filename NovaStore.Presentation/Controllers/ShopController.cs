@@ -84,6 +84,8 @@ public class ShopController(IStoreService store) : Controller
             .Where(p => account.FavoriteProductIds.Contains(p.Id))
             .ToList();
 
+        ViewBag.FavoriteProductIds = account.FavoriteProductIds;
+
         return View(products);
     }
 
