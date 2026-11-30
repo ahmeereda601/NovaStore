@@ -8,6 +8,71 @@
     var shipping = sub >= 200 ? 0 : 15;
 }
 
+<style>
+    .checkout-form .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .checkout-form .field label {
+        font-weight: 600;
+    }
+
+    .checkout-form .field input,
+    .checkout-form .field select,
+    .checkout-form .field textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #deded8;
+        border-radius: 5px;
+        outline: none;
+        font: inherit;
+    }
+
+    .checkout-form .field input:focus,
+    .checkout-form .field select:focus,
+    .checkout-form .field textarea:focus {
+        border-color: #222;
+    }
+
+    .checkout-form .field input.invalid,
+    .checkout-form .field select.invalid {
+        border-color: #d9534f;
+    }
+
+    .field-error {
+        color: #c0392b;
+        font-size: 13px;
+        min-height: 0;
+    }
+
+    .field-error:empty {
+        display: none;
+    }
+
+    .payment-fields {
+        margin-top: 20px;
+    }
+
+    .payment-notice {
+        margin: 22px 0;
+        padding: 15px;
+        background: #f5f4f0;
+        border-radius: 5px;
+    }
+
+    .payment-notice p {
+        margin: 5px 0 0;
+        font-size: 13px;
+    }
+
+    .checkout-form .form-grid {
+        gap: 18px;
+    }
+</style>
+
 <section class="page-banner">
     <div class="container">
         <div class="eyebrow">ALMOST THERE</div>
@@ -18,125 +83,180 @@
 
 <div class="container checkout-layout">
 
-    <form asp-action="Index" method="post" class="checkout-form">
+    <form asp-action="Index" method="post"
+          class="checkout-form" id="checkoutForm" novalidate>
 
         <h2>Shipping information</h2>
 
-        <div asp-validation-summary="All" class="validation"></div>
-
         <div class="form-grid">
 
-            <label>
-                Full name
-                <input asp-for="FullName" placeholder="Your full name" />
-                <span asp-validation-for="FullName"></span>
-            </label>
+            <div class="field">
+                <label asp-for="FullName">Full name</label>
+                <input asp-for="FullName"
+                       placeholder="Your full name" />
+                <span asp-validation-for="FullName"
+                      class="field-error"></span>
+            </div>
 
-            <label>
-                Email address
-                <input asp-for="Email" type="email" placeholder="you@example.com" />
-                <span asp-validation-for="Email"></span>
-            </label>
+            <div class="field">
+                <label asp-for="Email">Email address</label>
+                <input asp-for="Email" type="email"
+                       placeholder="you@example.com" />
+                <span asp-validation-for="Email"
+                      class="field-error"></span>
+            </div>
 
-            <label>
-                Phone number
-                <input asp-for="Phone" placeholder="01xxxxxxxxx" />
-                <span asp-validation-for="Phone"></span>
-            </label>
+            <div class="field">
+                <label asp-for="Phone">Phone number</label>
+                <input asp-for="Phone"
+                       placeholder="01xxxxxxxxx"
+                       inputmode="numeric" />
+                <span asp-validation-for="Phone"
+                      class="field-error"></span>
+            </div>
 
-            <label>
-                City
-                <input asp-for="City" placeholder="Your city" />
-                <span asp-validation-for="City"></span>
-            </label>
+            <div class="field">
+                <label asp-for="City">City</label>
+                <input asp-for="City"
+                       placeholder="Your city" />
+                <span asp-validation-for="City"
+                      class="field-error"></span>
+            </div>
 
-            <label class="wide">
-                Delivery address
-                <input asp-for="Address" placeholder="Street, building, apartment" />
-                <span asp-validation-for="Address"></span>
-            </label>
+            <div class="field wide">
+                <label asp-for="Address">Delivery address</label>
+                <input asp-for="Address"
+                       placeholder="Street, building, apartment" />
+                <span asp-validation-for="Address"
+                      class="field-error"></span>
+            </div>
 
-            <label class="wide">
-                Order notes (optional)
+            <div class="field wide">
+                <label asp-for="Notes">
+                    Order notes (optional)
+                </label>
                 <textarea asp-for="Notes" rows="4"
                           placeholder="Anything we should know?"></textarea>
-            </label>
+            </div>
 
         </div>
 
         <h2>Payment method</h2>
 
-        <label class="wide">
-            Choose payment method
+        <div class="field">
+            <label asp-for="PaymentMethod">
+                Choose payment method
+            </label>
+
             <select asp-for="PaymentMethod" id="paymentMethod">
                 <option value="Cash">Cash on delivery</option>
                 <option value="Card">Credit / Debit Card (Demo)</option>
                 <option value="Wallet">Mobile Wallet (Demo)</option>
             </select>
-            <span asp-validation-for="PaymentMethod"></span>
-        </label>
 
-        <div id="cardFields" class="form-grid" style="display:none;">
-
-            <label class="wide">
-                Cardholder name
-                <input asp-for="CardholderName" placeholder="Name on card" />
-            </label>
-
-            <label class="wide">
-                Card number (Demo only)
-                <input asp-for="CardNumber" placeholder="Demo card number"
-                       inputmode="numeric" />
-            </label>
-
-            <label>
-                Expiry month
-                <input asp-for="ExpiryMonth" placeholder="MM" maxlength="2"
-                       inputmode="numeric" />
-            </label>
-
-            <label>
-                Expiry year
-                <input asp-for="ExpiryYear" placeholder="YY" maxlength="2"
-                       inputmode="numeric" />
-            </label>
-
-            <label>
-                CVV (Demo only)
-                <input asp-for="CVV" placeholder="CVV" maxlength="4"
-                       inputmode="numeric" />
-            </label>
-
+            <span asp-validation-for="PaymentMethod"
+                  class="field-error"></span>
         </div>
 
-        <div id="walletFields" class="form-grid" style="display:none;">
+        <div id="cardFields" class="payment-fields" style="display:none;">
 
-            <label class="wide">
-                Wallet provider
-                <select asp-for="WalletProvider">
-                    <option value="">Choose wallet</option>
-                    <option value="Vodafone Cash">Vodafone Cash</option>
-                    <option value="Orange Cash">Orange Cash</option>
-                    <option value="Etisalat Cash">Etisalat Cash</option>
-                    <option value="WE Pay">WE Pay</option>
-                </select>
-            </label>
+            <div class="form-grid">
 
-            <label class="wide">
-                Wallet phone number
-                <input asp-for="WalletPhone" placeholder="01xxxxxxxxx" />
-            </label>
+                <div class="field wide">
+                    <label asp-for="CardholderName">
+                        Cardholder name
+                    </label>
+                    <input asp-for="CardholderName"
+                           placeholder="Demo name only" />
+                    <span asp-validation-for="CardholderName"
+                          class="field-error"></span>
+                </div>
 
+                <div class="field wide">
+                    <label asp-for="CardNumber">
+                        Demo card number
+                    </label>
+                    <input asp-for="CardNumber"
+                           placeholder="Demo number only"
+                           inputmode="numeric" />
+                    <span asp-validation-for="CardNumber"
+                          class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="ExpiryMonth">Expiry month</label>
+                    <input asp-for="ExpiryMonth"
+                           placeholder="MM" maxlength="2"
+                           inputmode="numeric" />
+                    <span asp-validation-for="ExpiryMonth"
+                          class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="ExpiryYear">Expiry year</label>
+                    <input asp-for="ExpiryYear"
+                           placeholder="YY" maxlength="2"
+                           inputmode="numeric" />
+                    <span asp-validation-for="ExpiryYear"
+                          class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="CVV">CVV (Demo only)</label>
+                    <input asp-for="CVV"
+                           placeholder="Demo only" maxlength="4"
+                           inputmode="numeric" />
+                    <span asp-validation-for="CVV"
+                          class="field-error"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="walletFields" class="payment-fields"
+             style="display:none;">
+
+            <div class="form-grid">
+
+                <div class="field wide">
+                    <label asp-for="WalletProvider">
+                        Wallet provider
+                    </label>
+
+                    <select asp-for="WalletProvider">
+                        <option value="">Choose wallet</option>
+                        <option value="Vodafone Cash">Vodafone Cash</option>
+                        <option value="Orange Cash">Orange Cash</option>
+                        <option value="Etisalat Cash">Etisalat Cash</option>
+                        <option value="WE Pay">WE Pay</option>
+                    </select>
+
+                    <span asp-validation-for="WalletProvider"
+                          class="field-error"></span>
+                </div>
+
+                <div class="field wide">
+                    <label asp-for="WalletPhone">
+                        Wallet phone number
+                    </label>
+
+                    <input asp-for="WalletPhone"
+                           placeholder="01xxxxxxxxx"
+                           inputmode="numeric" />
+
+                    <span asp-validation-for="WalletPhone"
+                          class="field-error"></span>
+                </div>
+
+            </div>
         </div>
 
         <div class="payment-notice">
-            <div>
-                <b>Demo payment mode</b>
-                <p>
-                    This sample store does not process real payments.
-                    No actual payment will be made.
-                </p>
-            </div>
+            <b>Demo payment mode</b>
+            <p>
+                This sample store does not process real payments.
+                No actual payment will be made.
+            </p>
         </div>
 
         <button type="submit" class="btn btn-dark full">
@@ -152,8 +272,8 @@
         @foreach (var item in lines)
         {
             <div class="checkout-line">
-
-                <img src="@item.Product.Image" alt="@item.Product.Name" />
+                <img src="@item.Product.Image"
+                     alt="@item.Product.Name" />
 
                 <span>
                     @item.Product.Name
@@ -161,7 +281,6 @@
                 </span>
 
                 <b>$@item.Total.ToString("0.00")</b>
-
             </div>
         }
 
@@ -185,19 +304,147 @@
 </div>
 
 <script>
+    const form = document.getElementById("checkoutForm");
     const paymentMethod = document.getElementById("paymentMethod");
     const cardFields = document.getElementById("cardFields");
     const walletFields = document.getElementById("walletFields");
 
     function updatePaymentFields() {
         cardFields.style.display =
-            paymentMethod.value === "Card" ? "grid" : "none";
+            paymentMethod.value === "Card" ? "block" : "none";
 
         walletFields.style.display =
-            paymentMethod.value === "Wallet" ? "grid" : "none";
+            paymentMethod.value === "Wallet" ? "block" : "none";
     }
 
     paymentMethod.addEventListener("change", updatePaymentFields);
-
     updatePaymentFields();
+
+    function showError(input, message) {
+        const field = input.closest(".field");
+        const error = field.querySelector(".field-error");
+
+        input.classList.add("invalid");
+        error.textContent = message;
+    }
+
+    function clearError(input) {
+        const field = input.closest(".field");
+
+        if (!field) return;
+
+        const error = field.querySelector(".field-error");
+
+        input.classList.remove("invalid");
+        error.textContent = "";
+    }
+
+    function checkRequired(id, message) {
+        const input = document.getElementById(id);
+
+        if (!input.value.trim()) {
+            showError(input, message);
+            return false;
+        }
+
+        clearError(input);
+        return true;
+    }
+
+    form.addEventListener("submit", function (event) {
+        let valid = true;
+
+        const name = document.getElementById("FullName");
+        const email = document.getElementById("Email");
+        const phone = document.getElementById("Phone");
+
+        valid = checkRequired("FullName", "Please enter your full name.") && valid;
+        valid = checkRequired("Email", "Please enter your email.") && valid;
+        valid = checkRequired("Phone", "Please enter your phone number.") && valid;
+        valid = checkRequired("City", "Please enter your city.") && valid;
+        valid = checkRequired("Address", "Please enter your delivery address.") && valid;
+
+        if (name.value.trim() && name.value.trim().length < 2) {
+            showError(name, "Name must be at least 2 characters.");
+            valid = false;
+        }
+
+        if (email.value.trim() &&
+            !/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email.value)) {
+            showError(email, "Please enter a valid email address.");
+            valid = false;
+        }
+
+        if (phone.value.trim() &&
+            !/^01[0125]\d{8}$/.test(phone.value)) {
+            showError(phone, "Enter a valid Egyptian phone number.");
+            valid = false;
+        }
+
+        if (paymentMethod.value === "Card") {
+            const cardholder = document.getElementById("CardholderName");
+            const cardNumber = document.getElementById("CardNumber");
+            const month = document.getElementById("ExpiryMonth");
+            const year = document.getElementById("ExpiryYear");
+            const cvv = document.getElementById("CVV");
+
+            if (!cardholder.value.trim() ||
+                cardholder.value.trim().length < 2) {
+                showError(cardholder, "Enter a demo cardholder name.");
+                valid = false;
+            } else clearError(cardholder);
+
+            const digits = cardNumber.value.replace(/\D/g, "");
+
+            if (digits.length < 13 || digits.length > 19) {
+                showError(cardNumber, "Enter a valid demo number format.");
+                valid = false;
+            } else clearError(cardNumber);
+
+            if (!/^(0?[1-9]|1[0-2])$/.test(month.value)) {
+                showError(month, "Enter a month between 1 and 12.");
+                valid = false;
+            } else clearError(month);
+
+            if (!/^\d{2}$/.test(year.value)) {
+                showError(year, "Enter the year using two digits.");
+                valid = false;
+            } else clearError(year);
+
+            if (!/^\d{3,4}$/.test(cvv.value)) {
+                showError(cvv, "Enter a 3 or 4 digit demo value.");
+                valid = false;
+            } else clearError(cvv);
+        }
+
+        if (paymentMethod.value === "Wallet") {
+            const provider = document.getElementById("WalletProvider");
+            const walletPhone = document.getElementById("WalletPhone");
+
+            if (!provider.value) {
+                showError(provider, "Please choose a wallet provider.");
+                valid = false;
+            } else clearError(provider);
+
+            if (!/^01[0125]\d{8}$/.test(walletPhone.value)) {
+                showError(walletPhone, "Enter a valid Egyptian phone number.");
+                valid = false;
+            } else clearError(walletPhone);
+        }
+
+        if (!valid) {
+            event.preventDefault();
+
+            const firstError = form.querySelector(".invalid");
+
+            if (firstError) {
+                firstError.focus();
+            }
+        }
+    });
+
+    form.querySelectorAll("input, select").forEach(input => {
+        input.addEventListener("input", () => clearError(input));
+        input.addEventListener("change", () => clearError(input));
+    });
 </script>
