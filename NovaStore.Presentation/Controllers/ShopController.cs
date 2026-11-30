@@ -6,7 +6,7 @@ namespace NovaStore.Presentation.Controllers;
 
 public class ShopController(IStoreService store) : Controller
 {
-    public IActionResult Index(string? category, string? q, string sort = "featured")
+    public IActionResult Index(string? category, string? q, string sort = "featured", string? priceRange = null)
     {
         var all = store.Products().AsEnumerable();
 
@@ -17,6 +17,11 @@ public class ShopController(IStoreService store) : Controller
             all = all.Where(x =>
                 x.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
                 x.Description.Contains(q, StringComparison.OrdinalIgnoreCase));
+
+        if (priceRange == "under")
+            all = all.Where(x => x.Price < 200);
+        else if (priceRange == "over")
+            all = all.Where(x => x.Price > 200);
 
         all = sort switch
         {
@@ -29,6 +34,7 @@ public class ShopController(IStoreService store) : Controller
         ViewBag.Category = category;
         ViewBag.Query = q;
         ViewBag.Sort = sort;
+        ViewBag.PriceRange = priceRange;
         ViewBag.Categories = store.Categories().Select(x => x.Name).Order().ToList();
 
         var accountIdValue = HttpContext.Session.GetString("AccountId");
