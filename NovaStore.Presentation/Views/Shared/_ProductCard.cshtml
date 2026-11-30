@@ -1,6 +1,11 @@
 
 @model Product
 
+@{
+    var favoriteIds = ViewBag.FavoriteProductIds as List<int> ?? new List<int>();
+    bool isFavorite = favoriteIds.Contains(Model.Id);
+}
+
 <article class="product-card">
     <a asp-controller="Shop"
        asp-action="Details"
@@ -18,7 +23,7 @@
     </a>
 
     <form asp-controller="Shop"
-          asp-action="AddFavorite"
+          asp-action="@(isFavorite ? "RemoveFavorite" : "AddFavorite")"
           method="post"
           class="favorite-form">
 
@@ -29,9 +34,9 @@
                value="@Context.Request.Path@Context.Request.QueryString" />
 
         <button type="submit"
-                class="favorite-btn"
-                aria-label="Add @Model.Name to favorites"
-                title="Add to favorites">
+                class="favorite-btn @(isFavorite ? "is-favorite" : "")"
+                aria-label="@(isFavorite ? "Remove from favorites" : "Add to favorites")"
+                title="@(isFavorite ? "Remove from favorites" : "Add to favorites")">
             ♥
         </button>
     </form>
