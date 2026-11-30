@@ -1,9 +1,13 @@
+
 @model CheckoutInput
+
 @{
     ViewData["Title"] = "Checkout";
     var lines = (List<CartDisplay>)ViewBag.Lines;
     var sub = lines.Sum(x => x.Total);
+    var shipping = sub >= 200 ? 0 : 15;
 }
+
 <section class="page-banner">
     <div class="container">
         <div class="eyebrow">ALMOST THERE</div>
@@ -11,6 +15,7 @@
         <p>Just a few details and you're all set.</p>
     </div>
 </section>
+
 <div class="container checkout-layout">
 
     <form asp-action="Index" method="post" class="checkout-form">
@@ -24,26 +29,31 @@
             <label>
                 Full name
                 <input asp-for="FullName" placeholder="Your full name" />
+                <span asp-validation-for="FullName"></span>
             </label>
 
             <label>
                 Email address
                 <input asp-for="Email" type="email" placeholder="you@example.com" />
+                <span asp-validation-for="Email"></span>
             </label>
 
             <label>
                 Phone number
-                <input asp-for="Phone" placeholder="Your phone number" />
+                <input asp-for="Phone" placeholder="01xxxxxxxxx" />
+                <span asp-validation-for="Phone"></span>
             </label>
 
             <label>
                 City
                 <input asp-for="City" placeholder="Your city" />
+                <span asp-validation-for="City"></span>
             </label>
 
             <label class="wide">
                 Delivery address
                 <input asp-for="Address" placeholder="Street, building, apartment" />
+                <span asp-validation-for="Address"></span>
             </label>
 
             <label class="wide">
@@ -63,6 +73,7 @@
                 <option value="Card">Credit / Debit Card (Demo)</option>
                 <option value="Wallet">Mobile Wallet (Demo)</option>
             </select>
+            <span asp-validation-for="PaymentMethod"></span>
         </label>
 
         <div id="cardFields" class="form-grid" style="display:none;">
@@ -80,17 +91,20 @@
 
             <label>
                 Expiry month
-                <input asp-for="ExpiryMonth" placeholder="MM" maxlength="2" />
+                <input asp-for="ExpiryMonth" placeholder="MM" maxlength="2"
+                       inputmode="numeric" />
             </label>
 
             <label>
                 Expiry year
-                <input asp-for="ExpiryYear" placeholder="YY" maxlength="2" />
+                <input asp-for="ExpiryYear" placeholder="YY" maxlength="2"
+                       inputmode="numeric" />
             </label>
 
             <label>
                 CVV (Demo only)
-                <input asp-for="CVV" placeholder="CVV" maxlength="4" />
+                <input asp-for="CVV" placeholder="CVV" maxlength="4"
+                       inputmode="numeric" />
             </label>
 
         </div>
@@ -116,10 +130,12 @@
         </div>
 
         <div class="payment-notice">
-            ✧
             <div>
                 <b>Demo payment mode</b>
-                <p>This sample store does not process real payments.</p>
+                <p>
+                    This sample store does not process real payments.
+                    No actual payment will be made.
+                </p>
             </div>
         </div>
 
@@ -136,7 +152,8 @@
         @foreach (var item in lines)
         {
             <div class="checkout-line">
-                <img src="@item.Product.Image" alt="" />
+
+                <img src="@item.Product.Image" alt="@item.Product.Name" />
 
                 <span>
                     @item.Product.Name
@@ -144,6 +161,7 @@
                 </span>
 
                 <b>$@item.Total.ToString("0.00")</b>
+
             </div>
         }
 
@@ -154,12 +172,12 @@
 
         <div>
             <span>Shipping</span>
-            <b>@(sub >= 200 ? "FREE" : "$15.00")</b>
+            <b>@(shipping == 0 ? "FREE" : "$" + shipping.ToString("0.00"))</b>
         </div>
 
         <div class="summary-total">
             <span>Total</span>
-            <b>$@((sub + (sub >= 200 ? 0 : 15)).ToString("0.00"))</b>
+            <b>$@((sub + shipping).ToString("0.00"))</b>
         </div>
 
     </aside>
@@ -180,5 +198,6 @@
     }
 
     paymentMethod.addEventListener("change", updatePaymentFields);
+
     updatePaymentFields();
 </script>
