@@ -35,7 +35,8 @@ public string ExpiryYear { get; set; } = "";
 public string CVV { get; set; } = "";
 
     public string WalletProvider { get; set; } = "";
-    public string WalletPhone { get; set; } = "";
+   [System.Text.Json.Serialization.JsonIgnore]
+public string WalletPhone { get; set; } = "";
 
     public IEnumerable<ValidationResult> Validate(ValidationContext context)
     {
@@ -53,12 +54,16 @@ public string CVV { get; set; } = "";
                 CVV ?? "", @"^\d{3,4}$"))
                 yield return new("Invalid CVV");
 
-            if (!DateTime.TryParseExact(ExpiryDate, "MM/yy",
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None, out var date)
-                || date.AddMonths(1) <= DateTime.UtcNow)
-                yield return new("Invalid or expired card");
-        }
+           if (!int.TryParse(ExpiryMonth, out var month) ||
+    !int.TryParse(ExpiryYear, out var year) ||
+    month < 1 || month > 12 ||
+    year < DateTime.UtcNow.Year % 100 ||
+    (year == DateTime.UtcNow.Year % 100 &&
+     month < DateTime.UtcNow.Month))
+{
+    yield return new("Invalid or expired card");
+}
+        
         else if (PaymentMethod == "Wallet")
         {
             if (!new[] { "Vodafone Cash", "Orange Cash",
