@@ -9,14 +9,20 @@ public interface IStoreRepository
     CustomerAccount? FindAccount(int id);
     bool AddAccount(CustomerAccount account);
     bool UpdateAccount(CustomerAccount account);
+
+    bool AddFavorite(int accountId, int productId);
+    bool RemoveFavorite(int accountId, int productId);
+
     List<Product> Products();
     Product? Find(int id);
     void Upsert(Product item);
     void Delete(int id);
+
     List<Category> Categories();
     bool AddCategory(Category category);
     bool UpdateCategory(Category category);
     bool DeleteCategory(int id);
+
     List<Order> Orders();
     void AddOrder(Order order);
     void UpdateStatus(string id, string status);
