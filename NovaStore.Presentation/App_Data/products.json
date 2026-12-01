@@ -232,5 +232,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 19,
+    "Name": "FoldAir Duo Pocket Smartphone",
+    "Category": "Smartphones",
+    "Description": "Ultra-thin clamshell foldable smartphone with a crisp cover widget screen and pocketable aluminum hinge.",
+    "Price": 949,
+    "OldPrice": 1099,
+    "Image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
+    "Stock": 12,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.7
+  },
+  {
+    "Id": 20,
+    "Name": "Slate Note 10 LTE Phablet",
+    "Category": "Smartphones",
+    "Description": "Large-screen productivity handset built for split-screen reading, sketching, and mobile document editing.",
+    "Price": 589,
+    "OldPrice": 649,
+    "Image": "https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=900&q=85",
+    "Stock": 19,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.5
   }
 ]
