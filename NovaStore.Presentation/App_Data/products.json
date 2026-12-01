@@ -1168,5 +1168,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 91,
+    "Name": "ApexPad Pro Wireless Controller",
+    "Category": "Gaming accessories",
+    "Description": "Hall-effect thumbstick controller featuring programmable back paddles, trigger locks, and 40-hour battery.",
+    "Price": 74,
+    "OldPrice": 95,
+    "Image": "https://images.unsplash.com/photo-1631896928983-2c94ea6f97e8?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.8
+  },
+  {
+    "Id": 92,
+    "Name": "HyperWave 7.1 Gaming Headset",
+    "Category": "Gaming accessories",
+    "Description": "Spatial surround gaming headset with cooling gel ear cushions and detachable noise-canceling boom mic.",
+    "Price": 89,
+    "OldPrice": 115,
+    "Image": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=900&q=85",
+    "Stock": 26,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.7
   }
 ]
