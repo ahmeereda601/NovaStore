@@ -1090,5 +1090,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.9
+  },
+  {
+    "Id": 85,
+    "Name": "FlexPro 5-Level Resistance Bands",
+    "Category": "Sports and fitness",
+    "Description": "Snap-resistant woven fabric and latex training bands with door anchor and padded handles for home workouts.",
+    "Price": 32,
+    "OldPrice": 42,
+    "Image": "https://images.unsplash.com/photo-1598289431512-b97bce917afc?auto=format&fit=crop&w=900&q=85",
+    "Stock": 48,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 86,
+    "Name": "HydroPeak 1L Vacuum Flask",
+    "Category": "Sports and fitness",
+    "Description": "Sweat-proof 18/8 stainless steel insulated bottle keeping water icy for 24 hours with a wide chug cap.",
+    "Price": 28,
+    "OldPrice": 36,
+    "Image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",
+    "Stock": 55,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
   }
 ]
