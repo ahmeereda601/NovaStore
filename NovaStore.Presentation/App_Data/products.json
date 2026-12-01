@@ -1350,5 +1350,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 105,
+    "Name": "Oslo 3-Seater Linen Sofa",
+    "Category": "Home and furniture",
+    "Description": "Kiln-dried oak frame sofa upholstered in stain-resistant Belgian weave with high-resilience cushions.",
+    "Price": 749,
+    "OldPrice": 899,
+    "Image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85",
+    "Stock": 6,
+    "Featured": true,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 106,
+    "Name": "Aarhus Molded Accent Chair",
+    "Category": "Home and furniture",
+    "Description": "Sculptural mid-century lounge chair resting on tapered ash legs for reading corners and studios.",
+    "Price": 229,
+    "OldPrice": 279,
+    "Image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85",
+    "Stock": 12,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
   }
 ]
