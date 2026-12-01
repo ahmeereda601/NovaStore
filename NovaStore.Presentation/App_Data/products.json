@@ -856,5 +856,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 67,
+    "Name": "Merino Ribbed Crewneck Sweater",
+    "Category": "Fashion and clothing",
+    "Description": "Fine-gauge Australian merino wool knit offering breathable warmth without bulk for cool layering.",
+    "Price": 94,
+    "OldPrice": 120,
+    "Image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 68,
+    "Name": "Belgrave Tailored Wool Overcoat",
+    "Category": "Fashion and clothing",
+    "Description": "Structured double-breasted wool-blend overcoat with notched lapels and deep welt handwarmer pockets.",
+    "Price": 199,
+    "OldPrice": 259,
+    "Image": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=85",
+    "Stock": 15,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
   }
 ]
