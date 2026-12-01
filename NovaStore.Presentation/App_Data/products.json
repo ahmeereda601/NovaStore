@@ -986,5 +986,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 77,
+    "Name": "Botanica Hyaluronic Face Serum",
+    "Category": "Beauty and personal care",
+    "Description": "Concentrated multi-molecular hyaluronic acid and niacinamide serum for plump, dewy daily hydration.",
+    "Price": 48,
+    "OldPrice": 62,
+    "Image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "Stock": 36,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 78,
+    "Name": "Lumiere Cedar & Jasmine Parfum",
+    "Category": "Beauty and personal care",
+    "Description": "Small-batch eau de parfum blending crushed white jasmine, bergamot zest, and warm Atlas cedarwood.",
+    "Price": 98,
+    "OldPrice": 125,
+    "Image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
+    "Stock": 20,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
   }
 ]
