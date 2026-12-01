@@ -388,5 +388,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.7
+  },
+  {
+    "Id": 31,
+    "Name": "BoomCore Waterproof Speaker",
+    "Category": "Headphones and audio",
+    "Description": "IP67 rugged Bluetooth 5.3 speaker engineered with dual passive radiators for deep outdoor bass.",
+    "Price": 149,
+    "OldPrice": 189,
+    "Image": "https://images.unsplash.com/photo-1518671678551-911467efe539?auto=format&fit=crop&w=900&q=85",
+    "Stock": 26,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 32,
+    "Name": "PodCast USB Condenser Mic",
+    "Category": "Headphones and audio",
+    "Description": "Cardioid studio condenser microphone with built-in pop filter, gain dial, and zero-latency headphone monitoring.",
+    "Price": 129,
+    "OldPrice": 159,
+    "Image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
+    "Stock": 18,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
   }
 ]
