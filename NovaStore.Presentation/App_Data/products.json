@@ -934,5 +934,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.8
+  },
+  {
+    "Id": 73,
+    "Name": "RidgeWay Goodyear Chelsea Boots",
+    "Category": "Shoes",
+    "Description": "Weather-sealed waxed leather ankle boots built on a lugged rubber outsole for rain or city commutes.",
+    "Price": 169,
+    "OldPrice": 210,
+    "Image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=900&q=85",
+    "Stock": 18,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 74,
+    "Name": "Riviera Handstitched Penny Loafers",
+    "Category": "Shoes",
+    "Description": "Unlined calfskin slip-on loafers molded for barefoot comfort from smart-casual desks to weekend dinners.",
+    "Price": 135,
+    "OldPrice": 165,
+    "Image": "https://images.unsplash.com/photo-1515734351777-a9d89b70bff3?auto=format&fit=crop&w=900&q=85",
+    "Stock": 20,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.7
   }
 ]
