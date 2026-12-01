@@ -1298,5 +1298,31 @@
     "Featured": false,
     "Badge": "POPULAR",
     "Rating": 4.8
+  },
+  {
+    "Id": 101,
+    "Name": "Principles of Minimal Architecture",
+    "Category": "Books",
+    "Description": "Illustrated coffee-table monograph exploring daylight, raw timber, and quiet residential spaces.",
+    "Price": 48,
+    "OldPrice": 60,
+    "Image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 102,
+    "Name": "Modern Classics 3-Book Boxed Set",
+    "Category": "Books",
+    "Description": "Collectible clothbound trilogy packaged in a linen slipcase for home libraries and thoughtful gifting.",
+    "Price": 54,
+    "OldPrice": 68,
+    "Image": "https://images.unsplash.com/photo-1524578271613-d550eacf6090?auto=format&fit=crop&w=900&q=85",
+    "Stock": 18,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.9
   }
 ]
