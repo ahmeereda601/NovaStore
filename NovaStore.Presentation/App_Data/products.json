@@ -1324,5 +1324,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.9
+  },
+  {
+    "Id": 103,
+    "Name": "Systems Craft: Software Design",
+    "Category": "Books",
+    "Description": "Practical engineering guide covering resilient architectures, clean APIs, and maintainable domain modeling.",
+    "Price": 42,
+    "OldPrice": 52,
+    "Image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85",
+    "Stock": 27,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 104,
+    "Name": "Atlas of Specialty Coffee",
+    "Category": "Books",
+    "Description": "Visual field guide detailing coffee origins, roast profiles, grind calibration, and pour-over ratios.",
+    "Price": 32,
+    "OldPrice": 40,
+    "Image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85",
+    "Stock": 29,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
