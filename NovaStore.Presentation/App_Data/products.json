@@ -596,5 +596,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 47,
+    "Name": "AeroSweep Cordless Stick Vacuum",
+    "Category": "Home appliances",
+    "Description": "Lightweight brushless stick vacuum with LED floor head, HEPA filtration, and 50-minute detachable battery.",
+    "Price": 219,
+    "OldPrice": 269,
+    "Image": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=900&q=85",
+    "Stock": 16,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.8
+  },
+  {
+    "Id": 48,
+    "Name": "AutoClean LiDAR Robot Vacuum",
+    "Category": "Home appliances",
+    "Description": "Smart mapping robot vacuum and mop combo with room scheduling, carpet boost, and self-docking recharge.",
+    "Price": 329,
+    "OldPrice": 399,
+    "Image": "https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&w=900&q=85",
+    "Stock": 12,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.7
   }
 ]
