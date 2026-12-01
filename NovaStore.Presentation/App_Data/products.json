@@ -1142,5 +1142,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 89,
+    "Name": "Velox Ball-Bearing Speed Rope",
+    "Category": "Sports and fitness",
+    "Description": "Tangle-free coated steel cable jump rope with dual-bearing aluminum handles for high-intensity cardio.",
+    "Price": 22,
+    "OldPrice": 29,
+    "Image": "https://images.unsplash.com/photo-1598289431512-b97bce917afc?auto=format&fit=crop&w=900&q=85",
+    "Stock": 50,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
+  },
+  {
+    "Id": 90,
+    "Name": "CoreBalance Pilates & Recovery Set",
+    "Category": "Sports and fitness",
+    "Description": "Complete mobility bundle pairing a textured foam roller, yoga strap, and cushioned mat.",
+    "Price": 69,
+    "OldPrice": 89,
+    "Image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf226f?auto=format&fit=crop&w=900&q=85",
+    "Stock": 25,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
