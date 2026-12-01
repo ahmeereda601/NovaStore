@@ -1402,5 +1402,31 @@
     "Featured": false,
     "Badge": "POPULAR",
     "Rating": 4.7
+  },
+  {
+    "Id": 109,
+    "Name": "Kyoto Boucle Armchair",
+    "Category": "Home and furniture",
+    "Description": "Deep-seated cream boucle club chair delivering plush lumbar support and warm minimalist texture.",
+    "Price": 289,
+    "OldPrice": 349,
+    "Image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85",
+    "Stock": 10,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
+  },
+  {
+    "Id": 110,
+    "Name": "Linea Round Walnut Coffee Table",
+    "Category": "Home and furniture",
+    "Description": "Low-profile living room coffee table featuring chamfered walnut veneer and mortise-and-tenon joinery.",
+    "Price": 219,
+    "OldPrice": 269,
+    "Image": "https://images.unsplash.com/photo-1520209268518-aec60b8bb5ca?auto=format&fit=crop&w=900&q=85",
+    "Stock": 11,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
