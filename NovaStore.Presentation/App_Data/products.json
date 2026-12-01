@@ -336,5 +336,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.7
+  },
+  {
+    "Id": 27,
+    "Name": "HorizonDesk Minimal PC Bundle",
+    "Category": "Laptops and computers",
+    "Description": "Compact desktop tower paired with wireless peripherals for distraction-free home office workflows.",
+    "Price": 1199,
+    "OldPrice": 1349,
+    "Image": "https://images.unsplash.com/photo-1625655164397-08d7b11ab280?auto=format&fit=crop&w=900&q=85",
+    "Stock": 9,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
+  },
+  {
+    "Id": 28,
+    "Name": "PulseBook 14 Student Edition",
+    "Category": "Laptops and computers",
+    "Description": "Reliable 14-inch everyday laptop with 16GB memory, 512GB SSD, and physical webcam privacy shutter.",
+    "Price": 649,
+    "OldPrice": 729,
+    "Image": "https://images.unsplash.com/photo-1657222738849-6b85de98ff4a?auto=format&fit=crop&w=900&q=85",
+    "Stock": 25,
+    "Featured": false,
+    "Badge": "TRENDING",
+    "Rating": 4.6
   }
 ]
