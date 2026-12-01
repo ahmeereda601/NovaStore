@@ -1064,5 +1064,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 83,
+    "Name": "IronCore Rubber Hex Dumbbell Pair",
+    "Category": "Sports and fitness",
+    "Description": "Anti-roll cast-iron 15kg dumbbell pair encased in low-odor virgin rubber with knurled chrome handles.",
+    "Price": 79,
+    "OldPrice": 99,
+    "Image": "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=900&q=85",
+    "Stock": 20,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
+  },
+  {
+    "Id": 84,
+    "Name": "ZenGrip Cork & Rubber Yoga Mat",
+    "Category": "Sports and fitness",
+    "Description": "6mm high-density natural tree rubber yoga mat with laser-etched alignment guides for steady balance.",
+    "Price": 58,
+    "OldPrice": 74,
+    "Image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf226f?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.9
   }
 ]
