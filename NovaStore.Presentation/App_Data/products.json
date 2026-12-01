@@ -960,5 +960,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.7
+  },
+  {
+    "Id": 75,
+    "Name": "Verona Block-Heel Evening Pumps",
+    "Category": "Shoes",
+    "Description": "Padded suede dress heels balanced on a stable 65mm sculptural heel for comfortable all-evening wear.",
+    "Price": 124,
+    "OldPrice": 155,
+    "Image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85",
+    "Stock": 16,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 76,
+    "Name": "Canvas Everyday Slip-On Shoes",
+    "Category": "Shoes",
+    "Description": "Heavyweight organic canvas slip-ons featuring elastic gore panels and vulcanized natural rubber foxing.",
+    "Price": 68,
+    "OldPrice": 85,
+    "Image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=85",
+    "Stock": 32,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
