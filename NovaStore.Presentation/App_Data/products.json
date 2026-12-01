@@ -1038,5 +1038,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 81,
+    "Name": "VelvetTouch Matte Lip Color",
+    "Category": "Beauty and personal care",
+    "Description": "Weightless jojoba-infused matte lipstick delivering rich one-swipe pigment without feathering or dryness.",
+    "Price": 26,
+    "OldPrice": 32,
+    "Image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "Stock": 45,
+    "Featured": false,
+    "Badge": "TRENDING",
+    "Rating": 4.8
+  },
+  {
+    "Id": 82,
+    "Name": "PureBalance Amino Facial Cleanser",
+    "Category": "Beauty and personal care",
+    "Description": "pH-balanced gel cleanser that lifts sunscreen and impurities while keeping the moisture barrier intact.",
+    "Price": 24,
+    "OldPrice": 30,
+    "Image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "Stock": 44,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
