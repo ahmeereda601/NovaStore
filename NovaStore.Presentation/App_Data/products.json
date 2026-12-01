@@ -1116,5 +1116,31 @@
     "Featured": false,
     "Badge": "BEST SELLER",
     "Rating": 4.9
+  },
+  {
+    "Id": 87,
+    "Name": "MetroRide 8-Speed City Bicycle",
+    "Category": "Sports and fitness",
+    "Description": "Lightweight chromoly steel commuter bike fitted with puncture-resistant tires and mechanical disc brakes.",
+    "Price": 489,
+    "OldPrice": 569,
+    "Image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+    "Stock": 8,
+    "Featured": true,
+    "Badge": "NEW",
+    "Rating": 4.8
+  },
+  {
+    "Id": 88,
+    "Name": "ForgeFit Powder-Coat Kettlebell",
+    "Category": "Sports and fitness",
+    "Description": "Single-cast 16kg kettlebell with flat machined base and textured matte grip for ballistic swings.",
+    "Price": 64,
+    "OldPrice": 82,
+    "Image": "https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=900&q=85",
+    "Stock": 24,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
   }
 ]
