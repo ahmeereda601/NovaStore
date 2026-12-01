@@ -1012,5 +1012,31 @@
     "Featured": false,
     "Badge": "POPULAR",
     "Rating": 4.8
+  },
+  {
+    "Id": 79,
+    "Name": "Ceramide Barrier Night Cream",
+    "Category": "Beauty and personal care",
+    "Description": "Fragrance-free whipped recovery moisturizer formulated with squalane and five essential skin ceramides.",
+    "Price": 56,
+    "OldPrice": 72,
+    "Image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85",
+    "Stock": 28,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 80,
+    "Name": "CitrusGlow Vitamin C Toner Mist",
+    "Category": "Beauty and personal care",
+    "Description": "Micro-fine brightening facial mist powered by stabilized ascorbic acid and soothing green tea extract.",
+    "Price": 34,
+    "OldPrice": 44,
+    "Image": "https://images.unsplash.com/photo-1608248597359-f57abffc4f56?auto=format&fit=crop&w=900&q=85",
+    "Stock": 40,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
