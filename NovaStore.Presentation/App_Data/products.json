@@ -154,5 +154,31 @@
     "Featured": false,
     "Badge": "TRENDING",
     "Rating": 4.8
+  },
+  {
+    "Id": 13,
+    "Name": "NovaPhone 15 Pro Max",
+    "Category": "Smartphones",
+    "Description": "6.7-inch LTPO OLED flagship smartphone with titanium frame, triple 48MP pro camera array, and all-day battery.",
+    "Price": 1099,
+    "OldPrice": 1199,
+    "Image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85",
+    "Stock": 18,
+    "Featured": true,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 14,
+    "Name": "Galaxy Horizon S24 Ultra",
+    "Category": "Smartphones",
+    "Description": "6.8-inch QHD+ AMOLED smartphone featuring an integrated precision stylus, 200MP zoom lens, and 5G connectivity.",
+    "Price": 1149,
+    "OldPrice": 1299,
+    "Image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=85",
+    "Stock": 15,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
   }
 ]
