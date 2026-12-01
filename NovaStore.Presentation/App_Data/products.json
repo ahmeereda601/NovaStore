@@ -492,5 +492,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 39,
+    "Name": "PaceMaster Marathon Watch",
+    "Category": "Smartwatches",
+    "Description": "Lightweight running watch providing cadence coaching, VO2 max estimates, and offline music storage.",
+    "Price": 229,
+    "OldPrice": 269,
+    "Image": "https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&w=900&q=85",
+    "Stock": 17,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
+  },
+  {
+    "Id": 40,
+    "Name": "Aura Wellness Smartband",
+    "Category": "Smartwatches",
+    "Description": "Minimalist everyday wearable focused on stress recovery, hydration reminders, and gentle sunrise wakeups.",
+    "Price": 119,
+    "OldPrice": 149,
+    "Image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.5
   }
 ]
