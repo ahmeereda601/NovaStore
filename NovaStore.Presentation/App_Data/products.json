@@ -1376,5 +1376,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 107,
+    "Name": "Copenhagen Solid Oak Dining Table",
+    "Category": "Home and furniture",
+    "Description": "Six-person dining table crafted from FSC-certified European white oak with beveled edge profile.",
+    "Price": 599,
+    "OldPrice": 699,
+    "Image": "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=900&q=85",
+    "Stock": 7,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.9
+  },
+  {
+    "Id": 108,
+    "Name": "Atelier 5-Tier Wood Bookshelf",
+    "Category": "Home and furniture",
+    "Description": "Open-frame solid walnut bookcase offering five generous shelves for books, ceramics, and vinyl.",
+    "Price": 189,
+    "OldPrice": 239,
+    "Image": "https://images.unsplash.com/photo-1594623930572-300a3011d9ae?auto=format&fit=crop&w=900&q=85",
+    "Stock": 14,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.7
   }
 ]
