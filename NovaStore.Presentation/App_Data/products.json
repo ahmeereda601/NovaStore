@@ -466,5 +466,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 37,
+    "Name": "TrailPeak Multisport GPS Watch",
+    "Category": "Smartwatches",
+    "Description": "Rugged outdoor smartwatch built with offline topo maps, barometric altimeter, and solar-assisted charging.",
+    "Price": 349,
+    "OldPrice": 399,
+    "Image": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85",
+    "Stock": 14,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.9
+  },
+  {
+    "Id": 38,
+    "Name": "Verve Hybrid Dress Smartwatch",
+    "Category": "Smartwatches",
+    "Description": "Classic stainless steel analog dial concealing discreet step counters, call alerts, and silent vibration alarms.",
+    "Price": 189,
+    "OldPrice": 239,
+    "Image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+    "Stock": 19,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
