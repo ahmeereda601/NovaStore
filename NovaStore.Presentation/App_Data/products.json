@@ -804,5 +804,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 63,
+    "Name": "Heritage Full-Grain Moto Jacket",
+    "Category": "Fashion and clothing",
+    "Description": "Supple pebbled leather jacket tailored with brushed silver hardware, quilted lining, and zippered cuffs.",
+    "Price": 249,
+    "OldPrice": 319,
+    "Image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85",
+    "Stock": 14,
+    "Featured": true,
+    "Badge": "TRENDING",
+    "Rating": 4.9
+  },
+  {
+    "Id": 64,
+    "Name": "Selvedge Vintage Denim Jacket",
+    "Category": "Fashion and clothing",
+    "Description": "Washed 13oz cotton denim trucker jacket with timeless copper rivets and chest flap pockets.",
+    "Price": 89,
+    "OldPrice": 115,
+    "Image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=900&q=85",
+    "Stock": 26,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
