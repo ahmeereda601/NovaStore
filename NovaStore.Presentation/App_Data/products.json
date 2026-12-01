@@ -674,5 +674,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.8
+  },
+  {
+    "Id": 53,
+    "Name": "MistCalm Ultrasonic Humidifier",
+    "Category": "Home appliances",
+    "Description": "Top-fill 4L cool mist bedroom humidifier with built-in aroma tray and whisper-quiet night mode.",
+    "Price": 54,
+    "OldPrice": 69,
+    "Image": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
+  },
+  {
+    "Id": 54,
+    "Name": "MiniVac Handheld Car Vacuum",
+    "Category": "Home appliances",
+    "Description": "USB-C rechargeable cordless hand vacuum with crevice nozzle for sofas, keyboards, and car interiors.",
+    "Price": 49,
+    "OldPrice": 65,
+    "Image": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=900&q=85",
+    "Stock": 35,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.5
   }
 ]
