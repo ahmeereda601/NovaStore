@@ -570,5 +570,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 45,
+    "Name": "VoltCore 20000mAh Power Bank",
+    "Category": "Electronics",
+    "Description": "Airline-safe 65W USB-C PD portable charger capable of topping up laptops, tablets, and phones simultaneously.",
+    "Price": 59,
+    "OldPrice": 79,
+    "Image": "https://images.unsplash.com/photo-1525858907241-d230b66fb9fa?auto=format&fit=crop&w=900&q=85",
+    "Stock": 42,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.7
+  },
+  {
+    "Id": 46,
+    "Name": "GaNCharge 100W 4-Port Adapter",
+    "Category": "Electronics",
+    "Description": "Compact gallium-nitride travel wall charger with three USB-C ports and one USB-A quick-charge port.",
+    "Price": 49,
+    "OldPrice": 65,
+    "Image": "https://images.unsplash.com/photo-1660833599882-845b6f91cb7e?auto=format&fit=crop&w=900&q=85",
+    "Stock": 38,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
   }
 ]
