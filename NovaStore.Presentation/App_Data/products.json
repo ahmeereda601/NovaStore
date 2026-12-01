@@ -908,5 +908,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.8
+  },
+  {
+    "Id": 71,
+    "Name": "CourtSide Low Leather Sneakers",
+    "Category": "Shoes",
+    "Description": "Full-grain white leather court trainers cushioned with recycled Ortholite insoles and stitched cupsole.",
+    "Price": 115,
+    "OldPrice": 145,
+    "Image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=85",
+    "Stock": 28,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 72,
+    "Name": "StrideNitro Carbon Runners",
+    "Category": "Shoes",
+    "Description": "Responsive nitrogen-infused foam running shoes with breathable engineered mesh upper for daily tempo miles.",
+    "Price": 149,
+    "OldPrice": 179,
+    "Image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.8
   }
 ]
