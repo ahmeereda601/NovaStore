@@ -180,5 +180,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.8
+  },
+  {
+    "Id": 15,
+    "Name": "Apex Pixelate 8 Smartphone",
+    "Category": "Smartphones",
+    "Description": "Compact 6.2-inch 120Hz OLED handset tuned for computational night photography and clean stock Android.",
+    "Price": 679,
+    "OldPrice": 749,
+    "Image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85",
+    "Stock": 24,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.7
+  },
+  {
+    "Id": 16,
+    "Name": "AeroLite 5G Everyday Phone",
+    "Category": "Smartphones",
+    "Description": "Slim dual-SIM 5G smartphone with 65W fast charging, 256GB storage, and stereo Dolby Atmos speakers.",
+    "Price": 449,
+    "OldPrice": 529,
+    "Image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
