@@ -1428,5 +1428,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 111,
+    "Name": "Vanguard Slim RFID Leather Wallet",
+    "Category": "Accessories",
+    "Description": "Vegetable-tanned full-grain bifold wallet holding 8 cards and folded bills with RFID shielding.",
+    "Price": 49,
+    "OldPrice": 65,
+    "Image": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",
+    "Stock": 38,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.8
+  },
+  {
+    "Id": 112,
+    "Name": "Savile Bridle Leather Dress Belt",
+    "Category": "Accessories",
+    "Description": "32mm hand-burnished saddle leather belt finished with a solid brushed brass roller buckle.",
+    "Price": 44,
+    "OldPrice": 58,
+    "Image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85",
+    "Stock": 32,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
