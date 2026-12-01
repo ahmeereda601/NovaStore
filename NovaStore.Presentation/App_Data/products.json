@@ -1480,5 +1480,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.8
+  },
+  {
+    "Id": 115,
+    "Name": "Solis Polarized Acetate Sunglasses",
+    "Category": "Accessories",
+    "Description": "Hand-polished Italian bio-acetate frames fitted with UV400 anti-reflective polarized lenses.",
+    "Price": 94,
+    "OldPrice": 119,
+    "Image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
+    "Stock": 29,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
+  },
+  {
+    "Id": 116,
+    "Name": "Nomad Zippered Tech Pouch",
+    "Category": "Accessories",
+    "Description": "Weatherproof travel organizer featuring elastic cable loops, SD card slots, and padded power-brick pocket.",
+    "Price": 46,
+    "OldPrice": 59,
+    "Image": "https://images.unsplash.com/photo-1568150302922-e2eb36bfdc28?auto=format&fit=crop&w=900&q=85",
+    "Stock": 34,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
