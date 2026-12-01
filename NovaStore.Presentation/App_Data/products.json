@@ -1454,5 +1454,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 113,
+    "Name": "Montrose Crushable Wool Fedora",
+    "Category": "Accessories",
+    "Description": "Water-repellent 100% Australian wool felt hat shaped with a grosgrain ribbon band for travel.",
+    "Price": 54,
+    "OldPrice": 69,
+    "Image": "https://images.unsplash.com/photo-1514327605112-78873ae4a1ac?auto=format&fit=crop&w=900&q=85",
+    "Stock": 24,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
+  },
+  {
+    "Id": 114,
+    "Name": "Highland Cashmere Herringbone Scarf",
+    "Category": "Accessories",
+    "Description": "Feather-soft woven cashmere-wool scarf with hand-twisted fringe for crisp autumn mornings.",
+    "Price": 68,
+    "OldPrice": 88,
+    "Image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=900&q=85",
+    "Stock": 26,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
   }
 ]
