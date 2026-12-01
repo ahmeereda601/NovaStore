@@ -882,5 +882,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.8
+  },
+  {
+    "Id": 69,
+    "Name": "Tapered Stretch Indigo Jeans",
+    "Category": "Fashion and clothing",
+    "Description": "Mid-rise tapered denim crafted with 2% elastane for unrestricted movement and clean daily drape.",
+    "Price": 74,
+    "OldPrice": 95,
+    "Image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+    "Stock": 34,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 70,
+    "Name": "Solstice Linen Wrap Midi Dress",
+    "Category": "Fashion and clothing",
+    "Description": "Breezy European flax linen dress styled with a self-tie waist belt and side-seam pockets.",
+    "Price": 118,
+    "OldPrice": 148,
+    "Image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+    "Stock": 20,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.8
   }
 ]
