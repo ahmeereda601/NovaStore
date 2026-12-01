@@ -726,5 +726,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 57,
+    "Name": "ProBlend 1400W Kitchen Blender",
+    "Category": "Kitchen products",
+    "Description": "High-torque countertop blender with hardened steel blades for velvety soups, nut butters, and crushed ice.",
+    "Price": 139,
+    "OldPrice": 179,
+    "Image": "https://images.unsplash.com/photo-1570222094114-d074f7e1e3e7?auto=format&fit=crop&w=900&q=85",
+    "Stock": 19,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
+  },
+  {
+    "Id": 58,
+    "Name": "GoBlend Portable Smoothie Cup",
+    "Category": "Kitchen products",
+    "Description": "Compact one-touch personal blender with leak-proof Tritan travel lid for quick morning shakes.",
+    "Price": 44,
+    "OldPrice": 59,
+    "Image": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85",
+    "Stock": 33,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
