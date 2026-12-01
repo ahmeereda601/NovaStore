@@ -1246,5 +1246,31 @@
     "Featured": false,
     "Badge": "NEW",
     "Rating": 4.8
+  },
+  {
+    "Id": 97,
+    "Name": "Feather55 Wireless Gaming Mouse",
+    "Category": "Gaming accessories",
+    "Description": "55-gram honeycomb-free esports mouse sporting a 26K DPI optical sensor and PTFE virgin skates.",
+    "Price": 69,
+    "OldPrice": 89,
+    "Image": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=85",
+    "Stock": 33,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 98,
+    "Name": "StreamCast RGB Boom Microphone",
+    "Category": "Gaming accessories",
+    "Description": "Plug-and-play USB streaming mic with tap-to-mute top sensor and articulated desk shock mount.",
+    "Price": 94,
+    "OldPrice": 119,
+    "Image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
+    "Stock": 21,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
