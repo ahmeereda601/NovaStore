@@ -206,5 +206,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 17,
+    "Name": "Lumina Cinema Phone 256GB",
+    "Category": "Smartphones",
+    "Description": "Creator-focused smartphone offering 4K 120fps log video capture, manual shutter controls, and dual-tone glass back.",
+    "Price": 899,
+    "OldPrice": 999,
+    "Image": "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=900&q=85",
+    "Stock": 14,
+    "Featured": false,
+    "Badge": "TRENDING",
+    "Rating": 4.8
+  },
+  {
+    "Id": 18,
+    "Name": "TerraShield Rugged 5G Phone",
+    "Category": "Smartphones",
+    "Description": "IP68 dustproof and drop-tested outdoor smartphone with a massive 6500mAh battery and glove-friendly display.",
+    "Price": 529,
+    "OldPrice": 599,
+    "Image": "https://images.unsplash.com/photo-1512221684154-3a1f36dac982?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
