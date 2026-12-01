@@ -778,5 +778,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 61,
+    "Name": "CrispAir 6L Digital Air Fryer",
+    "Category": "Kitchen products",
+    "Description": "Rapid 360-degree convection air fryer with 8 one-touch presets and dishwasher-safe nonstick basket.",
+    "Price": 109,
+    "OldPrice": 139,
+    "Image": "https://images.unsplash.com/photo-1672192166833-c8ae84e5e127?auto=format&fit=crop&w=900&q=85",
+    "Stock": 24,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.8
+  },
+  {
+    "Id": 62,
+    "Name": "ChefSteel 8-Piece Cookware Set",
+    "Category": "Kitchen products",
+    "Description": "Tri-ply clad stainless steel pots and skillets compatible with induction, gas, and oven cooking up to 500F.",
+    "Price": 189,
+    "OldPrice": 239,
+    "Image": "https://images.unsplash.com/photo-1541508223081-3f8cd5cc0f4c?auto=format&fit=crop&w=900&q=85",
+    "Stock": 15,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
   }
 ]
