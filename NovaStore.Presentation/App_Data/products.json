@@ -258,5 +258,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.5
+  },
+  {
+    "Id": 21,
+    "Name": "ProBook Studio 15 Ultrabook",
+    "Category": "Laptops and computers",
+    "Description": "CNC-milled aluminum 15-inch laptop powered by a 12-core processor, 32GB RAM, and 1TB NVMe storage.",
+    "Price": 1499,
+    "OldPrice": 1699,
+    "Image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85",
+    "Stock": 12,
+    "Featured": true,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 22,
+    "Name": "FeatherAir 13 Travel Laptop",
+    "Category": "Laptops and computers",
+    "Description": "Under-1kg thin-and-light laptop delivering 16 hours of battery life and a silent fanless chassis.",
+    "Price": 999,
+    "OldPrice": 1149,
+    "Image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+    "Stock": 16,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
   }
 ]
