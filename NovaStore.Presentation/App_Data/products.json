@@ -622,5 +622,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.7
+  },
+  {
+    "Id": 49,
+    "Name": "PureBreeze True HEPA Purifier",
+    "Category": "Home appliances",
+    "Description": "Quiet H13 medical-grade air purifier capturing 99.97% of pollen, dust, and odors across 450 sq ft.",
+    "Price": 149,
+    "OldPrice": 189,
+    "Image": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=85",
+    "Stock": 21,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.8
+  },
+  {
+    "Id": 50,
+    "Name": "BreezeFlow Bladeless Tower Fan",
+    "Category": "Home appliances",
+    "Description": "Slim oscillating cooling tower fan with 8 speed levels, sleep timer, and magnetic remote control.",
+    "Price": 119,
+    "OldPrice": 149,
+    "Image": "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=900&q=85",
+    "Stock": 24,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.5
   }
 ]
