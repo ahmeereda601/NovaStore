@@ -648,5 +648,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.5
+  },
+  {
+    "Id": 51,
+    "Name": "ChefWave Inverter Microwave 25L",
+    "Category": "Home appliances",
+    "Description": "Brushed stainless countertop microwave with smart sensor reheat, even defrost, and child safety lock.",
+    "Price": 169,
+    "OldPrice": 199,
+    "Image": "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=85",
+    "Stock": 14,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
+  },
+  {
+    "Id": 52,
+    "Name": "SilkDry High-Speed Ionic Dryer",
+    "Category": "Home appliances",
+    "Description": "110,000 RPM brushless hair dryer featuring smart heat control and magnetic diffuser attachments.",
+    "Price": 99,
+    "OldPrice": 129,
+    "Image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85",
+    "Stock": 27,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.8
   }
 ]
