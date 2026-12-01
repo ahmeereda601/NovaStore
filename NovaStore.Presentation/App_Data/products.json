@@ -752,5 +752,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.6
+  },
+  {
+    "Id": 59,
+    "Name": "Gooseneck Variable Temp Kettle",
+    "Category": "Kitchen products",
+    "Description": "1L matte stainless electric kettle with degree-accurate preset temperatures and 60-minute hold function.",
+    "Price": 69,
+    "OldPrice": 89,
+    "Image": "https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=900&q=85",
+    "Stock": 28,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.9
+  },
+  {
+    "Id": 60,
+    "Name": "Heritage 2-Slice Wide Toaster",
+    "Category": "Kitchen products",
+    "Description": "Extra-wide slot stainless toaster featuring 6 browning shades, bagel setting, and removable crumb tray.",
+    "Price": 49,
+    "OldPrice": 64,
+    "Image": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=900&q=85",
+    "Stock": 25,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
