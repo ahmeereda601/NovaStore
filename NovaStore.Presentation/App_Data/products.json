@@ -1194,5 +1194,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.7
+  },
+  {
+    "Id": 93,
+    "Name": "Tactile75 Hot-Swap RGB Keyboard",
+    "Category": "Gaming accessories",
+    "Description": "Gasket-mounted 75% mechanical gaming keyboard with PBT keycaps, lubricated switches, and rotary volume knob.",
+    "Price": 119,
+    "OldPrice": 149,
+    "Image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": false,
+    "Badge": "TRENDING",
+    "Rating": 4.9
+  },
+  {
+    "Id": 94,
+    "Name": "TitanMesh Ergonomic Gaming Chair",
+    "Category": "Gaming accessories",
+    "Description": "High-back racing-inspired chair with 4D armrests, dynamic lumbar pillow, and 155-degree recline lock.",
+    "Price": 279,
+    "OldPrice": 349,
+    "Image": "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=85",
+    "Stock": 11,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
