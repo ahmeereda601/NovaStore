@@ -518,5 +518,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.5
+  },
+  {
+    "Id": 41,
+    "Name": "SkyCapture 4K Gimbal Drone",
+    "Category": "Electronics",
+    "Description": "Foldable sub-250g aerial drone with 3-axis mechanical stabilization, 34-minute flight time, and obstacle sensing.",
+    "Price": 699,
+    "OldPrice": 799,
+    "Image": "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=900&q=85",
+    "Stock": 10,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.8
+  },
+  {
+    "Id": 42,
+    "Name": "CinemaHome Laser 4K Projector",
+    "Category": "Electronics",
+    "Description": "Compact smart projector throwing a sharp 120-inch HDR image with automatic keystone correction.",
+    "Price": 649,
+    "OldPrice": 749,
+    "Image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85",
+    "Stock": 9,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
   }
 ]
