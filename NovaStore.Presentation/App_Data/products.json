@@ -310,5 +310,31 @@
     "Featured": false,
     "Badge": "HOT",
     "Rating": 4.8
+  },
+  {
+    "Id": 25,
+    "Name": "ErgoGlide Wireless Pro Mouse",
+    "Category": "Laptops and computers",
+    "Description": "Sculpted rechargeable productivity mouse featuring a magnetic scroll wheel and multi-device Bluetooth pairing.",
+    "Price": 79,
+    "OldPrice": 99,
+    "Image": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=85",
+    "Stock": 35,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.7
+  },
+  {
+    "Id": 26,
+    "Name": "KeyStream Low-Profile Keyboard",
+    "Category": "Laptops and computers",
+    "Description": "Anodized aluminum wireless scissor-switch keyboard engineered for quiet typing across Mac and Windows setups.",
+    "Price": 119,
+    "OldPrice": 149,
+    "Image": "https://images.unsplash.com/photo-1559085715-23704349e326?auto=format&fit=crop&w=900&q=85",
+    "Stock": 28,
+    "Featured": false,
+    "Badge": "NEW",
+    "Rating": 4.7
   }
 ]
