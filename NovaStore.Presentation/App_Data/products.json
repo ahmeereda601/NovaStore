@@ -440,5 +440,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.8
+  },
+  {
+    "Id": 35,
+    "Name": "Chronos AMOLED Smartwatch S6",
+    "Category": "Smartwatches",
+    "Description": "Sapphire-glass smartwatch offering ECG heart monitoring, dual-band GPS, and 7-day battery endurance.",
+    "Price": 279,
+    "OldPrice": 329,
+    "Image": "https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&w=900&q=85",
+    "Stock": 22,
+    "Featured": true,
+    "Badge": "TRENDING",
+    "Rating": 4.8
+  },
+  {
+    "Id": 36,
+    "Name": "FitPulse Slim Activity Tracker",
+    "Category": "Smartwatches",
+    "Description": "Featherweight 5ATM waterproof fitness band tracking sleep stages, blood oxygen, and 40+ workout modes.",
+    "Price": 89,
+    "OldPrice": 119,
+    "Image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=900&q=85",
+    "Stock": 40,
+    "Featured": false,
+    "Badge": "",
+    "Rating": 4.6
   }
 ]
