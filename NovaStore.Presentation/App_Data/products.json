@@ -1272,5 +1272,31 @@
     "Featured": false,
     "Badge": "",
     "Rating": 4.7
+  },
+  {
+    "Id": 99,
+    "Name": "The Silent Meridian (Hardcover)",
+    "Category": "Books",
+    "Description": "Cloth-bound literary mystery novel printed on acid-free cream paper with gold-foil spine lettering.",
+    "Price": 26,
+    "OldPrice": 32,
+    "Image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85",
+    "Stock": 40,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 100,
+    "Name": "Seasonal Kitchen: 120 Recipes",
+    "Category": "Books",
+    "Description": "Full-color culinary hardcover celebrating slow weekend cooking, sourdough baking, and fresh pantry sauces.",
+    "Price": 36,
+    "OldPrice": 45,
+    "Image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85",
+    "Stock": 30,
+    "Featured": false,
+    "Badge": "POPULAR",
+    "Rating": 4.8
   }
 ]
