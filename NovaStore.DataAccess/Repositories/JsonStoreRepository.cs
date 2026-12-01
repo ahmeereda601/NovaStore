@@ -47,18 +47,36 @@ public class JsonStoreRepository : IStoreRepository
         if (!File.Exists(Path.Combine(folder, "accounts.json")))
             Save("accounts.json", new List<CustomerAccount>());
 
-        if (!File.Exists(Path.Combine(folder, "categories.json")))
+        var existingCategories = File.Exists(Path.Combine(folder, "categories.json"))
+            ? Categories()
+            : new List<Category>();
+
+        var nextCategoryId = existingCategories.Count == 0
+            ? 1
+            : existingCategories.Max(x => x.Id) + 1;
+
+        var categoriesChanged = !File.Exists(Path.Combine(folder, "categories.json"));
+
+        foreach (var categoryName in Products()
+            .Select(x => x.Category)
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Order())
         {
-            Save(
-                "categories.json",
-                Products()
-                    .Select(x => x.Category)
-                    .Distinct(StringComparer.OrdinalIgnoreCase)
-                    .Order()
-                    .Select(x => new Category { Name = x })
-                    .ToList()
-            );
+            if (!existingCategories.Any(x =>
+                x.Name.Equals(categoryName, StringComparison.OrdinalIgnoreCase)))
+            {
+                existingCategories.Add(new Category
+                {
+                    Id = nextCategoryId++,
+                    Name = categoryName
+                });
+                categoriesChanged = true;
+            }
         }
+
+        if (categoriesChanged)
+            Save("categories.json", existingCategories);
     }
 
     List<T> Read<T>(string name)
