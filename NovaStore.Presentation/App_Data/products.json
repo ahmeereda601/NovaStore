@@ -362,5 +362,31 @@
     "Featured": false,
     "Badge": "TRENDING",
     "Rating": 4.6
+  },
+  {
+    "Id": 29,
+    "Name": "AcousticPro Over-Ear Monitors",
+    "Category": "Headphones and audio",
+    "Description": "Closed-back studio reference headphones with 45mm neodymium drivers and memory-foam protein leather earpads.",
+    "Price": 229,
+    "OldPrice": 279,
+    "Image": "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=85",
+    "Stock": 20,
+    "Featured": false,
+    "Badge": "BEST SELLER",
+    "Rating": 4.9
+  },
+  {
+    "Id": 30,
+    "Name": "AirWave ANC True Earbuds",
+    "Category": "Headphones and audio",
+    "Description": "Hybrid active noise-canceling earbuds delivering 32 hours of total playback with a pocket wireless charging case.",
+    "Price": 139,
+    "OldPrice": 179,
+    "Image": "https://images.unsplash.com/photo-1565405727287-b5abc42d3bae?auto=format&fit=crop&w=900&q=85",
+    "Stock": 34,
+    "Featured": false,
+    "Badge": "HOT",
+    "Rating": 4.7
   }
 ]
