@@ -45,6 +45,26 @@ public class JsonStoreRepository : IStoreRepository
         var products = Products();
         Console.WriteLine($"DEBUG: Repository loaded {products.Count} products from {Path.Combine(folder, "products.json")}");
 
+        // Migrate the obsolete generic Home category without changing product identities or data.
+        var productsChanged = false;
+        foreach (var product in products)
+        {
+            var category = product.Category.Trim();
+            var migratedCategory = category.Equals("Home", StringComparison.OrdinalIgnoreCase)
+                ? product.Id == 10 ? "Kitchen products" : "Home & Furniture"
+                : category.Equals("Home and furniture", StringComparison.OrdinalIgnoreCase)
+                    ? "Home & Furniture"
+                    : category.Equals("Home appliances", StringComparison.OrdinalIgnoreCase)
+                        ? "Home Appliances"
+                        : category;
+
+            if (product.Category != migratedCategory)
+            {
+                product.Category = migratedCategory;
+                productsChanged = true;
+            }
+        }
+
         var newProducts = new List<Product>
         {
             new() { Id = 13, Name = "HONOR Smartphone", Category = "Electronics", Description = "A modern HONOR smartphone with a sleek design and reliable everyday performance.", Price = 499, OldPrice = 549, Image = "/images/honor-smartphone.webp", Stock = 15, Featured = true, Badge = "NEW", Rating = 4.8 },
@@ -61,8 +81,6 @@ public class JsonStoreRepository : IStoreRepository
 
             new() { Id = 19, Name = "Black Graphic T-Shirt", Category = "Fashion", Description = "A black printed T-shirt with a distinctive colorful design.", Price = 29, OldPrice = 35, Image = "/images/black-printed-tshirt.webp", Stock = 25, Featured = true, Badge = "POPULAR", Rating = 4.9 }
         };
-
-        bool productsChanged = false;
 
         foreach (var product in newProducts)
         {
@@ -89,11 +107,46 @@ public class JsonStoreRepository : IStoreRepository
             ? Categories()
             : new List<Category>();
 
+        var categoriesChanged = !File.Exists(Path.Combine(folder, "categories.json"));
+        foreach (var category in existingCategories.ToList())
+        {
+            if (category.Name.Equals("Home", StringComparison.OrdinalIgnoreCase) &&
+                !Products().Any(product => product.Category.Equals(category.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                existingCategories.Remove(category);
+                categoriesChanged = true;
+                continue;
+            }
+
+            var renamedCategory = category.Name.Equals("Home and furniture", StringComparison.OrdinalIgnoreCase)
+                ? "Home & Furniture"
+                : category.Name.Equals("Home appliances", StringComparison.OrdinalIgnoreCase)
+                    ? "Home Appliances"
+                    : category.Name;
+            if (category.Name != renamedCategory)
+            {
+                category.Name = renamedCategory;
+                categoriesChanged = true;
+            }
+        }
+
+        foreach (var duplicateGroup in existingCategories
+            .GroupBy(category => category.Name, StringComparer.OrdinalIgnoreCase)
+            .Where(group => group.Count() > 1))
+        {
+            var primary = duplicateGroup.First();
+            foreach (var duplicate in duplicateGroup.Skip(1))
+            {
+                if (string.IsNullOrWhiteSpace(primary.Description))
+                    primary.Description = duplicate.Description;
+                existingCategories.Remove(duplicate);
+                categoriesChanged = true;
+            }
+        }
+
         var nextCategoryId = existingCategories.Count == 0
             ? 1
             : existingCategories.Max(x => x.Id) + 1;
-
-        var categoriesChanged = !File.Exists(Path.Combine(folder, "categories.json"));
 
         foreach (var categoryName in Products()
             .Select(x => x.Category)
