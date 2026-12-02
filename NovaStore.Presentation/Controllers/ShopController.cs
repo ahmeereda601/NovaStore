@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
@@ -67,7 +68,63 @@ public class ShopController(IStoreService store) : Controller
 
         ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
 
-        return View(p);
+        return View(BuildDetailsModel(p, account));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult AddReview(int id, ReviewInput input)
+    {
+        var account = CurrentCustomer();
+        if (account is null)
+            return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id }) });
+        var product = store.Find(id);
+        if (product is null) return NotFound();
+
+        if (!ModelState.IsValid)
+            return View("Details", BuildDetailsModel(product, account, input));
+        if (!store.AddReview(id, account.Id, account.FullName, input))
+        {
+            TempData["ReviewError"] = "You have already reviewed this product, or the review could not be saved.";
+        }
+        else TempData["Toast"] = "Your review has been saved.";
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Helpful(int reviewId, int productId)
+    {
+        var account = CurrentCustomer();
+        if (account is null)
+            return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id = productId }) });
+        if (store.AddHelpfulVote(reviewId, account.Id)) TempData["Toast"] = "Thanks for your feedback.";
+        else TempData["ReviewError"] = "You have already voted, or this vote is not available.";
+        return RedirectToAction(nameof(Details), new { id = productId });
+    }
+
+    private CustomerAccount? CurrentCustomer()
+    {
+        return int.TryParse(HttpContext.Session.GetString("AccountId"), out var accountId)
+            ? store.FindAccount(accountId) : null;
+    }
+
+    private ProductDetailsViewModel BuildDetailsModel(Product product, CustomerAccount? account, ReviewInput? input = null)
+    {
+        var reviews = store.Reviews(product.Id);
+        ViewBag.Related = store.Products()
+            .Where(x => x.Category == product.Category && x.Id != product.Id)
+            .Take(4)
+            .ToList();
+        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
+        return new ProductDetailsViewModel
+        {
+            Product = product,
+            Reviews = reviews,
+            Rating = store.GetRatingSummary(product.Id),
+            ReviewInput = input ?? new ReviewInput(),
+            IsAuthenticated = account is not null,
+            CurrentCustomerId = account?.Id,
+            HasReviewed = account is not null && reviews.Any(x => x.CustomerId == account.Id)
+        };
     }
 
     [HttpGet]

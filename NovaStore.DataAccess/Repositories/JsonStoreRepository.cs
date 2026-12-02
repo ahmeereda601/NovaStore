@@ -27,7 +27,8 @@ public class JsonStoreRepository : IStoreRepository
             "products.json",
             "orders.json",
             "accounts.json",
-            "categories.json"
+            "categories.json",
+            "reviews.json"
         })
         {
             var target = Path.Combine(folder, name);
@@ -80,6 +81,9 @@ public class JsonStoreRepository : IStoreRepository
 
         if (!File.Exists(Path.Combine(folder, "accounts.json")))
             Save("accounts.json", new List<CustomerAccount>());
+
+        if (!File.Exists(Path.Combine(folder, "reviews.json")))
+            Save("reviews.json", new List<ProductReview>());
 
         var existingCategories = File.Exists(Path.Combine(folder, "categories.json"))
             ? Categories()
@@ -369,6 +373,41 @@ public class JsonStoreRepository : IStoreRepository
                 o.Status = status;
                 Save("orders.json", all);
             }
+        }
+    }
+
+    public List<ProductReview> Reviews(int productId) => Read<ProductReview>("reviews.json")
+        .Where(review => review.ProductId == productId)
+        .OrderByDescending(review => review.SubmittedAt)
+        .ToList();
+
+    public bool AddReview(ProductReview review)
+    {
+        lock (gate)
+        {
+            var all = Read<ProductReview>("reviews.json");
+            if (Find(review.ProductId) is null || FindAccount(review.CustomerId) is null ||
+                all.Any(x => x.ProductId == review.ProductId && x.CustomerId == review.CustomerId))
+                return false;
+            review.Id = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;
+            all.Add(review);
+            Save("reviews.json", all);
+            return true;
+        }
+    }
+
+    public bool AddHelpfulVote(int reviewId, int customerId)
+    {
+        lock (gate)
+        {
+            var all = Read<ProductReview>("reviews.json");
+            var review = all.FirstOrDefault(x => x.Id == reviewId);
+            if (review is null || FindAccount(customerId) is null || review.CustomerId == customerId ||
+                review.HelpfulCustomerIds.Contains(customerId))
+                return false;
+            review.HelpfulCustomerIds.Add(customerId);
+            Save("reviews.json", all);
+            return true;
         }
     }
 

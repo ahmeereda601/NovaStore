@@ -26,4 +26,8 @@ public interface IStoreRepository
     List<Order> Orders();
     void AddOrder(Order order);
     void UpdateStatus(string id, string status);
+
+    List<ProductReview> Reviews(int productId);
+    bool AddReview(ProductReview review);
+    bool AddHelpfulVote(int reviewId, int customerId);
 }

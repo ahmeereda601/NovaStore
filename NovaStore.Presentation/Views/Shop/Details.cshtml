@@ -1,68 +1,77 @@
 
-@model Product
+@model ProductDetailsViewModel
 
 @{
-    ViewData["Title"] = Model.Name;
+    var product = Model.Product;
+    ViewData["Title"] = product.Name;
     var related = (List<Product>)ViewBag.Related;
     var favoriteIds = ViewBag.FavoriteProductIds as List<int> ?? new List<int>();
-    bool isFavorite = favoriteIds.Contains(Model.Id);
+    bool isFavorite = favoriteIds.Contains(product.Id);
 }
 
 <div class="container detail-page">
     <div class="breadcrumbs">
         <a asp-controller="Home" asp-action="Index">Home</a> /
         <a asp-action="Index">Shop</a> /
-        @Model.Category
+        @product.Category
     </div>
 
     <div class="detail-grid">
         <div class="detail-photo">
-            <img src="@Model.Image" alt="@Model.Name" />
+            <img src="@product.Image" alt="@product.Name" />
 
-            @if (!string.IsNullOrEmpty(Model.Badge))
+            @if (!string.IsNullOrEmpty(product.Badge))
             {
-                <span class="product-badge">@Model.Badge</span>
+                <span class="product-badge">@product.Badge</span>
             }
         </div>
 
         <div class="detail-info">
-            <span class="eyebrow">NOVA / @Model.Category.ToUpper()</span>
+            <span class="eyebrow">NOVA / @product.Category.ToUpper()</span>
 
-            <h1>@Model.Name</h1>
+            <h1>@product.Name</h1>
 
             <div class="detail-rating">
-                <span>★★★★★</span> @Model.Rating.ToString("0.0") / 5 · Customer favorite
+                <span>★★★★★</span> @(Model.Rating.Total == 0 ? "No reviews yet" : $"{Model.Rating.Average:0.0} / 5 · {Model.Rating.Total} reviews")
+                @if (Model.IsAuthenticated && !Model.HasReviewed)
+                {
+                    <a class="text-link" href="#review-form">Write a review ↓</a>
+                }
+                else
+                {
+                    <a class="text-link" href="#reviews">Read reviews ↓</a>
+                }
             </div>
 
             <div class="detail-prices">
-                <b>$@Model.Price.ToString("0.00")</b>
+                <b>$@product.Price.ToString("0.00")</b>
 
-                @if (Model.OldPrice > Model.Price)
+                @if (product.OldPrice > product.Price)
                 {
-                    <del>$@Model.OldPrice.ToString("0.00")</del>
+                    <del>$@product.OldPrice.ToString("0.00")</del>
                     <span class="sale">
-                        SAVE @Math.Round((Model.OldPrice - Model.Price) / Model.OldPrice * 100)%
+                        SAVE @Math.Round((product.OldPrice - product.Price) / product.OldPrice * 100)%
                     </span>
                 }
             </div>
 
-            <p class="detail-description">@Model.Description</p>
+            <p class="detail-description">@product.Description</p>
 
             <div class="detail-rule"></div>
 
             <div class="stock">
-                @(Model.Stock > 0 ? "● In stock — ready to ship" : "● Out of stock")
+                @(product.Stock > 0 ? "● In stock — ready to ship" : "● Out of stock")
             </div>
 
             <form asp-controller="Cart" asp-action="Add" method="post" class="detail-form">
-                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="id" value="@product.Id" />
 
                 <label for="qty">Quantity</label>
 
                 <div class="buy-row">
-                    <input id="qty" type="number" name="quantity" min="1" max="@Model.Stock" value="1" />
+                    <input id="qty" type="number" name="quantity" min="1" max="@product.Stock" value="1" />
 
-                    <button class="btn btn-dark" @(Model.Stock <= 0 ? "disabled" : null)>
+                    <button class="btn btn-dark" @(product.Stock <= 0 ? "disabled" : null)>
                         Add to bag <span>↗</span>
                     </button>
                 </div>
@@ -75,7 +84,7 @@
 
                 @Html.AntiForgeryToken()
 
-                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="id" value="@product.Id" />
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
 
                 <button type="submit"
@@ -95,6 +104,45 @@
         </div>
     </div>
 
+    <section class="section reviews-section" id="reviews">
+        <div class="section-heading"><div><div class="eyebrow">CUSTOMER VOICES</div><h2>Reviews <em>& ratings.</em></h2></div></div>
+        <div class="review-summary">
+            <strong>@(Model.Rating.Total == 0 ? "—" : Model.Rating.Average.ToString("0.0"))</strong>
+            <span>★★★★★<br />@Model.Rating.Total review(s)</span>
+            <div class="rating-breakdown">
+                @for (var stars = 5; stars >= 1; stars--)
+                {
+                    var count = Model.Rating.Counts[stars - 1];
+                    <div>@stars ★ <progress max="100" value="@Model.Rating.Percentages[stars - 1]"></progress> @count</div>
+                }
+            </div>
+        </div>
+        @if (TempData["ReviewError"] is string reviewError) { <p class="validation">@reviewError</p> }
+        @if (Model.IsAuthenticated && !Model.HasReviewed)
+        {
+            <form asp-action="AddReview" method="post" class="checkout-form review-form" id="review-form">
+                @Html.AntiForgeryToken()<input type="hidden" name="id" value="@product.Id" />
+                <h3>Write a review</h3>
+                <div asp-validation-summary="All" class="validation"></div>
+                <label>Rating<select name="Rating"><option value="0">Choose stars</option>@for (var star = 1; star <= 5; star++){<option value="@star" selected="@(Model.ReviewInput.Rating == star)">@star star@(star == 1 ? "" : "s")</option>}</select></label>
+                <label>Your review<textarea name="Text" rows="4" maxlength="2000" placeholder="Share your experience (3–2,000 characters)">@Model.ReviewInput.Text</textarea></label>
+                <button class="btn btn-dark">Submit review</button>
+            </form>
+        }
+        else if (!Model.IsAuthenticated) { <p><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path#reviews">Sign in</a> to write a review or vote.</p> }
+        else { <p>You have reviewed this product.</p> }
+        @if (Model.Reviews.Count == 0) { <p>No reviews yet. Be the first to review this product.</p> }
+        @foreach (var review in Model.Reviews)
+        {
+            <article class="review-card"><div class="review-byline"><strong>@review.CustomerName</strong> <span>@review.Rating / 5 ★</span> <time datetime="@review.SubmittedAt.ToString("O")">@review.SubmittedAt.ToLocalTime().ToString("d MMM yyyy")</time></div>
+                <p>@review.Text</p><span>@review.HelpfulCount found this helpful</span>
+                @if (Model.IsAuthenticated && Model.CurrentCustomerId != review.CustomerId && !review.HelpfulCustomerIds.Contains(Model.CurrentCustomerId!.Value))
+                { <form asp-action="Helpful" method="post">@Html.AntiForgeryToken()<input type="hidden" name="reviewId" value="@review.Id"/><input type="hidden" name="productId" value="@product.Id"/><button class="text-link">Helpful</button></form> }
+                else if (Model.CurrentCustomerId is int voterId && review.HelpfulCustomerIds.Contains(voterId)) { <span>You found this helpful</span> }
+            </article>
+        }
+    </section>
+
     @if (related.Count > 0)
     {
         <section class="section">
@@ -106,10 +154,10 @@
             </div>
 
             <div class="product-grid">
-                @foreach (var product in related)
+                @foreach (var relatedProduct in related)
                 {
                     <partial name="_ProductCard"
-                             model="product"
+                             model="relatedProduct"
                              view-data='new ViewDataDictionary(ViewData)
                              {
                                  ["FavoriteProductIds"] = favoriteIds

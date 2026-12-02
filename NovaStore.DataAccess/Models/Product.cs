@@ -26,6 +26,48 @@ public class Product
     public double Rating { get; set; } = 4.8;
 }
 
+public class ProductReview
+{
+    public int Id { get; set; }
+    public int ProductId { get; set; }
+    public int CustomerId { get; set; }
+    public string CustomerName { get; set; } = "";
+    public int Rating { get; set; }
+    public string Text { get; set; } = "";
+    public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+    public List<int> HelpfulCustomerIds { get; set; } = new();
+    public int HelpfulCount => HelpfulCustomerIds.Count;
+}
+
+public class ReviewInput
+{
+    [Range(1, 5, ErrorMessage = "Choose a rating from 1 to 5 stars.")]
+    public int Rating { get; set; }
+
+    [Required(ErrorMessage = "Write a review before submitting.")]
+    [StringLength(2000, MinimumLength = 3, ErrorMessage = "Review text must be between 3 and 2,000 characters.")]
+    public string Text { get; set; } = "";
+}
+
+public class RatingSummary
+{
+    public double Average { get; set; }
+    public int Total { get; set; }
+    public int[] Counts { get; set; } = new int[5];
+    public double[] Percentages => Counts.Select(count => Total == 0 ? 0 : count * 100.0 / Total).ToArray();
+}
+
+public class ProductDetailsViewModel
+{
+    public Product Product { get; set; } = new();
+    public List<ProductReview> Reviews { get; set; } = new();
+    public RatingSummary Rating { get; set; } = new();
+    public ReviewInput ReviewInput { get; set; } = new();
+    public bool IsAuthenticated { get; set; }
+    public bool HasReviewed { get; set; }
+    public int? CurrentCustomerId { get; set; }
+}
+
 public class Category
 {
     public int Id { get; set; }

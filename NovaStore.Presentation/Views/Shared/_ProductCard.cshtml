@@ -43,7 +43,7 @@
 
     <div class="product-meta">
         <span>@Model.Category</span>
-        <span class="rating">★ @Model.Rating.ToString("0.0")</span>
+        <span class="rating">@(Model.Rating == 0 ? "No reviews" : $"★ {Model.Rating:0.0}")</span>
     </div>
 
     <a class="product-title"

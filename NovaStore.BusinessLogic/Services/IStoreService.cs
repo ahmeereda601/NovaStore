@@ -26,4 +26,9 @@ public interface IStoreService
 
     bool AddFavorite(int accountId, int productId);
     bool RemoveFavorite(int accountId, int productId);
+
+    List<ProductReview> Reviews(int productId);
+    RatingSummary GetRatingSummary(int productId);
+    bool AddReview(int productId, int customerId, string customerName, ReviewInput input);
+    bool AddHelpfulVote(int reviewId, int customerId);
 }

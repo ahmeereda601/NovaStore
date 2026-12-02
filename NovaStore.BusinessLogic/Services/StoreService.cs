@@ -25,9 +25,13 @@ public sealed class StoreService(IStoreRepository repository) : IStoreService
     public bool RemoveFavorite(int accountId, int productId) =>
         repository.RemoveFavorite(accountId, productId);
 
-    public List<Product> Products() => repository.Products();
+    public List<Product> Products() => repository.Products().Select(WithReviewRating).ToList();
 
-    public Product? Find(int id) => repository.Find(id);
+    public Product? Find(int id)
+    {
+        var product = repository.Find(id);
+        return product is null ? null : WithReviewRating(product);
+    }
 
     public void Upsert(Product item) => repository.Upsert(item);
 
@@ -50,4 +54,44 @@ public sealed class StoreService(IStoreRepository repository) : IStoreService
 
     public void UpdateStatus(string id, string status) =>
         repository.UpdateStatus(id, status);
+
+    public List<ProductReview> Reviews(int productId) => repository.Reviews(productId);
+
+    public RatingSummary GetRatingSummary(int productId)
+    {
+        var reviews = repository.Reviews(productId);
+        var counts = Enumerable.Range(1, 5).Select(star => reviews.Count(x => x.Rating == star)).ToArray();
+        return new RatingSummary
+        {
+            Total = reviews.Count,
+            Counts = counts,
+            Average = reviews.Count == 0 ? 0 : Math.Round(reviews.Average(x => x.Rating), 1)
+        };
+    }
+
+    public bool AddReview(int productId, int customerId, string customerName, ReviewInput input)
+    {
+        if (repository.Find(productId) is null || repository.FindAccount(customerId) is null ||
+            input.Rating is < 1 or > 5 || string.IsNullOrWhiteSpace(input.Text) || input.Text.Trim().Length is < 3 or > 2000)
+            return false;
+
+        return repository.AddReview(new ProductReview
+        {
+            ProductId = productId,
+            CustomerId = customerId,
+            CustomerName = customerName.Trim(),
+            Rating = input.Rating,
+            Text = input.Text.Trim(),
+            SubmittedAt = DateTime.UtcNow
+        });
+    }
+
+    public bool AddHelpfulVote(int reviewId, int customerId) => repository.AddHelpfulVote(reviewId, customerId);
+
+    private Product WithReviewRating(Product product)
+    {
+        var summary = GetRatingSummary(product.Id);
+        product.Rating = summary.Average;
+        return product;
+    }
 }
