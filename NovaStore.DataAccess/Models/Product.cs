@@ -72,7 +72,7 @@ public class CheckoutInput : IValidatableObject
     [Required(ErrorMessage = "Please enter your city.")]
     public string City { get; set; } = "";
 
-    public string Notes { get; set; } = "";
+    public string? Notes { get; set; }
 
     [Required]
     public string PaymentMethod { get; set; } = "Cash";

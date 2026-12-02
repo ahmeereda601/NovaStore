@@ -27,10 +27,15 @@ public class RegisterInput
     [Required, EmailAddress, StringLength(150)]
     public string Email { get; set; } = "";
 
+    [Required(ErrorMessage = "Please enter your phone number.")]
     [Phone, StringLength(30)]
     public string Phone { get; set; } = "";
 
-    [Required, MinLength(8), StringLength(100)]
+    [Required(ErrorMessage = "Please enter a password.")]
+    [StringLength(100, MinimumLength = 8,
+        ErrorMessage = "Password must be at least 8 characters long.")]
+    [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).+$",
+        ErrorMessage = "Password must include an uppercase letter, a lowercase letter, and a special character.")]
     public string Password { get; set; } = "";
 
     [Required, Compare(nameof(Password),
