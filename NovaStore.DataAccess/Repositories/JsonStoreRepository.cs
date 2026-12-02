@@ -42,6 +42,7 @@ public class JsonStoreRepository : IStoreRepository
 
         // Add the seven new products without duplicating existing products.
         var products = Products();
+        Console.WriteLine($"DEBUG: Repository loaded {products.Count} products from {Path.Combine(folder, "products.json")}");
 
         var newProducts = new List<Product>
         {
