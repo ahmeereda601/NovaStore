@@ -1,4 +1,3 @@
-
 using System.Text.Json;
 using NovaStore.DataAccess.Models;
 
@@ -38,39 +37,42 @@ public class JsonStoreRepository : IStoreRepository
                 File.Copy(source, target);
         }
 
-  
-if (!File.Exists(Path.Combine(folder, "products.json")))
-{
-    Save("products.json", Seed());
-}
+        if (!File.Exists(Path.Combine(folder, "products.json")))
+            Save("products.json", Seed());
 
-var products = Products();
+        // Add the seven new products without duplicating existing products.
+        var products = Products();
 
-var newProducts = new List<Product>
-{
-    new() { Id = 13, Name = "HONOR Smartphone", Category = "Electronics", Description = "A modern HONOR smartphone with a sleek design and reliable everyday performance.", Price = 499, OldPrice = 549, Image = "/images/honor-smartphone.webp", Stock = 15, Featured = true, Badge = "NEW", Rating = 4.8 },
-    new() { Id = 14, Name = "ASUS VivoBook Laptop", Category = "Electronics", Description = "An ASUS VivoBook laptop designed for productivity, study and everyday tasks.", Price = 699, OldPrice = 749, Image = "/images/asus-vivobook.webp", Stock = 10, Featured = true, Badge = "POPULAR", Rating = 4.9 },
-    new() { Id = 15, Name = "Designer Baseball Cap", Category = "Accessories", Description = "A casual baseball cap with a versatile design for everyday outfits.", Price = 24, OldPrice = 30, Image = "/images/designer-cap.webp", Stock = 25, Badge = "NEW", Rating = 4.7 },
-    new() { Id = 16, Name = "Leather Travel Bag", Category = "Accessories", Description = "A stylish leather bag combining practical storage with a timeless look.", Price = 119, OldPrice = 149, Image = "/images/leather-travel-bag.webp", Stock = 12, Featured = true, Badge = "BEST SELLER", Rating = 4.9 },
-    new() { Id = 17, Name = "Wireless Pro Earbuds", Category = "Audio", Description = "Wireless earbuds offering convenient listening in a compact design.", Price = 89, OldPrice = 119, Image = "/images/wireless-earbuds.webp", Stock = 20, Featured = true, Badge = "TRENDING", Rating = 4.8 },
-    new() { Id = 18, Name = "White Graphic T-Shirt", Category = "Fashion", Description = "A white printed T-shirt with a casual everyday style.", Price = 24, OldPrice = 29, Image = "/images/white-printed-tshirt.webp", Stock = 30, Badge = "NEW", Rating = 4.7 },
-    new() { Id = 19, Name = "Black Graphic T-Shirt", Category = "Fashion", Description = "A black printed T-shirt with a distinctive colorful design.", Price = 29, OldPrice = 35, Image = "/images/black-printed-tshirt.webp", Stock = 25, Featured = true, Badge = "POPULAR", Rating = 4.9 }
-};
+        var newProducts = new List<Product>
+        {
+            new() { Id = 13, Name = "HONOR Smartphone", Category = "Electronics", Description = "A modern HONOR smartphone with a sleek design and reliable everyday performance.", Price = 499, OldPrice = 549, Image = "/images/honor-smartphone.webp", Stock = 15, Featured = true, Badge = "NEW", Rating = 4.8 },
 
-bool productsChanged = false;
+            new() { Id = 14, Name = "ASUS VivoBook Laptop", Category = "Electronics", Description = "An ASUS VivoBook laptop designed for productivity, study and everyday tasks.", Price = 699, OldPrice = 749, Image = "/images/asus-vivobook.webp", Stock = 10, Featured = true, Badge = "POPULAR", Rating = 4.9 },
 
-foreach (var product in newProducts)
-{
-    if (!products.Any(p => p.Id == product.Id))
-    {
-        products.Add(product);
-        productsChanged = true;
-    }
-}
+            new() { Id = 15, Name = "Designer Baseball Cap", Category = "Accessories", Description = "A casual baseball cap with a versatile design for everyday outfits.", Price = 24, OldPrice = 30, Image = "/images/designer-cap.webp", Stock = 25, Featured = false, Badge = "NEW", Rating = 4.7 },
 
-if (productsChanged)
-    Save("products.json", products);
+            new() { Id = 16, Name = "Leather Travel Bag", Category = "Accessories", Description = "A stylish leather bag combining practical storage with a timeless look.", Price = 119, OldPrice = 149, Image = "/images/leather-travel-bag.webp", Stock = 12, Featured = true, Badge = "BEST SELLER", Rating = 4.9 },
 
+            new() { Id = 17, Name = "Wireless Pro Earbuds", Category = "Audio", Description = "Wireless earbuds offering convenient listening in a compact design.", Price = 89, OldPrice = 119, Image = "/images/wireless-earbuds.webp", Stock = 20, Featured = true, Badge = "TRENDING", Rating = 4.8 },
+
+            new() { Id = 18, Name = "White Graphic T-Shirt", Category = "Fashion", Description = "A white printed T-shirt with a casual everyday style.", Price = 24, OldPrice = 29, Image = "/images/white-printed-tshirt.webp", Stock = 30, Featured = false, Badge = "NEW", Rating = 4.7 },
+
+            new() { Id = 19, Name = "Black Graphic T-Shirt", Category = "Fashion", Description = "A black printed T-shirt with a distinctive colorful design.", Price = 29, OldPrice = 35, Image = "/images/black-printed-tshirt.webp", Stock = 25, Featured = true, Badge = "POPULAR", Rating = 4.9 }
+        };
+
+        bool productsChanged = false;
+
+        foreach (var product in newProducts)
+        {
+            if (!products.Any(p => p.Id == product.Id))
+            {
+                products.Add(product);
+                productsChanged = true;
+            }
+        }
+
+        if (productsChanged)
+            Save("products.json", products);
 
         if (!File.Exists(Path.Combine(folder, "orders.json")))
             Save("orders.json", new List<Order>());
