@@ -72,3 +72,123 @@
 .favorite-btn.is-favorite {
     color: #e05252;
 }
+
+/* Navigation state and interaction */
+.navlinks a {
+    position: relative;
+    padding: 10px 0;
+}
+
+.navlinks a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    height: 2px;
+    background: #9bc646;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .24s ease;
+}
+
+.navlinks a:hover::after,
+.navlinks a:focus-visible::after,
+.navlinks a.active::after {
+    transform: scaleX(1);
+}
+
+.navlinks a.active {
+    color: #4f702c;
+}
+
+.mobile-nav a {
+    width: fit-content;
+    border-bottom: 2px solid transparent;
+    padding: 4px 0;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a:focus-visible,
+.mobile-nav a.active {
+    color: #4f702c;
+    border-bottom-color: #9bc646;
+}
+
+/* Keep shop prices easy to scan while retaining the existing currency and values. */
+.shop-grid .prices b {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 11px;
+    border: 1px solid #dfe8ce;
+    border-radius: 3px;
+    background: #f5f8ef;
+    color: #3e5b25;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .01em;
+}
+
+.shop-grid .prices del {
+    font-size: 11px;
+}
+
+/* Cart quantity feedback and remove action */
+.qty-form input[aria-invalid="true"] {
+    border-color: #b54a3b;
+}
+
+.cart-update-status {
+    display: block;
+    min-height: 16px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid #edd7d3;
+    border-radius: 3px;
+    background: #fff8f6;
+    color: #a74336;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.remove-btn span {
+    font-size: 17px;
+    line-height: 12px;
+}
+
+.remove-btn:hover,
+.remove-btn:focus-visible {
+    border-color: #c96c5e;
+    background: #a74336;
+    color: #fff;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navlinks a::after,
+    .mobile-nav a {
+        transition: none;
+    }
+}

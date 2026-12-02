@@ -17,6 +17,7 @@
 mono_crash.*
 
 # Build results
+[Nn]ovaStore.Presentation/App_Data/keys/
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/

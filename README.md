@@ -10,7 +10,7 @@ Dependency direction is `Presentation → BusinessLogic → DataAccess`. Open `N
 
 ## Existing functionality
 
-The storefront supports product browsing, search, category filtering, sorting, product details, cart updates, checkout, customer registration/login/profile, and order history. The admin area supports product CRUD, product details, category management, and order status updates. Admin routes use the existing configured password and session-based sign-in. Set `AdminPassword` through a secure environment setting for deployments.
+The storefront supports product browsing, search, category filtering, sorting, product details, cart updates, checkout, customer registration/login/profile, and order history. The admin area supports product CRUD, product details, category management, and order status updates. Admin routes use cookie authentication and require the `Admin` role. Set `AdminPassword` through a secure environment setting; admin sign-in stays disabled when it is not configured.
 
 Products, orders, and accounts retain their original JSON format in `App_Data` under the app output folder. Category records are stored separately in `categories.json`; startup derives them from existing product category strings, so existing products remain associated without a database conversion. When upgrading from the original project output layout, existing JSON files are copied forward if the new output has no corresponding file; the source files are left untouched. The cart remains in ASP.NET Core session.
 
@@ -26,4 +26,13 @@ dotnet build NovaStore.slnx
 dotnet run --project NovaStore.Presentation
 ```
 
-The default admin password is `ChangeMe123!` for this demonstration project. The checkout is cash-on-delivery demo behavior and does not process payments. Product images use Unsplash URLs.
+The checkout is cash-on-delivery demo behavior and does not process payments. Product images use Unsplash URLs.
+
+Before starting the app locally, configure an admin password in the current PowerShell session:
+
+```powershell
+$env:AdminPassword = "use-a-unique-local-secret"
+dotnet run --project NovaStore.Presentation
+```
+
+For deployment, provide `AdminPassword` from the hosting platform's secret store. Do not commit the password or put it in `appsettings.json`.
