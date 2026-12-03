@@ -18,23 +18,23 @@ public class PaymentService
         return paymentMethod switch
         {
             "Cash" => "Cash on Delivery",
-            "Card" => "Credit / Debit Card (Demo)",
-            "Wallet" => "Mobile Wallet (Demo)",
+            "Card" => "Credit / Debit Card ",
+            "Wallet" => "Mobile Wallet ",
             _ => "Unknown Payment Method"
         };
     }
 
     public string ProcessPayment(string paymentMethod)
-    {
-        if (!IsValidPaymentMethod(paymentMethod))
-            return "Invalid payment method";
+{
+    if (!IsValidPaymentMethod(paymentMethod))
+        return "Invalid payment method";
 
-        return paymentMethod switch
-        {
-            "Cash" => "Cash on delivery selected.",
-            "Card" => "Demo only. No real payment processed.",
-            "Wallet" => "Demo only. No real payment processed.",
-            _ => "Invalid payment method"
-        };
-    }
+    return paymentMethod switch
+    {
+        "Cash" => "Cash on Delivery selected successfully.",
+        "Card" => "Card payment selected successfully.",
+        "Wallet" => "Mobile Wallet selected successfully.",
+        _ => "Invalid payment method"
+    };
+}
 }
