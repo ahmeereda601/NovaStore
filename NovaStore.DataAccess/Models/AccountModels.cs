@@ -39,8 +39,8 @@ public class RegisterInput
     [Required(ErrorMessage = "Please enter a password.")]
     [StringLength(100, MinimumLength = 8,
         ErrorMessage = "Password must be at least 8 characters long.")]
-    [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).+$",
-        ErrorMessage = "Password must include an uppercase letter, a lowercase letter, and a special character.")]
+    [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).+$",
+        ErrorMessage = "Password must include a number, uppercase and lowercase letters, and a special character.")]
     public string Password { get; set; } = "";
 
     [Required, Compare(nameof(Password),

@@ -1,36 +1,186 @@
-using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
+using NovaStore.DataAccess.Models;
+
 namespace NovaStore.Presentation.Controllers;
 
-public class AccountController(IStoreService store) : Controller
+public class AccountController(IUserService users, IStoreService store) : Controller
 {
-    private const string EmailKey = "CustomerEmail";
-    private const string NameKey = "CustomerName";
-    private readonly PasswordHasher<CustomerAccount> _hasher = new();
-    private string? CurrentEmail => HttpContext.Session.GetString(EmailKey);
-    private CustomerAccount? CurrentAccount => CurrentEmail is null ? null : store.FindAccount(CurrentEmail);
+    private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    [HttpGet] public IActionResult Register() => CurrentAccount is not null ? RedirectToAction(nameof(Profile)) : View(new RegisterInput());
-    [HttpPost, ValidateAntiForgeryToken] public IActionResult Register(RegisterInput input)
+    [HttpGet]
+    public async Task<IActionResult> Register()
     {
-        if(!ModelState.IsValid) return View(input);
-        var account = new CustomerAccount { FullName=input.FullName.Trim(), Email=input.Email.Trim(), Phone=input.Phone.Trim() };
-        account.PasswordHash = _hasher.HashPassword(account, input.Password);
-        if(!store.AddAccount(account)){ModelState.AddModelError(nameof(input.Email), "An account with this email already exists.");return View(input);}
-        SignIn(account, false); TempData["Toast"]="Welcome to NOVA! Your account has been created."; return RedirectToAction(nameof(Profile));
+        if (User.Identity?.IsAuthenticated == true)
+            return await AuthenticatedDestinationAsync();
+
+        return View(new RegisterInput());
     }
-    [HttpGet] public IActionResult Login(string? returnUrl=null) { if(CurrentAccount is not null)return RedirectToAction(nameof(Profile)); ViewBag.ReturnUrl=returnUrl; return View(new LoginInput()); }
-    [HttpPost, ValidateAntiForgeryToken] public IActionResult Login(LoginInput input,string? returnUrl=null)
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(RegisterInput input)
     {
-        ViewBag.ReturnUrl=returnUrl; if(!ModelState.IsValid)return View(input); var account=store.FindAccount(input.Email.Trim());
-        if(account is null || _hasher.VerifyHashedPassword(account,account.PasswordHash,input.Password)==PasswordVerificationResult.Failed){ModelState.AddModelError("", "The email or password is incorrect.");return View(input);}
-        SignIn(account,input.RememberMe); TempData["Toast"]="You are now signed in."; if(!string.IsNullOrWhiteSpace(returnUrl)&&Url.IsLocalUrl(returnUrl))return LocalRedirect(returnUrl); return RedirectToAction(nameof(Profile));
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var (user, result) = await users.RegisterAsync(input);
+        if (!result.Succeeded || user is null)
+        {
+            AddIdentityErrors(result.Errors, nameof(input.UserName));
+            return View(input);
+        }
+
+        SetCustomerSession(user);
+        TempData["Toast"] = "Welcome to NOVA! Your account has been created.";
+        return RedirectToAction(nameof(Profile));
     }
-    [HttpGet] public IActionResult Profile(){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login));return View(new ProfileInput{FullName=account.FullName,Email=account.Email,Phone=account.Phone});}
-    [HttpPost,ValidateAntiForgeryToken] public IActionResult Profile(ProfileInput input){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login));if(!ModelState.IsValid)return View(input);account.FullName=input.FullName.Trim();account.Email=input.Email.Trim();account.Phone=input.Phone.Trim();if(!store.UpdateAccount(account)){ModelState.AddModelError(nameof(input.Email),"That email is already used by another account.");return View(input);}SignIn(account,true);TempData["Toast"]="Your profile has been updated.";return RedirectToAction(nameof(Profile));}
-    public IActionResult MyOrders(){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login),new{returnUrl="/Account/MyOrders"});return View(store.Orders().Where(x=>string.Equals(x.Customer.Email,account.Email,StringComparison.OrdinalIgnoreCase)).ToList());}
-    [HttpPost,ValidateAntiForgeryToken] public IActionResult Logout(){HttpContext.Session.Remove(EmailKey);HttpContext.Session.Remove(NameKey);TempData["Toast"]="You have been signed out.";return RedirectToAction("Index","Home");}
-    private void SignIn(CustomerAccount account,bool remember){HttpContext.Session.SetString(EmailKey,account.Email);HttpContext.Session.SetString(NameKey,account.FullName);HttpContext.Session.SetString("AccountId",account.Id.ToString());if(remember)HttpContext.Session.SetString("RememberMe","true");}
+
+    [HttpGet]
+    public async Task<IActionResult> Login(string? returnUrl = null, string accountType = "User")
+    {
+        if (User.Identity?.IsAuthenticated == true)
+            return await AuthenticatedDestinationAsync();
+
+        ViewBag.ReturnUrl = returnUrl;
+        return View(new LoginInput
+        {
+            AccountType = accountType is "Admin" or "User" ? accountType : "User"
+        });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Login(LoginInput input, string? returnUrl = null)
+    {
+        ViewBag.ReturnUrl = returnUrl;
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var (user, result) = await users.LoginAsync(input);
+        if (!result.Succeeded || user is null)
+        {
+            ModelState.AddModelError(string.Empty,
+                "The username, password, or selected account type is incorrect.");
+            return View(input);
+        }
+
+        SetCustomerSession(user);
+        TempData["Toast"] = "You are now signed in.";
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
+
+        return await users.IsInRoleAsync(user, "Admin")
+            ? RedirectToAction("Index", "Admin")
+            : RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize(Roles = "User"), HttpGet]
+    public async Task<IActionResult> Profile()
+    {
+        var user = await CurrentUserAsync();
+        if (user is null)
+            return Challenge();
+
+        return View(new ProfileInput
+        {
+            FullName = user.FullName,
+            Email = user.Email ?? string.Empty,
+            Phone = user.PhoneNumber ?? string.Empty
+        });
+    }
+
+    [Authorize(Roles = "User"), HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Profile(ProfileInput input)
+    {
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var user = await CurrentUserAsync();
+        if (user is null)
+            return Challenge();
+
+        var result = await users.UpdateProfileAsync(user, input);
+        if (!result.Succeeded)
+        {
+            AddIdentityErrors(result.Errors, nameof(input.Email));
+            return View(input);
+        }
+
+        SetCustomerSession(user);
+        TempData["Toast"] = "Your profile has been updated.";
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize(Roles = "User"), HttpGet]
+    public async Task<IActionResult> MyOrders()
+    {
+        var user = await CurrentUserAsync();
+        if (user is null)
+            return Challenge();
+
+        var email = user.Email ?? string.Empty;
+        var orders = store.Orders()
+            .Where(order => string.Equals(
+                order.Customer.Email,
+                email,
+                StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        return View(orders);
+    }
+
+    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        await users.SignOutAsync();
+        HttpContext.Session.Remove("CustomerEmail");
+        HttpContext.Session.Remove("CustomerName");
+        HttpContext.Session.Remove("AccountId");
+        HttpContext.Session.Remove("RememberMe");
+        TempData["Toast"] = "You have been signed out.";
+        return RedirectToAction("Index", "Home");
+    }
+
+    [HttpGet]
+    public IActionResult AccessDenied() => View();
+
+    private async Task<ApplicationUser?> CurrentUserAsync() =>
+        CurrentUserId is { Length: > 0 } userId
+            ? await users.FindByIdAsync(userId)
+            : null;
+
+    private async Task<IActionResult> AuthenticatedDestinationAsync()
+    {
+        var user = await CurrentUserAsync();
+        if (user is not null && await users.IsInRoleAsync(user, "Admin"))
+            return RedirectToAction("Index", "Admin");
+
+        return RedirectToAction(nameof(Profile));
+    }
+
+    private void SetCustomerSession(ApplicationUser user)
+    {
+        if (user.StoreAccountId is not int accountId)
+            return;
+
+        HttpContext.Session.SetString("AccountId", accountId.ToString());
+        HttpContext.Session.SetString("CustomerEmail", user.Email ?? string.Empty);
+        HttpContext.Session.SetString("CustomerName", user.FullName);
+    }
+
+    private void AddIdentityErrors(IEnumerable<Microsoft.AspNetCore.Identity.IdentityError> errors,
+        string fallbackKey)
+    {
+        foreach (var error in errors)
+        {
+            var key = error.Code.Contains("Email", StringComparison.OrdinalIgnoreCase)
+                ? nameof(RegisterInput.Email)
+                : error.Code.Contains("UserName", StringComparison.OrdinalIgnoreCase)
+                    ? nameof(RegisterInput.UserName)
+                    : error.Code.Contains("Password", StringComparison.OrdinalIgnoreCase)
+                        ? nameof(RegisterInput.Password)
+                        : fallbackKey;
+            ModelState.AddModelError(key, error.Description);
+        }
+    }
 }
