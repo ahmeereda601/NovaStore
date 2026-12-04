@@ -119,6 +119,13 @@ if (cart) {
     });
 }
 
+document.querySelector('[data-clear-login-credentials]')?.addEventListener('change', (event) => {
+    const form = event.currentTarget.closest('form');
+    form?.querySelectorAll('[data-login-credential]').forEach((input) => {
+        input.value = '';
+    });
+});
+
 document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
     const input = document.getElementById(toggle.dataset.passwordToggle);
     if (!input) return;

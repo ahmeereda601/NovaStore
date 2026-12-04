@@ -6,17 +6,17 @@
         <div class="eyebrow">GOOD TO SEE YOU AGAIN</div>
         <h1>Welcome <em>back.</em></h1>
         <p class="account-intro">Log in to view your profile and order history.</p>
-        <form asp-action="Login" method="post" class="account-form">
+        <form asp-action="Login" method="post" class="account-form" id="loginForm">
             <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="validation"></div>
 
             <label asp-for="UserNameOrEmail">Username or email</label>
-            <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Your username or email" />
+            <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Your username or email" data-login-credential />
             <span asp-validation-for="UserNameOrEmail" class="field-error"></span>
 
             <label asp-for="Password">Password</label>
             <div class="password-field">
-                <input asp-for="Password" type="password" autocomplete="current-password" placeholder="Your password" />
+                <input asp-for="Password" type="password" autocomplete="current-password" placeholder="Your password" data-login-credential />
                 <button class="password-toggle" type="button" data-password-toggle="Password"
                         aria-label="Show password" aria-pressed="false">
                     <svg data-eye viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -26,7 +26,7 @@
             <span asp-validation-for="Password" class="field-error"></span>
 
             <label asp-for="AccountType">Account type</label>
-            <select asp-for="AccountType">
+            <select asp-for="AccountType" data-clear-login-credentials>
                 <option value="User">Normal user</option>
                 <option value="Admin">Admin</option>
             </select>
