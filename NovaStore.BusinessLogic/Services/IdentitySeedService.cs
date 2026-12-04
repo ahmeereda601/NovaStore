@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using NovaStore.DataAccess.Models;
@@ -108,9 +109,22 @@ public sealed class IdentitySeedService
             }
             else if (user.StoreAccountId != account.Id)
             {
-                user.StoreAccountId = account.Id;
-                var updateResult = await _userManager.UpdateAsync(user);
-                EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
+                var linkedUser = await _userManager.Users
+                    .FirstOrDefaultAsync(existingUser =>
+                        existingUser.StoreAccountId == account.Id);
+
+                if (linkedUser is not null && linkedUser.Id != user.Id)
+                {
+                    _logger.LogWarning(
+                        "Could not link legacy account {AccountId}; it is already linked to another Identity user.",
+                        account.Id);
+                }
+                else
+                {
+                    user.StoreAccountId = account.Id;
+                    var updateResult = await _userManager.UpdateAsync(user);
+                    EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
+                }
             }
 
             if (!await _userManager.IsInRoleAsync(user, "Admin") &&
