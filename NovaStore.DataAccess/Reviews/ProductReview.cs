@@ -1,12 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace NovaStore.DataAccess.Models;
+namespace NovaStore.DataAccess.Reviews;
 
 public class ProductReview
 {
     public int Id { get; set; }
     public int ProductId { get; set; }
-    public int CustomerId { get; set; }
+    public string CustomerId { get; set; } = "";
 
     [Required, StringLength(80)]
     public string CustomerName { get; set; } = "";
@@ -18,6 +18,6 @@ public class ProductReview
     public string Text { get; set; } = "";
 
     public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
-    public List<int> HelpfulCustomerIds { get; set; } = new();
+    public List<string> HelpfulCustomerIds { get; set; } = new();
     public int HelpfulCount => HelpfulCustomerIds.Count;
 }

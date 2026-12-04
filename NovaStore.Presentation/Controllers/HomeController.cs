@@ -1,19 +1,22 @@
 
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.BusinessLogic.Services;
+using System.Security.Claims;
 
 namespace NovaStore.Presentation.Controllers;
 
 public class HomeController : Controller
 {
     private readonly IStoreService _store;
+    private readonly IUserService _users;
 
-    public HomeController(IStoreService store)
+    public HomeController(IStoreService store, IUserService users)
     {
         _store = store;
+        _users = users;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
         ViewBag.Featured = _store.Products()
             .Where(x => x.Featured)
@@ -23,13 +26,9 @@ public class HomeController : Controller
             .Take(8)
             .ToList();
 
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
-
-        var account = int.TryParse(accountIdValue, out int accountId)
-            ? _store.FindAccount(accountId)
-            : null;
-
-        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var user = string.IsNullOrEmpty(userId) ? null : await _users.FindById(userId);
+        ViewBag.FavoriteProductIds = user?.FavoriteProductIds ?? new List<int>();
 
         return View();
     }

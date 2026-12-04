@@ -1,15 +1,14 @@
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
 public interface IStoreService
 {
-    List<CustomerAccount> Accounts();
-    CustomerAccount? FindAccount(string email);
-    CustomerAccount? FindAccount(int id);
-    bool AddAccount(CustomerAccount account);
-    bool UpdateAccount(CustomerAccount account);
-    bool DeleteAccount(int id);
+    List<LegacyCustomerAccount> LegacyAccounts();
+    void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();
     Product? Find(int id);
@@ -25,11 +24,8 @@ public interface IStoreService
     void AddOrder(Order order);
     void UpdateStatus(string id, string status);
 
-    bool AddFavorite(int accountId, int productId);
-    bool RemoveFavorite(int accountId, int productId);
-
     List<ProductReview> Reviews(int productId);
     RatingSummary GetRatingSummary(int productId);
-    bool AddReview(int productId, int customerId, string customerName, ReviewInput input);
-    bool AddHelpfulVote(int reviewId, int customerId);
+    bool AddReview(int productId, string customerId, string customerName, ReviewInput input);
+    bool AddHelpfulVote(int reviewId, string customerId);
 }

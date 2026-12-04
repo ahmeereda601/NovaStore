@@ -1,6 +1,6 @@
 @inject NovaStore.BusinessLogic.Services.IStoreService Store
 @{
-    var count = Context.Session.GetCart().Sum(x => x.Quantity);
+    var count = Context.Session.GetCart().Items.Sum(x => x.Quantity);
     var categories = Store.Categories().Select(x => x.Name).Take(5).ToList();
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();

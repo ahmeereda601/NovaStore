@@ -1,5 +1,8 @@
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.Repositories;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
@@ -12,28 +15,10 @@ public sealed class StoreService : IStoreService
         _repository = repository;
     }
 
-    public List<CustomerAccount> Accounts() => _repository.Accounts();
+    public List<LegacyCustomerAccount> LegacyAccounts() => _repository.LegacyAccounts();
 
-    public CustomerAccount? FindAccount(string email) =>
-        _repository.FindAccount(email);
-
-    public CustomerAccount? FindAccount(int id) =>
-        _repository.FindAccount(id);
-
-    public bool AddAccount(CustomerAccount account) =>
-        _repository.AddAccount(account);
-
-    public bool UpdateAccount(CustomerAccount account) =>
-        _repository.UpdateAccount(account);
-
-    public bool DeleteAccount(int id) =>
-        _repository.DeleteAccount(id);
-
-    public bool AddFavorite(int accountId, int productId) =>
-        _repository.AddFavorite(accountId, productId);
-
-    public bool RemoveFavorite(int accountId, int productId) =>
-        _repository.RemoveFavorite(accountId, productId);
+    public void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds) =>
+        _repository.MigrateLegacyCustomerIds(customerIds);
 
     public List<Product> Products() => _repository.Products().Select(WithReviewRating).ToList();
 
@@ -79,9 +64,9 @@ public sealed class StoreService : IStoreService
         };
     }
 
-    public bool AddReview(int productId, int customerId, string customerName, ReviewInput input)
+    public bool AddReview(int productId, string customerId, string customerName, ReviewInput input)
     {
-        if (_repository.Find(productId) is null || _repository.FindAccount(customerId) is null ||
+        if (_repository.Find(productId) is null || string.IsNullOrWhiteSpace(customerId) ||
             input.Rating is < 1 or > 5 || string.IsNullOrWhiteSpace(input.Text) || input.Text.Trim().Length is < 3 or > 2000)
             return false;
 
@@ -96,7 +81,7 @@ public sealed class StoreService : IStoreService
         });
     }
 
-    public bool AddHelpfulVote(int reviewId, int customerId) => _repository.AddHelpfulVote(reviewId, customerId);
+    public bool AddHelpfulVote(int reviewId, string customerId) => _repository.AddHelpfulVote(reviewId, customerId);
 
     private Product WithReviewRating(Product product)
     {

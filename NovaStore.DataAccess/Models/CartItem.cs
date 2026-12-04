@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace NovaStore.DataAccess.Models;
 
-public class CartLine
+public class CartItem
 {
     public int ProductId { get; set; }
 

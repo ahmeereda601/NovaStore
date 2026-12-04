@@ -1,6 +1,6 @@
 using System.Linq;
 
-namespace NovaStore.DataAccess.Models;
+namespace NovaStore.DataAccess.ViewModels;
 
 public class RatingSummary
 {

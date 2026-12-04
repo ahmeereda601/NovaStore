@@ -1,6 +1,9 @@
 
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Reviews;
+using NovaStore.DataAccess.ViewModels;
 using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
@@ -8,13 +11,15 @@ namespace NovaStore.Presentation.Controllers;
 public class ShopController : Controller
 {
     private readonly IStoreService _store;
+    private readonly IUserService _users;
 
-    public ShopController(IStoreService store)
+    public ShopController(IStoreService store, IUserService users)
     {
         _store = store;
+        _users = users;
     }
 
-    public IActionResult Index(string? category, string? q, string sort = "featured")
+    public async Task<IActionResult> Index(string? category, string? q, string sort = "featured")
     {
         var all = _store.Products().AsEnumerable();
 
@@ -44,18 +49,13 @@ public class ShopController : Controller
         ViewBag.Sort = sort;
         ViewBag.Categories = _store.Categories().Select(x => x.Name).Order().ToList();
 
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
-
-        var account = int.TryParse(accountIdValue, out int accountId)
-            ? _store.FindAccount(accountId)
-            : null;
-
-        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
+        var customer = await CurrentCustomer();
+        ViewBag.FavoriteProductIds = customer?.FavoriteProductIds ?? new List<int>();
 
         return View(all.ToList());
     }
 
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
         var p = _store.Find(id);
 
@@ -67,29 +67,24 @@ public class ShopController : Controller
             .Take(4)
             .ToList();
 
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
+        var customer = await CurrentCustomer();
+        ViewBag.FavoriteProductIds = customer?.FavoriteProductIds ?? new List<int>();
 
-        var account = int.TryParse(accountIdValue, out int accountId)
-            ? _store.FindAccount(accountId)
-            : null;
-
-        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
-
-        return View(BuildDetailsModel(p, account));
+        return View(BuildDetailsModel(p, customer));
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult AddReview(int id, ReviewInput input)
+    public async Task<IActionResult> AddReview(int id, ReviewInput input)
     {
-        var account = CurrentCustomer();
-        if (account is null)
+        var customer = await CurrentCustomer();
+        if (customer is null)
             return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id }) });
         var product = _store.Find(id);
         if (product is null) return NotFound();
 
         if (!ModelState.IsValid)
-            return View("Details", BuildDetailsModel(product, account, input));
-        if (!_store.AddReview(id, account.Id, account.FullName, input))
+            return View("Details", BuildDetailsModel(product, customer, input));
+        if (!_store.AddReview(id, customer.Id, customer.FullName, input))
         {
             TempData["ReviewError"] = "You have already reviewed this product, or the review could not be saved.";
         }
@@ -98,48 +93,48 @@ public class ShopController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult Helpful(int reviewId, int productId)
+    public async Task<IActionResult> Helpful(int reviewId, int productId)
     {
-        var account = CurrentCustomer();
-        if (account is null)
+        var customer = await CurrentCustomer();
+        if (customer is null)
             return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id = productId }) });
-        if (_store.AddHelpfulVote(reviewId, account.Id)) TempData["Toast"] = "Thanks for your feedback.";
+        if (_store.AddHelpfulVote(reviewId, customer.Id)) TempData["Toast"] = "Thanks for your feedback.";
         else TempData["ReviewError"] = "You have already voted, or this vote is not available.";
         return RedirectToAction(nameof(Details), new { id = productId });
     }
 
-    private CustomerAccount? CurrentCustomer()
+    private async Task<ApplicationUser?> CurrentCustomer()
     {
-        return int.TryParse(User.FindFirst("StoreAccountId")?.Value, out var accountId)
-            ? _store.FindAccount(accountId) : null;
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return string.IsNullOrEmpty(userId) ? null : await _users.FindById(userId);
     }
 
-    private ProductDetailsViewModel BuildDetailsModel(Product product, CustomerAccount? account, ReviewInput? input = null)
+    private ProductDetailsViewModel BuildDetailsModel(Product product, ApplicationUser? customer,
+        ReviewInput? input = null)
     {
         var reviews = _store.Reviews(product.Id);
         ViewBag.Related = _store.Products()
             .Where(x => x.Category == product.Category && x.Id != product.Id)
             .Take(4)
             .ToList();
-        ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
+        ViewBag.FavoriteProductIds = customer?.FavoriteProductIds ?? new List<int>();
         return new ProductDetailsViewModel
         {
             Product = product,
             Reviews = reviews,
             Rating = _store.GetRatingSummary(product.Id),
             ReviewInput = input ?? new ReviewInput(),
-            IsAuthenticated = account is not null,
-            CurrentCustomerId = account?.Id,
-            HasReviewed = account is not null && reviews.Any(x => x.CustomerId == account.Id)
+            IsAuthenticated = customer is not null,
+            CurrentCustomerId = customer?.Id,
+            HasReviewed = customer is not null && reviews.Any(x => x.CustomerId == customer.Id)
         };
     }
 
     [HttpGet]
-    public IActionResult Favorites()
+    public async Task<IActionResult> Favorites()
     {
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
-
-        if (!int.TryParse(accountIdValue, out int accountId))
+        var customer = await CurrentCustomer();
+        if (customer is null)
         {
             return RedirectToAction("Login", "Account", new
             {
@@ -147,27 +142,21 @@ public class ShopController : Controller
             });
         }
 
-        var account = _store.FindAccount(accountId);
-
-        if (account == null)
-            return RedirectToAction("Login", "Account");
-
         var products = _store.Products()
-            .Where(p => account.FavoriteProductIds.Contains(p.Id))
+            .Where(p => customer.FavoriteProductIds.Contains(p.Id))
             .ToList();
 
-        ViewBag.FavoriteProductIds = account.FavoriteProductIds;
+        ViewBag.FavoriteProductIds = customer.FavoriteProductIds;
 
         return View(products);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult AddFavorite(int id, string? returnUrl = null)
+    public async Task<IActionResult> AddFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
-
-        if (!int.TryParse(accountIdValue, out int accountId))
+        var customer = await CurrentCustomer();
+        if (customer is null)
         {
             var destination = returnUrl ?? Url.Action(nameof(Details), new { id });
 
@@ -177,7 +166,7 @@ public class ShopController : Controller
             });
         }
 
-        if (_store.AddFavorite(accountId, id))
+        if (await _users.AddFavorite(customer.Id, id))
             TempData["Toast"] = "Added to your favorites.";
         else
             TempData["Toast"] = "Could not add this product to favorites.";
@@ -190,14 +179,13 @@ public class ShopController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult RemoveFavorite(int id, string? returnUrl = null)
+    public async Task<IActionResult> RemoveFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
-
-        if (!int.TryParse(accountIdValue, out int accountId))
+        var customer = await CurrentCustomer();
+        if (customer is null)
             return RedirectToAction("Login", "Account");
 
-        if (_store.RemoveFavorite(accountId, id))
+        if (await _users.RemoveFavorite(customer.Id, id))
             TempData["Toast"] = "Removed from your favorites.";
         else
             TempData["Toast"] = "Could not remove this product.";

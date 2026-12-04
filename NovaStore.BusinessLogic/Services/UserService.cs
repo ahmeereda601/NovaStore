@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.Repositories;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
@@ -26,7 +27,7 @@ public sealed class UserService : IUserService
         var userName = input.UserName.Trim();
         var email = input.Email.Trim();
 
-        if (await _users.FindByEmail(email) is not null || _store.FindAccount(email) is not null)
+        if (await _users.FindByEmail(email) is not null)
             return (null, Failed("DuplicateEmail", "That email address is already registered."));
 
         var user = new ApplicationUser
@@ -58,28 +59,6 @@ public sealed class UserService : IUserService
         {
             await _userManager.DeleteAsync(user);
             return (null, roleResult);
-        }
-
-        var account = new CustomerAccount
-        {
-            FullName = user.FullName,
-            Email = email,
-            Phone = input.Phone.Trim()
-        };
-
-        if (!_store.AddAccount(account))
-        {
-            await _userManager.DeleteAsync(user);
-            return (null, Failed("DuplicateEmail", "That email address is already registered."));
-        }
-
-        user.StoreAccountId = account.Id;
-        var linkResult = await _userManager.UpdateAsync(user);
-        if (!linkResult.Succeeded)
-        {
-            _store.DeleteAccount(account.Id);
-            await _userManager.DeleteAsync(user);
-            return (null, linkResult);
         }
 
         await _signInManager.SignInAsync(user, isPersistent: false);
@@ -124,13 +103,6 @@ public sealed class UserService : IUserService
         if (existingUser is not null && existingUser.Id != user.Id)
             return Failed("DuplicateEmail", "That email address is already used by another account.");
 
-        var account = user.StoreAccountId is int accountId
-            ? _store.FindAccount(accountId)
-            : null;
-        var existingAccount = _store.FindAccount(email);
-        if (existingAccount is not null && existingAccount.Id != account?.Id)
-            return Failed("DuplicateEmail", "That email address is already used by another account.");
-
         if (!string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase))
         {
             IdentityResult emailResult;
@@ -150,6 +122,8 @@ public sealed class UserService : IUserService
         }
 
         user.FullName = input.FullName.Trim();
+        user.Address = input.Address?.Trim();
+        user.City = input.City?.Trim();
         var phoneResult = await _userManager.SetPhoneNumberAsync(user, input.Phone.Trim());
         if (!phoneResult.Succeeded)
             return phoneResult;
@@ -158,17 +132,36 @@ public sealed class UserService : IUserService
         if (!updateResult.Succeeded)
             return updateResult;
 
-        if (account is not null)
-        {
-            account.FullName = user.FullName;
-            account.Email = email;
-            account.Phone = input.Phone.Trim();
-            if (!_store.UpdateAccount(account))
-                return Failed("DuplicateEmail", "That email address is already used by another account.");
-        }
-
         await _signInManager.RefreshSignInAsync(user);
         return IdentityResult.Success;
+    }
+
+    public async Task<bool> AddFavorite(string userId, int productId)
+    {
+        if (_store.Find(productId) is null)
+            return false;
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return false;
+
+        if (user.FavoriteProductIds.Contains(productId))
+            return true;
+
+        user.FavoriteProductIds = user.FavoriteProductIds.Append(productId).ToList();
+        return (await _userManager.UpdateAsync(user)).Succeeded;
+    }
+
+    public async Task<bool> RemoveFavorite(string userId, int productId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return false;
+
+        user.FavoriteProductIds = user.FavoriteProductIds
+            .Where(favoriteId => favoriteId != productId)
+            .ToList();
+        return (await _userManager.UpdateAsync(user)).Succeeded;
     }
 
     public async Task SignOut() =>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.BusinessLogic.Services;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.Presentation.Controllers;
 
@@ -93,7 +94,9 @@ public class AccountController : Controller
         {
             FullName = user.FullName,
             Email = user.Email ?? string.Empty,
-            Phone = user.PhoneNumber ?? string.Empty
+            Phone = user.PhoneNumber ?? string.Empty,
+            Address = user.Address,
+            City = user.City
         });
     }
 
@@ -127,10 +130,11 @@ public class AccountController : Controller
 
         var email = user.Email ?? string.Empty;
         var orders = _store.Orders()
-            .Where(order => string.Equals(
-                order.Customer.Email,
-                email,
-                StringComparison.OrdinalIgnoreCase))
+            .Where(order => order.CustomerId == user.Id ||
+                (string.IsNullOrEmpty(order.CustomerId) && string.Equals(
+                    order.Customer.Email,
+                    email,
+                    StringComparison.OrdinalIgnoreCase)))
             .ToList();
         return View(orders);
     }

@@ -1,4 +1,6 @@
-namespace NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Models;
+
+namespace NovaStore.DataAccess.ViewModels;
 
 public class CartDisplay
 {

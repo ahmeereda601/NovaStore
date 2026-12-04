@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace NovaStore.DataAccess.Models;
+namespace NovaStore.DataAccess.ViewModels;
 
 public class RegisterInput
 {
