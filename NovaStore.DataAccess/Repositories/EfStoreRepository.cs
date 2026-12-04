@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.Reviews;
 
@@ -16,7 +15,7 @@ public sealed class EfStoreRepository : IStoreRepository
         _legacyData = legacyData;
     }
 
-    public List<LegacyCustomerAccount> LegacyAccounts() =>
+    public List<ApplicationUser> LegacyAccounts() =>
         _legacyData.LegacyAccounts();
 
     public void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds) =>

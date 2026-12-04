@@ -1,5 +1,4 @@
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.ViewModels;
 
@@ -7,7 +6,7 @@ namespace NovaStore.BusinessLogic.Services;
 
 public interface IStoreService
 {
-    List<LegacyCustomerAccount> LegacyAccounts();
+    List<ApplicationUser> LegacyAccounts();
     void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();

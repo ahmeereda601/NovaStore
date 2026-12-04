@@ -1,12 +1,11 @@
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
 
 namespace NovaStore.DataAccess.Repositories;
 
 public interface IStoreRepository
 {
-    List<LegacyCustomerAccount> LegacyAccounts();
+    List<ApplicationUser> LegacyAccounts();
     void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();

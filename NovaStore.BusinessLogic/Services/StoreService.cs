@@ -1,5 +1,4 @@
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.Repositories;
 using NovaStore.DataAccess.ViewModels;
@@ -15,7 +14,7 @@ public sealed class StoreService : IStoreService
         _repository = repository;
     }
 
-    public List<LegacyCustomerAccount> LegacyAccounts() => _repository.LegacyAccounts();
+    public List<ApplicationUser> LegacyAccounts() => _repository.LegacyAccounts();
 
     public void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds) =>
         _repository.MigrateLegacyCustomerIds(customerIds);

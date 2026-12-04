@@ -1,6 +1,5 @@
 using System.Text.Json;
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.Serialization;
 
@@ -187,7 +186,7 @@ public class JsonStoreRepository
             Save("orders.json", new List<Order>());
 
         if (!File.Exists(Path.Combine(folder, "accounts.json")))
-            Save("accounts.json", new List<LegacyCustomerAccount>());
+            Save("accounts.json", new List<ApplicationUser>());
 
         if (!File.Exists(Path.Combine(folder, "reviews.json")))
             Save("reviews.json", new List<ProductReview>());
@@ -286,8 +285,79 @@ public class JsonStoreRepository
         }
     }
 
-    public List<LegacyCustomerAccount> LegacyAccounts() =>
-        Read<LegacyCustomerAccount>("accounts.json");
+    public List<ApplicationUser> LegacyAccounts() =>
+        Read<JsonElement>("accounts.json")
+            .Select(account => new ApplicationUser
+            {
+                LegacyCustomerId = GetInt(account, "Id"),
+                FullName = GetString(account, "FullName"),
+                Email = GetString(account, "Email"),
+                PhoneNumber = GetString(account, "PhoneNumber", "Phone"),
+                PasswordHash = GetString(account, "PasswordHash"),
+                FavoriteProductIds = GetIntList(account, "FavoriteProductIds"),
+                CreatedAt = GetDateTime(account, "CreatedAt")
+            })
+            .Where(account => account.LegacyCustomerId.HasValue)
+            .ToList();
+
+    private static string GetString(JsonElement element, params string[] names)
+    {
+        var value = FindProperty(element, names);
+        if (value is null)
+            return "";
+
+        return value.Value.ValueKind switch
+        {
+            JsonValueKind.String => value.Value.GetString() ?? "",
+            JsonValueKind.Number => value.Value.GetRawText(),
+            _ => ""
+        };
+    }
+
+    private static int? GetInt(JsonElement element, params string[] names)
+    {
+        var value = FindProperty(element, names);
+        if (value is null)
+            return null;
+
+        if (value.Value.ValueKind == JsonValueKind.Number &&
+            value.Value.TryGetInt32(out var number))
+            return number;
+
+        return int.TryParse(GetString(element, names), out number) ? number : null;
+    }
+
+    private static List<int> GetIntList(JsonElement element, string name)
+    {
+        var value = FindProperty(element, name);
+        if (value is null || value.Value.ValueKind != JsonValueKind.Array)
+            return new();
+
+        return value.Value.EnumerateArray()
+            .Where(item => item.ValueKind == JsonValueKind.Number && item.TryGetInt32(out _))
+            .Select(item => item.GetInt32())
+            .ToList();
+    }
+
+    private static DateTime GetDateTime(JsonElement element, string name)
+    {
+        var value = FindProperty(element, name);
+        return value is not null && value.Value.ValueKind == JsonValueKind.String &&
+               value.Value.TryGetDateTime(out var createdAt)
+            ? createdAt
+            : DateTime.UtcNow;
+    }
+
+    private static JsonElement? FindProperty(JsonElement element, params string[] names)
+    {
+        foreach (var property in element.EnumerateObject())
+        {
+            if (names.Any(name => property.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                return property.Value;
+        }
+
+        return null;
+    }
 
     public void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds)
     {
