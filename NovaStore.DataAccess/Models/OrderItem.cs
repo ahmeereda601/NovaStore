@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NovaStore.DataAccess.Models;
 
 public class OrderItem
@@ -11,5 +13,6 @@ public class OrderItem
     public int Quantity { get; set; }
     public string Image { get; set; } = "";
 
+    [JsonIgnore]
     public Order? Order { get; set; }
 }
