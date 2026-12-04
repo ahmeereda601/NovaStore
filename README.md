@@ -37,4 +37,4 @@ Remove-Variable adminSecret
 dotnet run --project NovaStore.Presentation
 ```
 
-For deployment, provide `AdminSeedPassword` from the hosting platform's secret store. Do not commit the password or put it in `appsettings.json`.
+For deployment, provide `AdminSeedPassword` from the hosting platform's secret store. Do not commit the password or put it in `appsettings.json`. If `AdminSeedPassword` is missing, startup continues, but the default Admin account is not created.
