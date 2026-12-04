@@ -103,11 +103,11 @@ public sealed class UserService(
         return (user, SignInResult.Success);
     }
 
-    public Task<ApplicationUser?> FindById(string id) =>
-        users.FindById(id);
+    public async Task<ApplicationUser?> FindById(string id) =>
+        await users.FindById(id);
 
-    public Task<bool> IsInRole(ApplicationUser user, string role) =>
-        userManager.IsInRoleAsync(user, role);
+    public async Task<bool> IsInRole(ApplicationUser user, string role) =>
+        await userManager.IsInRoleAsync(user, role);
 
     public async Task<IdentityResult> UpdateProfile(
         ApplicationUser user,
@@ -165,7 +165,8 @@ public sealed class UserService(
         return IdentityResult.Success;
     }
 
-    public Task SignOut() => signInManager.SignOutAsync();
+    public async Task SignOut() =>
+        await signInManager.SignOutAsync();
 
     private static IdentityResult Failed(string code, string description) =>
         IdentityResult.Failed(new IdentityError { Code = code, Description = description });
