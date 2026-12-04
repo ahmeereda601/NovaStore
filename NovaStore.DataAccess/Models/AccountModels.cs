@@ -2,6 +2,23 @@ using System.ComponentModel.DataAnnotations;
 
 namespace NovaStore.DataAccess.Models;
 
+public class CustomerAccount
+{
+    public int Id { get; set; }
+
+    public string FullName { get; set; } = "";
+
+    public string Email { get; set; } = "";
+
+    public string Phone { get; set; } = "";
+
+    public string PasswordHash { get; set; } = "";
+
+    public List<int> FavoriteProductIds { get; set; } = new();
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
 public class RegisterInput
 {
     [Required, StringLength(80, MinimumLength = 2)]
@@ -29,4 +46,32 @@ public class RegisterInput
     [Required, Compare(nameof(Password),
         ErrorMessage = "Passwords do not match.")]
     public string ConfirmPassword { get; set; } = "";
+}
+
+public class LoginInput
+{
+    [Display(Name = "Username or email")]
+    [Required, StringLength(256, ErrorMessage = "Enter your username or email address.")]
+    public string UserNameOrEmail { get; set; } = "";
+
+    [Required]
+    public string Password { get; set; } = "";
+
+    [Required]
+    [RegularExpression("^(Admin|User)$", ErrorMessage = "Choose a valid account type.")]
+    public string AccountType { get; set; } = "User";
+
+    public bool RememberMe { get; set; }
+}
+
+public class ProfileInput
+{
+    [Required, StringLength(80, MinimumLength = 2)]
+    public string FullName { get; set; } = "";
+
+    [Required, EmailAddress, StringLength(150)]
+    public string Email { get; set; } = "";
+
+    [Phone, StringLength(30)]
+    public string Phone { get; set; } = "";
 }
