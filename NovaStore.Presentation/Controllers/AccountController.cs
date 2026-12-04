@@ -14,7 +14,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     public async Task<IActionResult> Register()
     {
         if (User.Identity?.IsAuthenticated == true)
-            return await AuthenticatedDestinationAsync();
+            return await AuthenticatedDestination();
 
         return View(new RegisterInput());
     }
@@ -25,7 +25,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!ModelState.IsValid)
             return View(input);
 
-        var (user, result) = await users.RegisterAsync(input);
+        var (user, result) = await users.Register(input);
         if (!result.Succeeded || user is null)
         {
             AddIdentityErrors(result.Errors, nameof(input.UserName));
@@ -40,7 +40,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     public async Task<IActionResult> Login(string? returnUrl = null, string accountType = "User")
     {
         if (User.Identity?.IsAuthenticated == true)
-            return await AuthenticatedDestinationAsync();
+            return await AuthenticatedDestination();
 
         ViewBag.ReturnUrl = returnUrl;
         return View(new LoginInput
@@ -56,7 +56,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!ModelState.IsValid)
             return View(input);
 
-        var (user, result) = await users.LoginAsync(input);
+        var (user, result) = await users.Login(input);
         if (!result.Succeeded || user is null)
         {
             ModelState.AddModelError(string.Empty,
@@ -68,7 +68,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl);
 
-        return await users.IsInRoleAsync(user, "Admin")
+        return await users.IsInRole(user, "Admin")
             ? RedirectToAction("Index", "Admin")
             : RedirectToAction(nameof(Profile));
     }
@@ -76,7 +76,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     [Authorize(Roles = "User"), HttpGet]
     public async Task<IActionResult> Profile()
     {
-        var user = await CurrentUserAsync();
+        var user = await CurrentUser();
         if (user is null)
             return Challenge();
 
@@ -94,11 +94,11 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!ModelState.IsValid)
             return View(input);
 
-        var user = await CurrentUserAsync();
+        var user = await CurrentUser();
         if (user is null)
             return Challenge();
 
-        var result = await users.UpdateProfileAsync(user, input);
+        var result = await users.UpdateProfile(user, input);
         if (!result.Succeeded)
         {
             AddIdentityErrors(result.Errors, nameof(input.Email));
@@ -112,7 +112,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     [Authorize(Roles = "User"), HttpGet]
     public async Task<IActionResult> MyOrders()
     {
-        var user = await CurrentUserAsync();
+        var user = await CurrentUser();
         if (user is null)
             return Challenge();
 
@@ -129,7 +129,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     [Authorize, HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        await users.SignOutAsync();
+        await users.SignOut();
         TempData["Toast"] = "You have been signed out.";
         return RedirectToAction("Index", "Home");
     }
@@ -137,15 +137,15 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     [HttpGet]
     public IActionResult AccessDenied() => View();
 
-    private async Task<ApplicationUser?> CurrentUserAsync() =>
+    private async Task<ApplicationUser?> CurrentUser() =>
         CurrentUserId is { Length: > 0 } userId
-            ? await users.FindByIdAsync(userId)
+            ? await users.FindById(userId)
             : null;
 
-    private async Task<IActionResult> AuthenticatedDestinationAsync()
+    private async Task<IActionResult> AuthenticatedDestination()
     {
-        var user = await CurrentUserAsync();
-        if (user is not null && await users.IsInRoleAsync(user, "Admin"))
+        var user = await CurrentUser();
+        if (user is not null && await users.IsInRole(user, "Admin"))
             return RedirectToAction("Index", "Admin");
 
         return RedirectToAction(nameof(Profile));

@@ -11,7 +11,7 @@ public sealed class UserService(
     SignInManager<ApplicationUser> signInManager,
     IStoreService store) : IUserService
 {
-    public async Task<(ApplicationUser? User, IdentityResult Result)> RegisterAsync(
+    public async Task<(ApplicationUser? User, IdentityResult Result)> Register(
         RegisterInput input)
     {
         var userName = input.UserName.Trim();
@@ -77,7 +77,7 @@ public sealed class UserService(
         return (user, IdentityResult.Success);
     }
 
-    public async Task<(ApplicationUser? User, SignInResult Result)> LoginAsync(
+    public async Task<(ApplicationUser? User, SignInResult Result)> Login(
         LoginInput input)
     {
         var login = input.UserNameOrEmail.Trim();
@@ -103,13 +103,13 @@ public sealed class UserService(
         return (user, SignInResult.Success);
     }
 
-    public Task<ApplicationUser?> FindByIdAsync(string id) =>
+    public Task<ApplicationUser?> FindById(string id) =>
         users.FindById(id);
 
-    public Task<bool> IsInRoleAsync(ApplicationUser user, string role) =>
+    public Task<bool> IsInRole(ApplicationUser user, string role) =>
         userManager.IsInRoleAsync(user, role);
 
-    public async Task<IdentityResult> UpdateProfileAsync(
+    public async Task<IdentityResult> UpdateProfile(
         ApplicationUser user,
         ProfileInput input)
     {
@@ -165,7 +165,7 @@ public sealed class UserService(
         return IdentityResult.Success;
     }
 
-    public Task SignOutAsync() => signInManager.SignOutAsync();
+    public Task SignOut() => signInManager.SignOutAsync();
 
     private static IdentityResult Failed(string code, string description) =>
         IdentityResult.Failed(new IdentityError { Code = code, Description = description });

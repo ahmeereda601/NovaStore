@@ -15,7 +15,7 @@ public class AdminController(IStoreService store, IUserService users) : Controll
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        await users.SignOutAsync();
+        await users.SignOut();
         return RedirectToAction("Index", "Home");
     }
 
