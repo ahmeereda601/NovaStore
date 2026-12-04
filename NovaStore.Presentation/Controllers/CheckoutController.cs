@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
-using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
+using NovaStore.DataAccess.Models;
+
 namespace NovaStore.Presentation.Controllers;
+
 public class CheckoutController : Controller
 {
     private readonly IStoreService _store;
@@ -47,8 +49,7 @@ public class CheckoutController : Controller
             return View(input);
         }
 
-        if (lines.Any(x => x.Quantity <= 0 ||
-                           x.Quantity > x.Product.Stock))
+        if (lines.Any(x => x.Quantity <= 0 || x.Quantity > x.Product.Stock))
         {
             ModelState.AddModelError(
                 "",
