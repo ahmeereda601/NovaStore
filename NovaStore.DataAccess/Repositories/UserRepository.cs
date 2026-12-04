@@ -6,12 +6,12 @@ namespace NovaStore.DataAccess.Repositories;
 public sealed class UserRepository(UserManager<ApplicationUser> userManager)
     : IUserRepository
 {
-    public Task<ApplicationUser?> FindByIdAsync(string id) =>
+    public Task<ApplicationUser?> FindById(string id) =>
         userManager.FindByIdAsync(id);
 
-    public Task<ApplicationUser?> FindByEmailAsync(string email) =>
+    public Task<ApplicationUser?> FindByEmail(string email) =>
         userManager.FindByEmailAsync(email);
 
-    public Task<ApplicationUser?> FindByUserNameAsync(string userName) =>
+    public Task<ApplicationUser?> FindByUserName(string userName) =>
         userManager.FindByNameAsync(userName);
 }

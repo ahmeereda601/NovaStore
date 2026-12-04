@@ -4,9 +4,9 @@ namespace NovaStore.DataAccess.Repositories;
 
 public interface IUserRepository
 {
-    Task<ApplicationUser?> FindByIdAsync(string id);
+    Task<ApplicationUser?> FindById(string id);
 
-    Task<ApplicationUser?> FindByEmailAsync(string email);
+    Task<ApplicationUser?> FindByEmail(string email);
 
-    Task<ApplicationUser?> FindByUserNameAsync(string userName);
+    Task<ApplicationUser?> FindByUserName(string userName);
 }

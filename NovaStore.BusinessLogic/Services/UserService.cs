@@ -17,7 +17,7 @@ public sealed class UserService(
         var userName = input.UserName.Trim();
         var email = input.Email.Trim();
 
-        if (await users.FindByEmailAsync(email) is not null || store.FindAccount(email) is not null)
+        if (await users.FindByEmail(email) is not null || store.FindAccount(email) is not null)
             return (null, Failed("DuplicateEmail", "That email address is already registered."));
 
         var user = new ApplicationUser
@@ -35,9 +35,9 @@ public sealed class UserService(
         }
         catch (DbUpdateException)
         {
-            if (await users.FindByUserNameAsync(userName) is not null)
+            if (await users.FindByUserName(userName) is not null)
                 return (null, Failed("DuplicateUserName", "That username is already in use."));
-            if (await users.FindByEmailAsync(email) is not null)
+            if (await users.FindByEmail(email) is not null)
                 return (null, Failed("DuplicateEmail", "That email address is already registered."));
             throw;
         }
@@ -82,8 +82,8 @@ public sealed class UserService(
     {
         var login = input.UserNameOrEmail.Trim();
         var user = login.Contains('@')
-            ? await users.FindByEmailAsync(login)
-            : await users.FindByUserNameAsync(login);
+            ? await users.FindByEmail(login)
+            : await users.FindByUserName(login);
 
         if (user is null)
             return (null, SignInResult.Failed);
@@ -104,7 +104,7 @@ public sealed class UserService(
     }
 
     public Task<ApplicationUser?> FindByIdAsync(string id) =>
-        users.FindByIdAsync(id);
+        users.FindById(id);
 
     public Task<bool> IsInRoleAsync(ApplicationUser user, string role) =>
         userManager.IsInRoleAsync(user, role);
@@ -114,7 +114,7 @@ public sealed class UserService(
         ProfileInput input)
     {
         var email = input.Email.Trim();
-        var existingUser = await users.FindByEmailAsync(email);
+        var existingUser = await users.FindByEmail(email);
         if (existingUser is not null && existingUser.Id != user.Id)
             return Failed("DuplicateEmail", "That email address is already used by another account.");
 
@@ -134,7 +134,7 @@ public sealed class UserService(
             }
             catch (DbUpdateException)
             {
-                var conflictingUser = await users.FindByEmailAsync(email);
+                var conflictingUser = await users.FindByEmail(email);
                 if (conflictingUser is not null && conflictingUser.Id != user.Id)
                     return Failed("DuplicateEmail", "That email address is already used by another account.");
                 throw;
