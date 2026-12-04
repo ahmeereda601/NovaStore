@@ -249,6 +249,18 @@ public class JsonStoreRepository : IStoreRepository
         }
     }
 
+    public bool DeleteAccount(int id)
+    {
+        lock (gate)
+        {
+            var all = Accounts();
+            var removed = all.RemoveAll(account => account.Id == id) > 0;
+            if (removed)
+                Save("accounts.json", all);
+            return removed;
+        }
+    }
+
     public bool AddFavorite(int accountId, int productId)
     {
         lock (gate)

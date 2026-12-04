@@ -1,36 +1,178 @@
-using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
+using NovaStore.DataAccess.Models;
+
 namespace NovaStore.Presentation.Controllers;
 
-public class AccountController(IStoreService store) : Controller
+public class AccountController : Controller
 {
-    private const string EmailKey = "CustomerEmail";
-    private const string NameKey = "CustomerName";
-    private readonly PasswordHasher<CustomerAccount> _hasher = new();
-    private string? CurrentEmail => HttpContext.Session.GetString(EmailKey);
-    private CustomerAccount? CurrentAccount => CurrentEmail is null ? null : store.FindAccount(CurrentEmail);
+    private readonly IUserService _users;
+    private readonly IStoreService _store;
 
-    [HttpGet] public IActionResult Register() => CurrentAccount is not null ? RedirectToAction(nameof(Profile)) : View(new RegisterInput());
-    [HttpPost, ValidateAntiForgeryToken] public IActionResult Register(RegisterInput input)
+    public AccountController(IUserService users, IStoreService store)
     {
-        if(!ModelState.IsValid) return View(input);
-        var account = new CustomerAccount { FullName=input.FullName.Trim(), Email=input.Email.Trim(), Phone=input.Phone.Trim() };
-        account.PasswordHash = _hasher.HashPassword(account, input.Password);
-        if(!store.AddAccount(account)){ModelState.AddModelError(nameof(input.Email), "An account with this email already exists.");return View(input);}
-        SignIn(account, false); TempData["Toast"]="Welcome to NOVA! Your account has been created."; return RedirectToAction(nameof(Profile));
+        _users = users;
+        _store = store;
     }
-    [HttpGet] public IActionResult Login(string? returnUrl=null) { if(CurrentAccount is not null)return RedirectToAction(nameof(Profile)); ViewBag.ReturnUrl=returnUrl; return View(new LoginInput()); }
-    [HttpPost, ValidateAntiForgeryToken] public IActionResult Login(LoginInput input,string? returnUrl=null)
+
+    private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    [HttpGet]
+    public async Task<IActionResult> Register()
     {
-        ViewBag.ReturnUrl=returnUrl; if(!ModelState.IsValid)return View(input); var account=store.FindAccount(input.Email.Trim());
-        if(account is null || _hasher.VerifyHashedPassword(account,account.PasswordHash,input.Password)==PasswordVerificationResult.Failed){ModelState.AddModelError("", "The email or password is incorrect.");return View(input);}
-        SignIn(account,input.RememberMe); TempData["Toast"]="You are now signed in."; if(!string.IsNullOrWhiteSpace(returnUrl)&&Url.IsLocalUrl(returnUrl))return LocalRedirect(returnUrl); return RedirectToAction(nameof(Profile));
+        if (User.Identity?.IsAuthenticated == true)
+            return await AuthenticatedDestination();
+
+        return View(new RegisterInput());
     }
-    [HttpGet] public IActionResult Profile(){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login));return View(new ProfileInput{FullName=account.FullName,Email=account.Email,Phone=account.Phone});}
-    [HttpPost,ValidateAntiForgeryToken] public IActionResult Profile(ProfileInput input){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login));if(!ModelState.IsValid)return View(input);account.FullName=input.FullName.Trim();account.Email=input.Email.Trim();account.Phone=input.Phone.Trim();if(!store.UpdateAccount(account)){ModelState.AddModelError(nameof(input.Email),"That email is already used by another account.");return View(input);}SignIn(account,true);TempData["Toast"]="Your profile has been updated.";return RedirectToAction(nameof(Profile));}
-    public IActionResult MyOrders(){var account=CurrentAccount;if(account is null)return RedirectToAction(nameof(Login),new{returnUrl="/Account/MyOrders"});return View(store.Orders().Where(x=>string.Equals(x.Customer.Email,account.Email,StringComparison.OrdinalIgnoreCase)).ToList());}
-    [HttpPost,ValidateAntiForgeryToken] public IActionResult Logout(){HttpContext.Session.Remove(EmailKey);HttpContext.Session.Remove(NameKey);TempData["Toast"]="You have been signed out.";return RedirectToAction("Index","Home");}
-    private void SignIn(CustomerAccount account,bool remember){HttpContext.Session.SetString(EmailKey,account.Email);HttpContext.Session.SetString(NameKey,account.FullName);HttpContext.Session.SetString("AccountId",account.Id.ToString());if(remember)HttpContext.Session.SetString("RememberMe","true");}
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(RegisterInput input)
+    {
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var (user, result) = await _users.Register(input);
+        if (!result.Succeeded || user is null)
+        {
+            AddIdentityErrors(result.Errors, nameof(input.UserName));
+            return View(input);
+        }
+
+        TempData["Toast"] = "Welcome to NOVA! Your account has been created.";
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Login(string? returnUrl = null, string accountType = "User")
+    {
+        if (User.Identity?.IsAuthenticated == true)
+            return await AuthenticatedDestination();
+
+        ViewBag.ReturnUrl = returnUrl;
+        return View(new LoginInput
+        {
+            AccountType = accountType is "Admin" or "User" ? accountType : "User"
+        });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Login(LoginInput input, string? returnUrl = null)
+    {
+        ViewBag.ReturnUrl = returnUrl;
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var (user, result) = await _users.Login(input);
+        if (!result.Succeeded || user is null)
+        {
+            ModelState.AddModelError(string.Empty,
+                "The username, password, or selected account type is incorrect.");
+            return View(input);
+        }
+
+        TempData["Toast"] = "You are now signed in.";
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
+
+        return await _users.IsInRole(user, "Admin")
+            ? RedirectToAction("Index", "Admin")
+            : RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize(Roles = "User"), HttpGet]
+    public async Task<IActionResult> Profile()
+    {
+        var user = await CurrentUser();
+        if (user is null)
+            return Challenge();
+
+        return View(new ProfileInput
+        {
+            FullName = user.FullName,
+            Email = user.Email ?? string.Empty,
+            Phone = user.PhoneNumber ?? string.Empty
+        });
+    }
+
+    [Authorize(Roles = "User"), HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Profile(ProfileInput input)
+    {
+        if (!ModelState.IsValid)
+            return View(input);
+
+        var user = await CurrentUser();
+        if (user is null)
+            return Challenge();
+
+        var result = await _users.UpdateProfile(user, input);
+        if (!result.Succeeded)
+        {
+            AddIdentityErrors(result.Errors, nameof(input.Email));
+            return View(input);
+        }
+
+        TempData["Toast"] = "Your profile has been updated.";
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize(Roles = "User"), HttpGet]
+    public async Task<IActionResult> MyOrders()
+    {
+        var user = await CurrentUser();
+        if (user is null)
+            return Challenge();
+
+        var email = user.Email ?? string.Empty;
+        var orders = _store.Orders()
+            .Where(order => string.Equals(
+                order.Customer.Email,
+                email,
+                StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        return View(orders);
+    }
+
+    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        await _users.SignOut();
+        TempData["Toast"] = "You have been signed out.";
+        return RedirectToAction("Index", "Home");
+    }
+
+    [HttpGet]
+    public IActionResult AccessDenied() => View();
+
+    private async Task<ApplicationUser?> CurrentUser() =>
+        CurrentUserId is { Length: > 0 } userId
+            ? await _users.FindById(userId)
+            : null;
+
+    private async Task<IActionResult> AuthenticatedDestination()
+    {
+        var user = await CurrentUser();
+        if (user is not null && await _users.IsInRole(user, "Admin"))
+            return RedirectToAction("Index", "Admin");
+
+        return RedirectToAction(nameof(Profile));
+    }
+
+    private void AddIdentityErrors(IEnumerable<Microsoft.AspNetCore.Identity.IdentityError> errors,
+        string fallbackKey)
+    {
+        foreach (var error in errors)
+        {
+            var key = error.Code.Contains("Email", StringComparison.OrdinalIgnoreCase)
+                ? nameof(RegisterInput.Email)
+                : error.Code.Contains("UserName", StringComparison.OrdinalIgnoreCase)
+                    ? nameof(RegisterInput.UserName)
+                    : error.Code.Contains("Password", StringComparison.OrdinalIgnoreCase)
+                        ? nameof(RegisterInput.Password)
+                        : fallbackKey;
+            ModelState.AddModelError(key, error.Description);
+        }
+    }
 }

@@ -5,11 +5,18 @@ using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
 
-public class ShopController(IStoreService store) : Controller
+public class ShopController : Controller
 {
+    private readonly IStoreService _store;
+
+    public ShopController(IStoreService store)
+    {
+        _store = store;
+    }
+
     public IActionResult Index(string? category, string? q, string sort = "featured")
     {
-        var all = store.Products().AsEnumerable();
+        var all = _store.Products().AsEnumerable();
 
         if (!string.IsNullOrWhiteSpace(category))
             all = all.Where(x => x.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
@@ -35,12 +42,12 @@ public class ShopController(IStoreService store) : Controller
         ViewBag.Category = category;
         ViewBag.Query = q;
         ViewBag.Sort = sort;
-        ViewBag.Categories = store.Categories().Select(x => x.Name).Order().ToList();
+        ViewBag.Categories = _store.Categories().Select(x => x.Name).Order().ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
-            ? store.FindAccount(accountId)
+            ? _store.FindAccount(accountId)
             : null;
 
         ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
@@ -50,20 +57,20 @@ public class ShopController(IStoreService store) : Controller
 
     public IActionResult Details(int id)
     {
-        var p = store.Find(id);
+        var p = _store.Find(id);
 
         if (p == null)
             return NotFound();
 
-        ViewBag.Related = store.Products()
+        ViewBag.Related = _store.Products()
             .Where(x => x.Category == p.Category && x.Id != id)
             .Take(4)
             .ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
-            ? store.FindAccount(accountId)
+            ? _store.FindAccount(accountId)
             : null;
 
         ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();
@@ -77,12 +84,12 @@ public class ShopController(IStoreService store) : Controller
         var account = CurrentCustomer();
         if (account is null)
             return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id }) });
-        var product = store.Find(id);
+        var product = _store.Find(id);
         if (product is null) return NotFound();
 
         if (!ModelState.IsValid)
             return View("Details", BuildDetailsModel(product, account, input));
-        if (!store.AddReview(id, account.Id, account.FullName, input))
+        if (!_store.AddReview(id, account.Id, account.FullName, input))
         {
             TempData["ReviewError"] = "You have already reviewed this product, or the review could not be saved.";
         }
@@ -96,21 +103,21 @@ public class ShopController(IStoreService store) : Controller
         var account = CurrentCustomer();
         if (account is null)
             return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Details), new { id = productId }) });
-        if (store.AddHelpfulVote(reviewId, account.Id)) TempData["Toast"] = "Thanks for your feedback.";
+        if (_store.AddHelpfulVote(reviewId, account.Id)) TempData["Toast"] = "Thanks for your feedback.";
         else TempData["ReviewError"] = "You have already voted, or this vote is not available.";
         return RedirectToAction(nameof(Details), new { id = productId });
     }
 
     private CustomerAccount? CurrentCustomer()
     {
-        return int.TryParse(HttpContext.Session.GetString("AccountId"), out var accountId)
-            ? store.FindAccount(accountId) : null;
+        return int.TryParse(User.FindFirst("StoreAccountId")?.Value, out var accountId)
+            ? _store.FindAccount(accountId) : null;
     }
 
     private ProductDetailsViewModel BuildDetailsModel(Product product, CustomerAccount? account, ReviewInput? input = null)
     {
-        var reviews = store.Reviews(product.Id);
-        ViewBag.Related = store.Products()
+        var reviews = _store.Reviews(product.Id);
+        ViewBag.Related = _store.Products()
             .Where(x => x.Category == product.Category && x.Id != product.Id)
             .Take(4)
             .ToList();
@@ -119,7 +126,7 @@ public class ShopController(IStoreService store) : Controller
         {
             Product = product,
             Reviews = reviews,
-            Rating = store.GetRatingSummary(product.Id),
+            Rating = _store.GetRatingSummary(product.Id),
             ReviewInput = input ?? new ReviewInput(),
             IsAuthenticated = account is not null,
             CurrentCustomerId = account?.Id,
@@ -130,7 +137,7 @@ public class ShopController(IStoreService store) : Controller
     [HttpGet]
     public IActionResult Favorites()
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
         {
@@ -140,12 +147,12 @@ public class ShopController(IStoreService store) : Controller
             });
         }
 
-        var account = store.FindAccount(accountId);
+        var account = _store.FindAccount(accountId);
 
         if (account == null)
             return RedirectToAction("Login", "Account");
 
-        var products = store.Products()
+        var products = _store.Products()
             .Where(p => account.FavoriteProductIds.Contains(p.Id))
             .ToList();
 
@@ -158,7 +165,7 @@ public class ShopController(IStoreService store) : Controller
     [ValidateAntiForgeryToken]
     public IActionResult AddFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
         {
@@ -170,7 +177,7 @@ public class ShopController(IStoreService store) : Controller
             });
         }
 
-        if (store.AddFavorite(accountId, id))
+        if (_store.AddFavorite(accountId, id))
             TempData["Toast"] = "Added to your favorites.";
         else
             TempData["Toast"] = "Could not add this product to favorites.";
@@ -185,12 +192,12 @@ public class ShopController(IStoreService store) : Controller
     [ValidateAntiForgeryToken]
     public IActionResult RemoveFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
             return RedirectToAction("Login", "Account");
 
-        if (store.RemoveFavorite(accountId, id))
+        if (_store.RemoveFavorite(accountId, id))
             TempData["Toast"] = "Removed from your favorites.";
         else
             TempData["Toast"] = "Could not remove this product.";

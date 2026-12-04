@@ -3,14 +3,21 @@ using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
 
-public class CartController(IStoreService store) : Controller
+public class CartController : Controller
 {
-    public IActionResult Index() => View(HttpContext.Session.Details(store));
+    private readonly IStoreService _store;
+
+    public CartController(IStoreService store)
+    {
+        _store = store;
+    }
+
+    public IActionResult Index() => View(HttpContext.Session.Details(_store));
 
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Add(int id, int quantity = 1, string? returnUrl = null)
     {
-        var product = store.Find(id);
+        var product = _store.Find(id);
         if (product is null)
             return NotFound();
         if (product.Stock <= 0)
@@ -40,7 +47,7 @@ public class CartController(IStoreService store) : Controller
     {
         var cart = HttpContext.Session.GetCart();
         var line = cart.FirstOrDefault(x => x.ProductId == id);
-        var product = store.Find(id);
+        var product = _store.Find(id);
 
         if (line is null || product is null)
             return UpdateError("This item is no longer in your cart.", StatusCodes.Status404NotFound);
@@ -51,7 +58,7 @@ public class CartController(IStoreService store) : Controller
         line.Quantity = quantity;
         HttpContext.Session.SetCart(cart);
 
-        var lines = HttpContext.Session.Details(store);
+        var lines = HttpContext.Session.Details(_store);
         var subtotal = lines.Sum(x => x.Total);
         var shipping = subtotal >= 200 ? 0 : 15;
 

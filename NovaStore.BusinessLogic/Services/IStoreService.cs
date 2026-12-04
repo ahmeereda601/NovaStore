@@ -9,6 +9,7 @@ public interface IStoreService
     CustomerAccount? FindAccount(int id);
     bool AddAccount(CustomerAccount account);
     bool UpdateAccount(CustomerAccount account);
+    bool DeleteAccount(int id);
 
     List<Product> Products();
     Product? Find(int id);

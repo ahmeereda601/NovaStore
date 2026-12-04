@@ -1,3 +1,40 @@
 @model NovaStore.DataAccess.Models.LoginInput
-@{ViewData["Title"]="Log in";}
-<section class="account-page"><div class="account-card"><div class="eyebrow">GOOD TO SEE YOU AGAIN</div><h1>Welcome <em>back.</em></h1><p class="account-intro">Log in to view your profile and order history.</p><form asp-action="Login" method="post" class="account-form"><input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl"/><div asp-validation-summary="ModelOnly" class="validation"></div><label asp-for="Email">Email address</label><input asp-for="Email" autocomplete="email" placeholder="you@example.com"/><span asp-validation-for="Email" class="field-error"></span><label asp-for="Password">Password</label><input asp-for="Password" type="password" autocomplete="current-password" placeholder="Your password"/><span asp-validation-for="Password" class="field-error"></span><label class="remember-row"><input asp-for="RememberMe"/> Keep me signed in for this session</label><button class="btn btn-dark full" type="submit">Log in <span>↗</span></button></form><p class="account-switch">New to NOVA? <a asp-action="Register">Create an account</a></p></div></section>
+@{ ViewData["Title"] = "Log in"; }
+
+<section class="account-page">
+    <div class="account-card">
+        <div class="eyebrow">GOOD TO SEE YOU AGAIN</div>
+        <h1>Welcome <em>back.</em></h1>
+        <p class="account-intro">Log in to view your profile and order history.</p>
+        <form asp-action="Login" method="post" class="account-form" id="loginForm">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+            <label asp-for="UserNameOrEmail">Username or email</label>
+            <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Your username or email" data-login-credential />
+            <span asp-validation-for="UserNameOrEmail" class="field-error"></span>
+
+            <label asp-for="Password">Password</label>
+            <div class="password-field">
+                <input asp-for="Password" type="password" autocomplete="current-password" placeholder="Your password" data-login-credential />
+                <button class="password-toggle" type="button" data-password-toggle="Password"
+                        aria-label="Show password" aria-pressed="false">
+                    <svg data-eye viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg data-eye-off viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"/></svg>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="field-error"></span>
+
+            <label asp-for="AccountType">Account type</label>
+            <select asp-for="AccountType" data-clear-login-credentials>
+                <option value="User">Normal user</option>
+                <option value="Admin">Admin</option>
+            </select>
+            <span asp-validation-for="AccountType" class="field-error"></span>
+
+            <label class="remember-row"><input asp-for="RememberMe" /> Keep me signed in for this session</label>
+            <button class="btn btn-dark full" type="submit">Log in <span>↗</span></button>
+        </form>
+        <p class="account-switch">New to NOVA? <a asp-action="Register">Create an account</a></p>
+    </div>
+</section>

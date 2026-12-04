@@ -119,36 +119,23 @@ if (cart) {
     });
 }
 
-const registerForm = document.getElementById('registerForm');
-if (registerForm) {
-    const password = registerForm.querySelector('input[name="Password"]');
-    const confirmation = registerForm.querySelector('input[name="ConfirmPassword"]');
-    const passwordHelp = document.getElementById('password-requirements');
-    const defaultPasswordHelp = 'Use 8 or more characters, including uppercase and lowercase letters and a special character.';
-    const passwordRequirements = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).+$/;
+document.querySelector('[data-clear-login-credentials]')?.addEventListener('change', (event) => {
+    const form = event.currentTarget.closest('form');
+    form?.querySelectorAll('[data-login-credential]').forEach((input) => {
+        input.value = '';
+    });
+});
 
-    const validateRegistrationPasswords = () => {
-        if (!password || !confirmation) return;
-        const value = password.value;
-        const valid = value.length >= 8 && value.length <= 100 && passwordRequirements.test(value);
-        const passwordMessage = !value
-            ? 'Please enter a password.'
-            : value.length < 8
-                ? 'Password must be at least 8 characters long.'
-                : value.length > 100
-                    ? 'Password must be no longer than 100 characters.'
-            : 'Password must include an uppercase letter, a lowercase letter, and a special character.';
-        password.setCustomValidity(valid ? '' : passwordMessage);
-        if (passwordHelp) passwordHelp.textContent = valid ? defaultPasswordHelp : passwordMessage;
+document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+    const input = document.getElementById(toggle.dataset.passwordToggle);
+    if (!input) return;
 
-        const confirmationMessage = confirmation.value && confirmation.value !== value
-            ? 'Passwords do not match.'
-            : '';
-        confirmation.setCustomValidity(confirmationMessage);
-    };
-
-    password?.addEventListener('input', validateRegistrationPasswords);
-    confirmation?.addEventListener('input', validateRegistrationPasswords);
-    registerForm.addEventListener('submit', validateRegistrationPasswords);
-    validateRegistrationPasswords();
-}
+    toggle.addEventListener('click', () => {
+        const showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(showPassword));
+        toggle.setAttribute('aria-label', `${showPassword ? 'Hide' : 'Show'} ${input.name === 'ConfirmPassword' ? 'confirm password' : 'password'}`);
+        toggle.querySelector('[data-eye]')?.toggleAttribute('hidden', showPassword);
+        toggle.querySelector('[data-eye-off]')?.toggleAttribute('hidden', !showPassword);
+    });
+});

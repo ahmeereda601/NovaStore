@@ -4,22 +4,29 @@ using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
 
-public class HomeController(IStoreService store) : Controller
+public class HomeController : Controller
 {
+    private readonly IStoreService _store;
+
+    public HomeController(IStoreService store)
+    {
+        _store = store;
+    }
+
     public IActionResult Index()
     {
-        ViewBag.Featured = store.Products()
+        ViewBag.Featured = _store.Products()
             .Where(x => x.Featured)
             .ToList();
 
-        ViewBag.New = store.Products()
+        ViewBag.New = _store.Products()
             .Take(8)
             .ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
-            ? store.FindAccount(accountId)
+            ? _store.FindAccount(accountId)
             : null;
 
         ViewBag.FavoriteProductIds = account?.FavoriteProductIds ?? new List<int>();

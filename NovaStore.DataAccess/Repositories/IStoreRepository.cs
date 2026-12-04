@@ -9,6 +9,7 @@ public interface IStoreRepository
     CustomerAccount? FindAccount(int id);
     bool AddAccount(CustomerAccount account);
     bool UpdateAccount(CustomerAccount account);
+    bool DeleteAccount(int id);
 
     bool AddFavorite(int accountId, int productId);
     bool RemoveFavorite(int accountId, int productId);

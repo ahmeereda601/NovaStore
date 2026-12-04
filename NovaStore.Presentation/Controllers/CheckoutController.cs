@@ -2,14 +2,20 @@ using Microsoft.AspNetCore.Mvc;
 using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
 namespace NovaStore.Presentation.Controllers;
-public class CheckoutController(
-    IStoreService store,
-    PaymentService paymentService
-) : Controller
+public class CheckoutController : Controller
 {
+    private readonly IStoreService _store;
+    private readonly PaymentService _paymentService;
+
+    public CheckoutController(IStoreService store, PaymentService paymentService)
+    {
+        _store = store;
+        _paymentService = paymentService;
+    }
+
     public IActionResult Index()
     {
-        var lines = HttpContext.Session.Details(store);
+        var lines = HttpContext.Session.Details(_store);
 
         if (lines.Count == 0)
             return RedirectToAction("Index", "Cart");
@@ -22,12 +28,12 @@ public class CheckoutController(
     [ValidateAntiForgeryToken]
     public IActionResult Index(CheckoutInput input)
     {
-        var lines = HttpContext.Session.Details(store);
+        var lines = HttpContext.Session.Details(_store);
 
         if (lines.Count == 0)
             return RedirectToAction("Index", "Cart");
 
-        if (!paymentService.IsValidPaymentMethod(input.PaymentMethod))
+        if (!_paymentService.IsValidPaymentMethod(input.PaymentMethod))
         {
             ModelState.AddModelError(
                 nameof(input.PaymentMethod),
@@ -74,16 +80,16 @@ public class CheckoutController(
                 Image = x.Product.Image
             }).ToList()
         };
-        store.AddOrder(order);
+        _store.AddOrder(order);
 
         foreach (var line in lines)
         {
-            var item = store.Find(line.Product.Id);
+            var item = _store.Find(line.Product.Id);
 
             if (item != null)
             {
                 item.Stock -= line.Quantity;
-                store.Upsert(item);
+                _store.Upsert(item);
             }
         }
 
@@ -94,7 +100,7 @@ public class CheckoutController(
 
     public IActionResult Success(string id)
     {
-        var order = store.Orders()
+        var order = _store.Orders()
             .FirstOrDefault(x => x.Id == id);
 
         if (order == null)

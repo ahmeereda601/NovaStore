@@ -1,0 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace NovaStore.DataAccess.Models;
+
+public class ProductReview
+{
+    public int Id { get; set; }
+    public int ProductId { get; set; }
+    public int CustomerId { get; set; }
+
+    [Required, StringLength(80)]
+    public string CustomerName { get; set; } = "";
+
+    [Range(1, 5)]
+    public int Rating { get; set; }
+
+    [Required, StringLength(2000, MinimumLength = 3)]
+    public string Text { get; set; } = "";
+
+    public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+    public List<int> HelpfulCustomerIds { get; set; } = new();
+    public int HelpfulCount => HelpfulCustomerIds.Count;
+}
