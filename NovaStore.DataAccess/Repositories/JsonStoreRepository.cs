@@ -6,7 +6,7 @@ using NovaStore.DataAccess.Serialization;
 
 namespace NovaStore.DataAccess.Repositories;
 
-public class JsonStoreRepository : IStoreRepository
+public class JsonStoreRepository
 {
     readonly object gate = new();
     readonly string folder = Path.Combine(AppContext.BaseDirectory, "App_Data");
@@ -477,7 +477,7 @@ public class JsonStoreRepository : IStoreRepository
         lock (gate)
         {
             var all = Read<ProductReview>("reviews.json");
-            if (Find(review.ProductId) is null || string.IsNullOrWhiteSpace(review.CustomerId) ||
+            if (string.IsNullOrWhiteSpace(review.CustomerId) ||
                 all.Any(x => x.ProductId == review.ProductId && x.CustomerId == review.CustomerId))
                 return false;
             review.Id = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;

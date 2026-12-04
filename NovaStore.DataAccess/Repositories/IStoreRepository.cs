@@ -14,6 +14,9 @@ public interface IStoreRepository
     void Upsert(Product item);
     void Delete(int id);
 
+    Cart? CartForUser(string userId);
+    void SaveCart(string userId, Cart cart);
+
     List<Category> Categories();
     bool AddCategory(Category category);
     bool UpdateCategory(Category category);
