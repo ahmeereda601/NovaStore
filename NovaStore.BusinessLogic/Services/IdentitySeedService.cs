@@ -5,33 +5,48 @@ using NovaStore.DataAccess.Models;
 
 namespace NovaStore.BusinessLogic.Services;
 
-public sealed class IdentitySeedService(
-    UserManager<ApplicationUser> userManager,
-    RoleManager<IdentityRole> roleManager,
-    IConfiguration configuration,
-    ILogger<IdentitySeedService> logger,
-    IStoreService store)
+public sealed class IdentitySeedService
 {
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<IdentitySeedService> _logger;
+    private readonly IStoreService _store;
+
+    public IdentitySeedService(
+        UserManager<ApplicationUser> userManager,
+        RoleManager<IdentityRole> roleManager,
+        IConfiguration configuration,
+        ILogger<IdentitySeedService> logger,
+        IStoreService store)
+    {
+        _userManager = userManager;
+        _roleManager = roleManager;
+        _configuration = configuration;
+        _logger = logger;
+        _store = store;
+    }
+
     private static readonly string[] Roles = ["Admin", "User"];
 
     public async Task Seed()
     {
         foreach (var role in Roles)
         {
-            if (!await roleManager.RoleExistsAsync(role))
+            if (!await _roleManager.RoleExistsAsync(role))
             {
-                var roleResult = await roleManager.CreateAsync(new IdentityRole(role));
+                var roleResult = await _roleManager.CreateAsync(new IdentityRole(role));
                 EnsureSucceeded(roleResult, $"Could not create the {role} role.");
             }
         }
 
-        var admin = await userManager.FindByNameAsync("admin");
+        var admin = await _userManager.FindByNameAsync("admin");
         if (admin is null)
         {
-            var adminPassword = configuration["AdminSeedPassword"];
+            var adminPassword = _configuration["AdminSeedPassword"];
             if (string.IsNullOrWhiteSpace(adminPassword))
             {
-                logger.LogWarning(
+                _logger.LogWarning(
                     "The default Admin account was not created because AdminSeedPassword is not configured.");
             }
             else
@@ -42,14 +57,14 @@ public sealed class IdentitySeedService(
                     FullName = "NovaStore Admin"
                 };
 
-                var userResult = await userManager.CreateAsync(admin, adminPassword);
+                var userResult = await _userManager.CreateAsync(admin, adminPassword);
                 EnsureSucceeded(userResult, "Could not create the default Admin account.");
             }
         }
 
-        if (admin is not null && !await userManager.IsInRoleAsync(admin, "Admin"))
+        if (admin is not null && !await _userManager.IsInRoleAsync(admin, "Admin"))
         {
-            var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
+            var roleResult = await _userManager.AddToRoleAsync(admin, "Admin");
             EnsureSucceeded(roleResult, "Could not assign the Admin role to the default account.");
         }
 
@@ -58,9 +73,9 @@ public sealed class IdentitySeedService(
 
     private async Task MigrateLegacyAccounts()
     {
-        foreach (var account in store.Accounts())
+        foreach (var account in _store.Accounts())
         {
-            var user = await userManager.FindByEmailAsync(account.Email);
+            var user = await _userManager.FindByEmailAsync(account.Email);
             if (user is null)
             {
                 var baseName = account.Email.Split('@', 2)[0];
@@ -69,7 +84,7 @@ public sealed class IdentitySeedService(
 
                 var userName = baseName;
                 var suffix = 0;
-                while (await userManager.FindByNameAsync(userName) is not null)
+                while (await _userManager.FindByNameAsync(userName) is not null)
                 {
                     suffix++;
                     userName = $"{baseName}{account.Id}{suffix}";
@@ -88,20 +103,20 @@ public sealed class IdentitySeedService(
                         : account.PasswordHash
                 };
 
-                var createResult = await userManager.CreateAsync(user);
+                var createResult = await _userManager.CreateAsync(user);
                 EnsureSucceeded(createResult, $"Could not migrate account {account.Id}.");
             }
             else if (user.StoreAccountId != account.Id)
             {
                 user.StoreAccountId = account.Id;
-                var updateResult = await userManager.UpdateAsync(user);
+                var updateResult = await _userManager.UpdateAsync(user);
                 EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
             }
 
-            if (!await userManager.IsInRoleAsync(user, "Admin") &&
-                !await userManager.IsInRoleAsync(user, "User"))
+            if (!await _userManager.IsInRoleAsync(user, "Admin") &&
+                !await _userManager.IsInRoleAsync(user, "User"))
             {
-                var roleResult = await userManager.AddToRoleAsync(user, "User");
+                var roleResult = await _userManager.AddToRoleAsync(user, "User");
                 EnsureSucceeded(roleResult, $"Could not assign the User role to account {account.Id}.");
             }
         }
