@@ -6,8 +6,17 @@ using NovaStore.DataAccess.Models;
 
 namespace NovaStore.Presentation.Controllers;
 
-public class AccountController(IUserService users, IStoreService store) : Controller
+public class AccountController : Controller
 {
+    private readonly IUserService _users;
+    private readonly IStoreService _store;
+
+    public AccountController(IUserService users, IStoreService store)
+    {
+        _users = users;
+        _store = store;
+    }
+
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     [HttpGet]
@@ -25,7 +34,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!ModelState.IsValid)
             return View(input);
 
-        var (user, result) = await users.Register(input);
+        var (user, result) = await _users.Register(input);
         if (!result.Succeeded || user is null)
         {
             AddIdentityErrors(result.Errors, nameof(input.UserName));
@@ -56,7 +65,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!ModelState.IsValid)
             return View(input);
 
-        var (user, result) = await users.Login(input);
+        var (user, result) = await _users.Login(input);
         if (!result.Succeeded || user is null)
         {
             ModelState.AddModelError(string.Empty,
@@ -68,7 +77,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl);
 
-        return await users.IsInRole(user, "Admin")
+        return await _users.IsInRole(user, "Admin")
             ? RedirectToAction("Index", "Admin")
             : RedirectToAction(nameof(Profile));
     }
@@ -98,7 +107,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
         if (user is null)
             return Challenge();
 
-        var result = await users.UpdateProfile(user, input);
+        var result = await _users.UpdateProfile(user, input);
         if (!result.Succeeded)
         {
             AddIdentityErrors(result.Errors, nameof(input.Email));
@@ -117,7 +126,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
             return Challenge();
 
         var email = user.Email ?? string.Empty;
-        var orders = store.Orders()
+        var orders = _store.Orders()
             .Where(order => string.Equals(
                 order.Customer.Email,
                 email,
@@ -129,7 +138,7 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     [Authorize, HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        await users.SignOut();
+        await _users.SignOut();
         TempData["Toast"] = "You have been signed out.";
         return RedirectToAction("Index", "Home");
     }
@@ -139,13 +148,13 @@ public class AccountController(IUserService users, IStoreService store) : Contro
 
     private async Task<ApplicationUser?> CurrentUser() =>
         CurrentUserId is { Length: > 0 } userId
-            ? await users.FindById(userId)
+            ? await _users.FindById(userId)
             : null;
 
     private async Task<IActionResult> AuthenticatedDestination()
     {
         var user = await CurrentUser();
-        if (user is not null && await users.IsInRole(user, "Admin"))
+        if (user is not null && await _users.IsInRole(user, "Admin"))
             return RedirectToAction("Index", "Admin");
 
         return RedirectToAction(nameof(Profile));
