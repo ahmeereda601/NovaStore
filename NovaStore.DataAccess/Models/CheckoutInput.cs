@@ -72,7 +72,7 @@ public class CheckoutInput : IValidatableObject
             if (number.Length < 13 || number.Length > 19)
             {
                 yield return new ValidationResult(
-                    "Enter a valid demo card number.",
+                    "Enter a valid card number.",
                     new[] { nameof(CardNumber) });
             }
 

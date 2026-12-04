@@ -1,6 +1,6 @@
 # Nova Store
 
-Nova Store is a .NET 10 ASP.NET Core MVC e-commerce demo arranged as a three-project solution:
+Nova Store is a .NET 10 ASP.NET Core MVC e-commerce application arranged as a three-project solution:
 
 - `NovaStore.Presentation` contains the MVC controllers, Razor views, static assets, configuration, session cart, and application startup.
 - `NovaStore.BusinessLogic` contains store and user service interfaces and implementations.
@@ -26,7 +26,7 @@ dotnet build NovaStore.slnx
 dotnet run --project NovaStore.Presentation
 ```
 
-The checkout is cash-on-delivery demo behavior and does not process payments. Product images use Unsplash URLs.
+Checkout supports cash on delivery and records card or wallet selections without processing online payments. Product images use Unsplash URLs.
 
 Before first startup, configure `AdminSeedPassword` through a secret provider. The seeder creates the `admin` account without an email address and adds the Admin role once; Identity hashes the configured password. In a local PowerShell session, set the environment variable and then run:
 

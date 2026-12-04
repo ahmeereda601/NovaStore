@@ -49,7 +49,7 @@
                 <div class="summary-total"><span>Total</span><b data-total>$@((subtotal + shipping).ToString("0.00"))</b></div>
                 <p data-shipping-message>@(subtotal >= 200 ? "✓ You've unlocked free shipping!" : $"Add ${(200 - subtotal):0.00} more for free shipping.")</p>
                 <a class="btn btn-dark full" asp-controller="Checkout" asp-action="Index">Proceed to checkout ↗</a>
-                <small>Secure demo checkout · No online payment collected</small>
+                <small>Checkout · No online payment collected</small>
             </aside>
         </div>
     }
