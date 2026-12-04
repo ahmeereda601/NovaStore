@@ -140,6 +140,7 @@ public sealed class UserService(
                 return Failed("DuplicateEmail", "That email address is already used by another account.");
         }
 
+        await signInManager.RefreshSignInAsync(user);
         return IdentityResult.Success;
     }
 
