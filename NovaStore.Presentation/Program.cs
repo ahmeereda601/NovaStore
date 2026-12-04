@@ -1,22 +1,24 @@
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using NovaStore.BusinessLogic.Services;
 using NovaStore.DataAccess;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.Repositories;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(
-        new DirectoryInfo(
-            Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")
-        )
+        new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys"))
     );
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("IdentityDatabase")
         ?? throw new InvalidOperationException("The Identity database connection string is missing.")));
+
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = false;
@@ -45,6 +47,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromHours(2);
     options.SlidingExpiration = true;
 });
+
 builder.Services.AddAuthorization();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -59,10 +62,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddSingleton<JsonStoreRepository>();
-builder.Services.AddSingleton<IStoreRepository>(
-    sp => sp.GetRequiredService<JsonStoreRepository>()
-);
-
+builder.Services.AddSingleton<IStoreRepository>(sp => sp.GetRequiredService<JsonStoreRepository>());
 builder.Services.AddSingleton<IStoreService, StoreService>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
