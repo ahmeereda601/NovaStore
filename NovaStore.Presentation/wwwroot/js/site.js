@@ -123,12 +123,30 @@ document.querySelector('[data-clear-login-credentials]')?.addEventListener('chan
     const form = event.currentTarget.closest('form');
     form?.querySelectorAll('[data-login-credential]').forEach((input) => {
         input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
     });
 });
 
 document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
     const input = document.getElementById(toggle.dataset.passwordToggle);
     if (!input) return;
+
+    const updateToggleVisibility = () => {
+        const hasPassword = input.value.length > 0;
+        toggle.hidden = !hasPassword;
+
+        if (!hasPassword) {
+            input.type = 'password';
+            toggle.setAttribute('aria-pressed', 'false');
+            toggle.setAttribute('aria-label', `Show ${input.name === 'ConfirmPassword' ? 'confirm password' : 'password'}`);
+            toggle.querySelector('[data-eye]')?.removeAttribute('hidden');
+            toggle.querySelector('[data-eye-off]')?.setAttribute('hidden', '');
+        }
+    };
+
+    updateToggleVisibility();
+    input.addEventListener('input', updateToggleVisibility);
+    input.addEventListener('change', updateToggleVisibility);
 
     toggle.addEventListener('click', () => {
         const showPassword = input.type === 'password';
