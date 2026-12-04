@@ -12,6 +12,12 @@ public sealed class ApplicationUserConfiguration : IEntityTypeConfiguration<Appl
             .HasMaxLength(80)
             .IsRequired();
 
+        builder.Property(user => user.Address)
+            .HasMaxLength(300);
+
+        builder.Property(user => user.City)
+            .HasMaxLength(80);
+
         builder.Property(user => user.LegacyCustomerId)
             .IsRequired(false);
 

@@ -122,6 +122,8 @@ public sealed class UserService : IUserService
         }
 
         user.FullName = input.FullName.Trim();
+        user.Address = input.Address?.Trim();
+        user.City = input.City?.Trim();
         var phoneResult = await _userManager.SetPhoneNumberAsync(user, input.Phone.Trim());
         if (!phoneResult.Succeeded)
             return phoneResult;

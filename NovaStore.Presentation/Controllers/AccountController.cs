@@ -94,7 +94,9 @@ public class AccountController : Controller
         {
             FullName = user.FullName,
             Email = user.Email ?? string.Empty,
-            Phone = user.PhoneNumber ?? string.Empty
+            Phone = user.PhoneNumber ?? string.Empty,
+            Address = user.Address,
+            City = user.City
         });
     }
 
