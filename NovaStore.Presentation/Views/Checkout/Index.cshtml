@@ -150,8 +150,8 @@
 
             <select asp-for="PaymentMethod" id="paymentMethod">
                 <option value="Cash">Cash on delivery</option>
-                <option value="Card">Credit / Debit Card (Demo)</option>
-                <option value="Wallet">Mobile Wallet (Demo)</option>
+                <option value="Card">Credit / Debit Card</option>
+                <option value="Wallet">Mobile Wallet</option>
             </select>
 
             <span asp-validation-for="PaymentMethod"
@@ -167,17 +167,17 @@
                         Cardholder name
                     </label>
                     <input asp-for="CardholderName"
-                           placeholder="Demo name only" />
+                           placeholder="Enter cardholder name" />
                     <span asp-validation-for="CardholderName"
                           class="field-error"></span>
                 </div>
 
                 <div class="field wide">
                     <label asp-for="CardNumber">
-                        Demo card number
+                        Card number
                     </label>
                     <input asp-for="CardNumber"
-                           placeholder="Demo number only"
+                           placeholder="Enter card number"
                            inputmode="numeric" />
                     <span asp-validation-for="CardNumber"
                           class="field-error"></span>
@@ -202,9 +202,9 @@
                 </div>
 
                 <div class="field">
-                    <label asp-for="CVV">CVV (Demo only)</label>
+                    <label asp-for="CVV">CVV</label>
                     <input asp-for="CVV"
-                           placeholder="Demo only" maxlength="4"
+                           placeholder="Enter CVV" maxlength="4"
                            inputmode="numeric" />
                     <span asp-validation-for="CVV"
                           class="field-error"></span>
@@ -252,7 +252,7 @@
         </div>
 
         <div class="payment-notice">
-            <b>Demo payment mode</b>
+            <b>Online payments are not processed</b>
             <p>
                 This sample store does not process real payments.
                 No actual payment will be made.
@@ -390,14 +390,14 @@
 
             if (!cardholder.value.trim() ||
                 cardholder.value.trim().length < 2) {
-                showError(cardholder, "Enter a demo cardholder name.");
+                showError(cardholder, "Enter the cardholder name.");
                 valid = false;
             } else clearError(cardholder);
 
             const digits = cardNumber.value.replace(/\D/g, "");
 
             if (digits.length < 13 || digits.length > 19) {
-                showError(cardNumber, "Enter a valid demo number format.");
+                showError(cardNumber, "Enter a valid card number format.");
                 valid = false;
             } else clearError(cardNumber);
 
@@ -412,7 +412,7 @@
             } else clearError(year);
 
             if (!/^\d{3,4}$/.test(cvv.value)) {
-                showError(cvv, "Enter a 3 or 4 digit demo value.");
+                showError(cvv, "Enter a 3 or 4 digit CVV.");
                 valid = false;
             } else clearError(cvv);
         }

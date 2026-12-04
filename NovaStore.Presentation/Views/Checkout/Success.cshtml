@@ -6,8 +6,8 @@
 
     var paymentMethod = Model.Customer.PaymentMethod switch
     {
-        "Card" => "Credit / Debit Card (Demo)",
-        "Wallet" => "Mobile Wallet (Demo)",
+        "Card" => "Credit / Debit Card",
+        "Wallet" => "Mobile Wallet",
         _ => "Cash on delivery"
     };
 }
@@ -22,8 +22,7 @@
 
     <p>
         Your order has been placed successfully.
-        This is a demonstration store, so no real shipment
-        or payment will occur.
+        No real shipment is arranged and no online payment is processed.
     </p>
 
     <div class="success-card">
