@@ -194,3 +194,5 @@
 }
 
 .review-summary{display:flex;align-items:center;gap:24px;margin:24px 0}.review-summary>strong{font-size:42px}.rating-breakdown{display:grid;gap:5px}.rating-breakdown progress{width:180px;vertical-align:middle}.review-form{max-width:700px;margin:28px 0}.review-card{padding:22px 0;border-bottom:1px solid var(--line);max-width:850px}.review-byline{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.review-byline time{color:var(--muted);font-size:13px}.review-card p{white-space:pre-wrap;line-height:1.7}.review-card form{display:inline-block;margin-left:12px}.reviews-section .validation{color:#a52b2b}
+
+.account-form select{padding:14px 15px;border:1px solid var(--line);width:100%;outline-color:#a5c76a;background:#fff}

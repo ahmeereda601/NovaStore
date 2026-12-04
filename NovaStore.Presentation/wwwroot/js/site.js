@@ -118,37 +118,3 @@ if (cart) {
         input.addEventListener('change', () => scheduleQuantityUpdate(input));
     });
 }
-
-const registerForm = document.getElementById('registerForm');
-if (registerForm) {
-    const password = registerForm.querySelector('input[name="Password"]');
-    const confirmation = registerForm.querySelector('input[name="ConfirmPassword"]');
-    const passwordHelp = document.getElementById('password-requirements');
-    const defaultPasswordHelp = 'Use 8 or more characters, including uppercase and lowercase letters and a special character.';
-    const passwordRequirements = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).+$/;
-
-    const validateRegistrationPasswords = () => {
-        if (!password || !confirmation) return;
-        const value = password.value;
-        const valid = value.length >= 8 && value.length <= 100 && passwordRequirements.test(value);
-        const passwordMessage = !value
-            ? 'Please enter a password.'
-            : value.length < 8
-                ? 'Password must be at least 8 characters long.'
-                : value.length > 100
-                    ? 'Password must be no longer than 100 characters.'
-            : 'Password must include an uppercase letter, a lowercase letter, and a special character.';
-        password.setCustomValidity(valid ? '' : passwordMessage);
-        if (passwordHelp) passwordHelp.textContent = valid ? defaultPasswordHelp : passwordMessage;
-
-        const confirmationMessage = confirmation.value && confirmation.value !== value
-            ? 'Passwords do not match.'
-            : '';
-        confirmation.setCustomValidity(confirmationMessage);
-    };
-
-    password?.addEventListener('input', validateRegistrationPasswords);
-    confirmation?.addEventListener('input', validateRegistrationPasswords);
-    registerForm.addEventListener('submit', validateRegistrationPasswords);
-    validateRegistrationPasswords();
-}

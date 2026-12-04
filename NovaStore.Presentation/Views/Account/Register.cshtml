@@ -12,6 +12,10 @@
             <input asp-for="FullName" autocomplete="name" placeholder="Your full name" />
             <span asp-validation-for="FullName" class="field-error"></span>
 
+            <label asp-for="UserName">Username</label>
+            <input asp-for="UserName" autocomplete="username" placeholder="Choose a username" />
+            <span asp-validation-for="UserName" class="field-error"></span>
+
             <label asp-for="Email">Email address</label>
             <input asp-for="Email" autocomplete="email" placeholder="you@example.com" />
             <span asp-validation-for="Email" class="field-error"></span>

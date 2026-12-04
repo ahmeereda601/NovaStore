@@ -24,6 +24,11 @@ public class RegisterInput
     [Required, StringLength(80, MinimumLength = 2)]
     public string FullName { get; set; } = "";
 
+    [Required, StringLength(32, MinimumLength = 3)]
+    [RegularExpression(@"^[A-Za-z0-9._-]+$",
+        ErrorMessage = "Use letters, numbers, periods, underscores, or hyphens for your username.")]
+    public string UserName { get; set; } = "";
+
     [Required, EmailAddress, StringLength(150)]
     public string Email { get; set; } = "";
 
@@ -45,11 +50,16 @@ public class RegisterInput
 
 public class LoginInput
 {
-    [Required, EmailAddress]
+    [Display(Name = "Username or email")]
+    [Required, StringLength(256, ErrorMessage = "Enter your username or email address.")]
     public string Email { get; set; } = "";
 
     [Required]
     public string Password { get; set; } = "";
+
+    [Required]
+    [RegularExpression("^(Admin|User)$", ErrorMessage = "Choose a valid account type.")]
+    public string AccountType { get; set; } = "User";
 
     public bool RememberMe { get; set; }
 }
