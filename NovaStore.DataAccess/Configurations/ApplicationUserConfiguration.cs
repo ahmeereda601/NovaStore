@@ -19,8 +19,5 @@ public sealed class ApplicationUserConfiguration : IEntityTypeConfiguration<Appl
             .IsUnique()
             .HasFilter("[StoreAccountId] IS NOT NULL");
 
-        builder.HasIndex(user => user.NormalizedEmail)
-            .IsUnique()
-            .HasFilter("[NormalizedEmail] IS NOT NULL");
     }
 }
