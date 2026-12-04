@@ -118,3 +118,17 @@ if (cart) {
         input.addEventListener('change', () => scheduleQuantityUpdate(input));
     });
 }
+
+document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+    const input = document.getElementById(toggle.dataset.passwordToggle);
+    if (!input) return;
+
+    toggle.addEventListener('click', () => {
+        const showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(showPassword));
+        toggle.setAttribute('aria-label', `${showPassword ? 'Hide' : 'Show'} ${input.name === 'ConfirmPassword' ? 'confirm password' : 'password'}`);
+        toggle.querySelector('[data-eye]')?.toggleAttribute('hidden', showPassword);
+        toggle.querySelector('[data-eye-off]')?.toggleAttribute('hidden', !showPassword);
+    });
+});
