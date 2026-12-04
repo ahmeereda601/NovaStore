@@ -55,7 +55,7 @@
                     }
                     else
                     {
-                        <a class="account-link" asp-controller="Account" asp-action="Profile">Hi, @(User.Identity.Name?.Split(' ')[0] ?? "Account")</a>
+                        <a class="account-link" asp-controller="Account" asp-action="Profile">Hi, @(User.FindFirst("FullName")?.Value?.Split(' ')[0] ?? "Account")</a>
                         <a class="account-link" asp-controller="Account" asp-action="MyOrders">Orders</a>
                     }
                     <form class="logout-form" asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Log out</button></form>

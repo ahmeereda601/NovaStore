@@ -18,6 +18,7 @@ public sealed class ApplicationUserClaimsPrincipalFactory(
     protected override async Task<ClaimsIdentity> GenerateClaimsAsync(ApplicationUser user)
     {
         var identity = await base.GenerateClaimsAsync(user);
+        identity.AddClaim(new Claim("FullName", user.FullName));
         if (user.StoreAccountId is int accountId)
         {
             identity.AddClaim(new Claim(
