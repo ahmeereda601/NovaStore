@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.Repositories;
 
@@ -30,7 +31,19 @@ public sealed class UserService(
             PhoneNumber = input.Phone.Trim()
         };
 
-        var createResult = await userManager.CreateAsync(user, input.Password);
+        IdentityResult createResult;
+        try
+        {
+            createResult = await userManager.CreateAsync(user, input.Password);
+        }
+        catch (DbUpdateException)
+        {
+            if (await users.FindByUserNameAsync(userName) is not null)
+                return (null, Failed("DuplicateUserName", "That username is already in use."));
+            if (await users.FindByEmailAsync(email) is not null)
+                return (null, Failed("DuplicateEmail", "That email address is already registered."));
+            throw;
+        }
         if (!createResult.Succeeded)
             return (null, createResult);
 
@@ -117,7 +130,18 @@ public sealed class UserService(
 
         if (!string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase))
         {
-            var emailResult = await userManager.SetEmailAsync(user, email);
+            IdentityResult emailResult;
+            try
+            {
+                emailResult = await userManager.SetEmailAsync(user, email);
+            }
+            catch (DbUpdateException)
+            {
+                var conflictingUser = await users.FindByEmailAsync(email);
+                if (conflictingUser is not null && conflictingUser.Id != user.Id)
+                    return Failed("DuplicateEmail", "That email address is already used by another account.");
+                throw;
+            }
             if (!emailResult.Succeeded)
                 return emailResult;
         }
