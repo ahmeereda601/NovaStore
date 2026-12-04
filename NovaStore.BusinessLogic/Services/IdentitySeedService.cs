@@ -14,12 +14,8 @@ public sealed class IdentitySeedService
     private readonly ILogger<IdentitySeedService> _logger;
     private readonly IStoreService _store;
 
-    public IdentitySeedService(
-        UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole> roleManager,
-        IConfiguration configuration,
-        ILogger<IdentitySeedService> logger,
-        IStoreService store)
+    public IdentitySeedService(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager,
+        IConfiguration configuration, ILogger<IdentitySeedService> logger, IStoreService store)
     {
         _userManager = userManager;
         _roleManager = roleManager;

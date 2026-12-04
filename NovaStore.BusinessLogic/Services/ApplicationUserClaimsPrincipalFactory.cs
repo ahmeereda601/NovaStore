@@ -9,10 +9,8 @@ namespace NovaStore.BusinessLogic.Services;
 public sealed class ApplicationUserClaimsPrincipalFactory
     : UserClaimsPrincipalFactory<ApplicationUser, IdentityRole>
 {
-    public ApplicationUserClaimsPrincipalFactory(
-        UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole> roleManager,
-        IOptions<IdentityOptions> optionsAccessor)
+    public ApplicationUserClaimsPrincipalFactory(UserManager<ApplicationUser> userManager,
+        RoleManager<IdentityRole> roleManager, IOptions<IdentityOptions> optionsAccessor)
         : base(userManager, roleManager, optionsAccessor)
     {
     }
