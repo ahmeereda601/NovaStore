@@ -14,7 +14,7 @@ public sealed class IdentitySeedService(
 {
     private static readonly string[] Roles = ["Admin", "User"];
 
-    public async Task SeedAsync()
+    public async Task Seed()
     {
         foreach (var role in Roles)
         {
@@ -53,10 +53,10 @@ public sealed class IdentitySeedService(
             EnsureSucceeded(roleResult, "Could not assign the Admin role to the default account.");
         }
 
-        await MigrateLegacyAccountsAsync();
+        await MigrateLegacyAccounts();
     }
 
-    private async Task MigrateLegacyAccountsAsync()
+    private async Task MigrateLegacyAccounts()
     {
         foreach (var account in store.Accounts())
         {

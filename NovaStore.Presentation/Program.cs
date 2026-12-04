@@ -85,7 +85,7 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     await db.Database.MigrateAsync();
-    await scope.ServiceProvider.GetRequiredService<IdentitySeedService>().SeedAsync();
+    await scope.ServiceProvider.GetRequiredService<IdentitySeedService>().Seed();
 }
 app.MapControllerRoute(
     name: "default",
