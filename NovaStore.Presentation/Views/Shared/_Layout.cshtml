@@ -47,10 +47,17 @@
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5" /></svg>
                     <input name="q" placeholder="Search products..." aria-label="Search products" />
                 </form>
-                @if (Context.Session.GetString("CustomerEmail") is string)
+                @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <a class="account-link" asp-controller="Account" asp-action="Profile">Hi, @(Context.Session.GetString("CustomerName")?.Split(' ')[0] ?? "Account")</a>
-                    <a class="account-link" asp-controller="Account" asp-action="MyOrders">Orders</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="account-link" asp-controller="Admin" asp-action="Index">Admin dashboard</a>
+                    }
+                    else
+                    {
+                        <a class="account-link" asp-controller="Account" asp-action="Profile">Hi, @(User.Identity.Name?.Split(' ')[0] ?? "Account")</a>
+                        <a class="account-link" asp-controller="Account" asp-action="MyOrders">Orders</a>
+                    }
                     <form class="logout-form" asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Log out</button></form>
                 }
                 else
@@ -66,10 +73,18 @@
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
             <a class="@(isHome ? "active" : "")" aria-current="@(isHome ? "page" : null)" asp-controller="Home" asp-action="Index">Home</a>
             <a class="@(isShopIndex && string.IsNullOrEmpty(activeCategory) ? "active" : "")" aria-current="@(isShopIndex && string.IsNullOrEmpty(activeCategory) ? "page" : null)" asp-controller="Shop" asp-action="Index">Shop all</a>
-            @if (Context.Session.GetString("CustomerEmail") is not null)
+            @if (User.Identity?.IsAuthenticated == true)
             {
-                <a asp-controller="Account" asp-action="Profile">My profile</a>
-                <a asp-controller="Account" asp-action="MyOrders">My orders</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index">Admin dashboard</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Profile">My profile</a>
+                    <a asp-controller="Account" asp-action="MyOrders">My orders</a>
+                }
+                <form class="logout-form" asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Log out</button></form>
             }
             else
             {
