@@ -17,10 +17,7 @@ public sealed class UserService(
         var userName = input.UserName.Trim();
         var email = input.Email.Trim();
 
-        if (await users.FindByUserNameAsync(userName) is not null)
-            return (null, Failed("DuplicateUserName", "That username is already in use."));
-
-        if (await users.FindByEmailAsync(email) is not null || store.FindAccount(email) is not null)
+        if (store.FindAccount(email) is not null)
             return (null, Failed("DuplicateEmail", "That email address is already registered."));
 
         var user = new ApplicationUser
