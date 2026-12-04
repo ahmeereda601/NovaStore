@@ -11,5 +11,5 @@ public class ProductDetailsViewModel
     public ReviewInput ReviewInput { get; set; } = new();
     public bool IsAuthenticated { get; set; }
     public bool HasReviewed { get; set; }
-    public int? CurrentCustomerId { get; set; }
+    public string? CurrentCustomerId { get; set; }
 }

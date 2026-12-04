@@ -128,10 +128,11 @@ public class AccountController : Controller
 
         var email = user.Email ?? string.Empty;
         var orders = _store.Orders()
-            .Where(order => string.Equals(
-                order.Customer.Email,
-                email,
-                StringComparison.OrdinalIgnoreCase))
+            .Where(order => order.CustomerId == user.Id ||
+                (string.IsNullOrEmpty(order.CustomerId) && string.Equals(
+                    order.Customer.Email,
+                    email,
+                    StringComparison.OrdinalIgnoreCase)))
             .ToList();
         return View(orders);
     }

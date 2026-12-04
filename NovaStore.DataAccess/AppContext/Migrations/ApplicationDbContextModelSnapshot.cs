@@ -208,8 +208,11 @@ namespace NovaStore.DataAccess.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("StoreAccountId")
+                    b.Property<int?>("LegacyCustomerId")
                         .HasColumnType("int");
+
+                    b.Property<string>("FavoriteProductIdsData")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
@@ -230,9 +233,9 @@ namespace NovaStore.DataAccess.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.HasIndex("StoreAccountId")
+                    b.HasIndex("LegacyCustomerId")
                         .IsUnique()
-                        .HasFilter("[StoreAccountId] IS NOT NULL");
+                        .HasFilter("[LegacyCustomerId] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });

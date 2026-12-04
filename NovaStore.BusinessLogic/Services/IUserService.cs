@@ -16,5 +16,9 @@ public interface IUserService
 
     Task<IdentityResult> UpdateProfile(ApplicationUser user, ProfileInput input);
 
+    Task<bool> AddFavorite(string userId, int productId);
+
+    Task<bool> RemoveFavorite(string userId, int productId);
+
     Task SignOut();
 }

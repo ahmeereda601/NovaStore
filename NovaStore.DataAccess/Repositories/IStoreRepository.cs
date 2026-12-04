@@ -6,15 +6,8 @@ namespace NovaStore.DataAccess.Repositories;
 
 public interface IStoreRepository
 {
-    List<LegacyCustomerAccount> Accounts();
-    LegacyCustomerAccount? FindAccount(string email);
-    LegacyCustomerAccount? FindAccount(int id);
-    bool AddAccount(LegacyCustomerAccount account);
-    bool UpdateAccount(LegacyCustomerAccount account);
-    bool DeleteAccount(int id);
-
-    bool AddFavorite(int accountId, int productId);
-    bool RemoveFavorite(int accountId, int productId);
+    List<LegacyCustomerAccount> LegacyAccounts();
+    void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();
     Product? Find(int id);
@@ -32,5 +25,5 @@ public interface IStoreRepository
 
     List<ProductReview> Reviews(int productId);
     bool AddReview(ProductReview review);
-    bool AddHelpfulVote(int reviewId, int customerId);
+    bool AddHelpfulVote(int reviewId, string customerId);
 }

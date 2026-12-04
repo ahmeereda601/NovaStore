@@ -12,12 +12,16 @@ public sealed class ApplicationUserConfiguration : IEntityTypeConfiguration<Appl
             .HasMaxLength(80)
             .IsRequired();
 
-        builder.Property(user => user.StoreAccountId)
+        builder.Property(user => user.LegacyCustomerId)
             .IsRequired(false);
 
-        builder.HasIndex(user => user.StoreAccountId)
+        builder.HasIndex(user => user.LegacyCustomerId)
             .IsUnique()
-            .HasFilter("[StoreAccountId] IS NOT NULL");
+            .HasFilter("[LegacyCustomerId] IS NOT NULL");
+
+        builder.Property(user => user.FavoriteProductIdsData)
+            .HasColumnType("nvarchar(max)")
+            .IsRequired();
 
     }
 }

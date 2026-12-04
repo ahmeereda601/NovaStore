@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using NovaStore.BusinessLogic.Services;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.ViewModels;
@@ -71,6 +72,7 @@ public class CheckoutController : Controller
                  "-" +
                  Guid.NewGuid().ToString("N")[..6].ToUpperInvariant(),
             Customer = input,
+            CustomerId = User.FindFirstValue(ClaimTypes.NameIdentifier),
             Subtotal = sub,
             Shipping = shipping,
 

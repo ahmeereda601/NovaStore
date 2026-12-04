@@ -71,9 +71,14 @@ public sealed class IdentitySeedService
 
     private async Task MigrateLegacyAccounts()
     {
-        foreach (var account in _store.Accounts())
+        var customerIds = new Dictionary<int, string>();
+
+        foreach (var account in _store.LegacyAccounts())
         {
             var user = await _userManager.FindByEmailAsync(account.Email);
+            user ??= await _userManager.Users
+                .FirstOrDefaultAsync(existingUser => existingUser.LegacyCustomerId == account.Id);
+
             if (user is null)
             {
                 var baseName = account.Email.Split('@', 2)[0];
@@ -94,7 +99,8 @@ public sealed class IdentitySeedService
                     Email = account.Email,
                     FullName = account.FullName,
                     PhoneNumber = account.Phone,
-                    StoreAccountId = account.Id,
+                    LegacyCustomerId = account.Id,
+                    FavoriteProductIds = account.FavoriteProductIds.ToList(),
                     CreatedAt = account.CreatedAt,
                     PasswordHash = string.IsNullOrWhiteSpace(account.PasswordHash)
                         ? null
@@ -104,11 +110,11 @@ public sealed class IdentitySeedService
                 var createResult = await _userManager.CreateAsync(user);
                 EnsureSucceeded(createResult, $"Could not migrate account {account.Id}.");
             }
-            else if (user.StoreAccountId != account.Id)
+            else if (user.LegacyCustomerId != account.Id)
             {
                 var linkedUser = await _userManager.Users
                     .FirstOrDefaultAsync(existingUser =>
-                        existingUser.StoreAccountId == account.Id);
+                        existingUser.LegacyCustomerId == account.Id);
 
                 if (linkedUser is not null && linkedUser.Id != user.Id)
                 {
@@ -118,10 +124,17 @@ public sealed class IdentitySeedService
                 }
                 else
                 {
-                    user.StoreAccountId = account.Id;
+                    user.LegacyCustomerId = account.Id;
                     var updateResult = await _userManager.UpdateAsync(user);
                     EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
                 }
+            }
+
+            if (user.FavoriteProductIds.Count == 0 && account.FavoriteProductIds.Count > 0)
+            {
+                user.FavoriteProductIds = account.FavoriteProductIds.ToList();
+                var favoritesResult = await _userManager.UpdateAsync(user);
+                EnsureSucceeded(favoritesResult, $"Could not migrate favorites for account {account.Id}.");
             }
 
             if (!await _userManager.IsInRoleAsync(user, "Admin") &&
@@ -130,7 +143,11 @@ public sealed class IdentitySeedService
                 var roleResult = await _userManager.AddToRoleAsync(user, "User");
                 EnsureSucceeded(roleResult, $"Could not assign the User role to account {account.Id}.");
             }
+
+            customerIds[account.Id] = user.Id;
         }
+
+        _store.MigrateLegacyCustomerIds(customerIds);
     }
 
     private static void EnsureSucceeded(IdentityResult result, string message)

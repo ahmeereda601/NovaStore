@@ -136,9 +136,9 @@
         {
             <article class="review-card"><div class="review-byline"><strong>@review.CustomerName</strong> <span>@review.Rating / 5 ★</span> <time datetime="@review.SubmittedAt.ToString("O")">@review.SubmittedAt.ToLocalTime().ToString("d MMM yyyy")</time></div>
                 <p>@review.Text</p><span>@review.HelpfulCount found this helpful</span>
-                @if (Model.IsAuthenticated && Model.CurrentCustomerId != review.CustomerId && !review.HelpfulCustomerIds.Contains(Model.CurrentCustomerId!.Value))
+                @if (Model.IsAuthenticated && Model.CurrentCustomerId != review.CustomerId && !review.HelpfulCustomerIds.Contains(Model.CurrentCustomerId!))
                 { <form asp-action="Helpful" method="post">@Html.AntiForgeryToken()<input type="hidden" name="reviewId" value="@review.Id"/><input type="hidden" name="productId" value="@product.Id"/><button class="text-link">Helpful</button></form> }
-                else if (Model.CurrentCustomerId is int voterId && review.HelpfulCustomerIds.Contains(voterId)) { <span>You found this helpful</span> }
+                else if (Model.CurrentCustomerId is string voterId && review.HelpfulCustomerIds.Contains(voterId)) { <span>You found this helpful</span> }
             </article>
         }
     </section>

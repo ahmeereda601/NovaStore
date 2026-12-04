@@ -2,6 +2,7 @@ using System.Text.Json;
 using NovaStore.DataAccess.Models;
 using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
+using NovaStore.DataAccess.Serialization;
 
 namespace NovaStore.DataAccess.Repositories;
 
@@ -18,6 +19,7 @@ public class JsonStoreRepository : IStoreRepository
 
     public JsonStoreRepository()
     {
+        opts.Converters.Add(new FlexibleStringJsonConverter());
         Directory.CreateDirectory(folder);
 
         var legacy = Path.GetFullPath(
@@ -284,101 +286,38 @@ public class JsonStoreRepository : IStoreRepository
         }
     }
 
-    public List<LegacyCustomerAccount> Accounts() =>
+    public List<LegacyCustomerAccount> LegacyAccounts() =>
         Read<LegacyCustomerAccount>("accounts.json");
 
-    public LegacyCustomerAccount? FindAccount(string email) =>
-        Accounts().FirstOrDefault(x =>
-            string.Equals(x.Email, email, StringComparison.OrdinalIgnoreCase));
-
-    public LegacyCustomerAccount? FindAccount(int id) =>
-        Accounts().FirstOrDefault(x => x.Id == id);
-
-    public bool AddAccount(LegacyCustomerAccount account)
+    public void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds)
     {
         lock (gate)
         {
-            var all = Accounts();
+            var reviews = Read<ProductReview>("reviews.json");
+            var changed = false;
 
-            if (all.Any(x =>
-                string.Equals(x.Email, account.Email, StringComparison.OrdinalIgnoreCase)))
-                return false;
+            foreach (var review in reviews)
+            {
+                if (int.TryParse(review.CustomerId, out var customerId) &&
+                    customerIds.TryGetValue(customerId, out var userId))
+                {
+                    review.CustomerId = userId;
+                    changed = true;
+                }
 
-            account.Id = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;
+                for (var i = 0; i < review.HelpfulCustomerIds.Count; i++)
+                {
+                    if (int.TryParse(review.HelpfulCustomerIds[i], out customerId) &&
+                        customerIds.TryGetValue(customerId, out userId))
+                    {
+                        review.HelpfulCustomerIds[i] = userId;
+                        changed = true;
+                    }
+                }
+            }
 
-            all.Add(account);
-            Save("accounts.json", all);
-
-            return true;
-        }
-    }
-
-    public bool UpdateAccount(LegacyCustomerAccount account)
-    {
-        lock (gate)
-        {
-            var all = Accounts();
-
-            if (all.Any(x =>
-                x.Id != account.Id &&
-                string.Equals(x.Email, account.Email, StringComparison.OrdinalIgnoreCase)))
-                return false;
-
-            var i = all.FindIndex(x => x.Id == account.Id);
-
-            if (i < 0)
-                return false;
-
-            all[i] = account;
-            Save("accounts.json", all);
-
-            return true;
-        }
-    }
-
-    public bool DeleteAccount(int id)
-    {
-        lock (gate)
-        {
-            var all = Accounts();
-            var removed = all.RemoveAll(account => account.Id == id) > 0;
-            if (removed)
-                Save("accounts.json", all);
-            return removed;
-        }
-    }
-
-    public bool AddFavorite(int accountId, int productId)
-    {
-        lock (gate)
-        {
-            var account = FindAccount(accountId);
-
-            if (account == null || Find(productId) == null)
-                return false;
-
-            if (account.FavoriteProductIds.Contains(productId))
-                return true;
-
-            account.FavoriteProductIds.Add(productId);
-
-            return UpdateAccount(account);
-        }
-    }
-
-    public bool RemoveFavorite(int accountId, int productId)
-    {
-        lock (gate)
-        {
-            var account = FindAccount(accountId);
-
-            if (account == null)
-                return false;
-
-            if (!account.FavoriteProductIds.Remove(productId))
-                return true;
-
-            return UpdateAccount(account);
+            if (changed)
+                Save("reviews.json", reviews);
         }
     }
 
@@ -538,7 +477,7 @@ public class JsonStoreRepository : IStoreRepository
         lock (gate)
         {
             var all = Read<ProductReview>("reviews.json");
-            if (Find(review.ProductId) is null || FindAccount(review.CustomerId) is null ||
+            if (Find(review.ProductId) is null || string.IsNullOrWhiteSpace(review.CustomerId) ||
                 all.Any(x => x.ProductId == review.ProductId && x.CustomerId == review.CustomerId))
                 return false;
             review.Id = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;
@@ -548,13 +487,13 @@ public class JsonStoreRepository : IStoreRepository
         }
     }
 
-    public bool AddHelpfulVote(int reviewId, int customerId)
+    public bool AddHelpfulVote(int reviewId, string customerId)
     {
         lock (gate)
         {
             var all = Read<ProductReview>("reviews.json");
             var review = all.FirstOrDefault(x => x.Id == reviewId);
-            if (review is null || FindAccount(customerId) is null || review.CustomerId == customerId ||
+            if (review is null || string.IsNullOrWhiteSpace(customerId) || review.CustomerId == customerId ||
                 review.HelpfulCustomerIds.Contains(customerId))
                 return false;
             review.HelpfulCustomerIds.Add(customerId);

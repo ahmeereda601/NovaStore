@@ -7,12 +7,8 @@ namespace NovaStore.BusinessLogic.Services;
 
 public interface IStoreService
 {
-    List<LegacyCustomerAccount> Accounts();
-    LegacyCustomerAccount? FindAccount(string email);
-    LegacyCustomerAccount? FindAccount(int id);
-    bool AddAccount(LegacyCustomerAccount account);
-    bool UpdateAccount(LegacyCustomerAccount account);
-    bool DeleteAccount(int id);
+    List<LegacyCustomerAccount> LegacyAccounts();
+    void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();
     Product? Find(int id);
@@ -28,11 +24,8 @@ public interface IStoreService
     void AddOrder(Order order);
     void UpdateStatus(string id, string status);
 
-    bool AddFavorite(int accountId, int productId);
-    bool RemoveFavorite(int accountId, int productId);
-
     List<ProductReview> Reviews(int productId);
     RatingSummary GetRatingSummary(int productId);
-    bool AddReview(int productId, int customerId, string customerName, ReviewInput input);
-    bool AddHelpfulVote(int reviewId, int customerId);
+    bool AddReview(int productId, string customerId, string customerName, ReviewInput input);
+    bool AddHelpfulVote(int reviewId, string customerId);
 }
