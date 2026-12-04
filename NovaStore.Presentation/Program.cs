@@ -62,6 +62,7 @@ builder.Services.AddSingleton<IStoreRepository>(
 
 builder.Services.AddSingleton<IStoreService, StoreService>();
 builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<IdentitySeedService>();
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -75,8 +76,14 @@ app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
+    await scope.ServiceProvider.GetRequiredService<IdentitySeedService>().SeedAsync();
+}
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}"
 );
-app.Run();
+await app.RunAsync();
