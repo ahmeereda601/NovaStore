@@ -19,6 +19,9 @@ public sealed class StoreService(IStoreRepository repository) : IStoreService
     public bool UpdateAccount(CustomerAccount account) =>
         repository.UpdateAccount(account);
 
+    public bool DeleteAccount(int id) =>
+        repository.DeleteAccount(id);
+
     public bool AddFavorite(int accountId, int productId) =>
         repository.AddFavorite(accountId, productId);
 
