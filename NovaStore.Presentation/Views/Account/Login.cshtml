@@ -10,9 +10,9 @@
             <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="validation"></div>
 
-            <label asp-for="Email">Username or email</label>
-            <input asp-for="Email" autocomplete="username" placeholder="Your username or email" />
-            <span asp-validation-for="Email" class="field-error"></span>
+            <label asp-for="UserNameOrEmail">Username or email</label>
+            <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Your username or email" />
+            <span asp-validation-for="UserNameOrEmail" class="field-error"></span>
 
             <label asp-for="Password">Password</label>
             <div class="password-field">

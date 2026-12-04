@@ -83,7 +83,7 @@ public sealed class UserService(
     public async Task<(ApplicationUser? User, SignInResult Result)> LoginAsync(
         LoginInput input)
     {
-        var login = input.Email.Trim();
+        var login = input.UserNameOrEmail.Trim();
         var user = login.Contains('@')
             ? await users.FindByEmailAsync(login)
             : await users.FindByUserNameAsync(login);
