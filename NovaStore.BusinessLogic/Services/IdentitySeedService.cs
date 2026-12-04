@@ -7,7 +7,8 @@ namespace NovaStore.BusinessLogic.Services;
 public sealed class IdentitySeedService(
     UserManager<ApplicationUser> userManager,
     RoleManager<IdentityRole> roleManager,
-    IConfiguration configuration)
+    IConfiguration configuration,
+    IStoreService store)
 {
     private static readonly string[] Roles = ["Admin", "User"];
 
@@ -46,6 +47,59 @@ public sealed class IdentitySeedService(
         {
             var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
             EnsureSucceeded(roleResult, "Could not assign the Admin role to the default account.");
+        }
+
+        await MigrateLegacyAccountsAsync();
+    }
+
+    private async Task MigrateLegacyAccountsAsync()
+    {
+        foreach (var account in store.Accounts())
+        {
+            var user = await userManager.FindByEmailAsync(account.Email);
+            if (user is null)
+            {
+                var baseName = account.Email.Split('@', 2)[0];
+                if (string.IsNullOrWhiteSpace(baseName))
+                    baseName = $"customer{account.Id}";
+
+                var userName = baseName;
+                var suffix = 0;
+                while (await userManager.FindByNameAsync(userName) is not null)
+                {
+                    suffix++;
+                    userName = $"{baseName}{account.Id}{suffix}";
+                }
+
+                user = new ApplicationUser
+                {
+                    UserName = userName,
+                    Email = account.Email,
+                    FullName = account.FullName,
+                    PhoneNumber = account.Phone,
+                    StoreAccountId = account.Id,
+                    CreatedAt = account.CreatedAt,
+                    PasswordHash = string.IsNullOrWhiteSpace(account.PasswordHash)
+                        ? null
+                        : account.PasswordHash
+                };
+
+                var createResult = await userManager.CreateAsync(user);
+                EnsureSucceeded(createResult, $"Could not migrate account {account.Id}.");
+            }
+            else if (user.StoreAccountId != account.Id)
+            {
+                user.StoreAccountId = account.Id;
+                var updateResult = await userManager.UpdateAsync(user);
+                EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
+            }
+
+            if (!await userManager.IsInRoleAsync(user, "Admin") &&
+                !await userManager.IsInRoleAsync(user, "User"))
+            {
+                var roleResult = await userManager.AddToRoleAsync(user, "User");
+                EnsureSucceeded(roleResult, $"Could not assign the User role to account {account.Id}.");
+            }
         }
     }
 
