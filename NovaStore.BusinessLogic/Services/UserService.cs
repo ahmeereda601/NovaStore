@@ -12,11 +12,8 @@ public sealed class UserService : IUserService
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly IStoreService _store;
 
-    public UserService(
-        IUserRepository users,
-        UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager,
-        IStoreService store)
+    public UserService(IUserRepository users, UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager, IStoreService store)
     {
         _users = users;
         _userManager = userManager;
@@ -24,8 +21,7 @@ public sealed class UserService : IUserService
         _store = store;
     }
 
-    public async Task<(ApplicationUser? User, IdentityResult Result)> Register(
-        RegisterInput input)
+    public async Task<(ApplicationUser? User, IdentityResult Result)> Register(RegisterInput input)
     {
         var userName = input.UserName.Trim();
         var email = input.Email.Trim();
@@ -90,8 +86,7 @@ public sealed class UserService : IUserService
         return (user, IdentityResult.Success);
     }
 
-    public async Task<(ApplicationUser? User, SignInResult Result)> Login(
-        LoginInput input)
+    public async Task<(ApplicationUser? User, SignInResult Result)> Login(LoginInput input)
     {
         var login = input.UserNameOrEmail.Trim();
         var user = login.Contains('@')
@@ -122,9 +117,7 @@ public sealed class UserService : IUserService
     public async Task<bool> IsInRole(ApplicationUser user, string role) =>
         await _userManager.IsInRoleAsync(user, role);
 
-    public async Task<IdentityResult> UpdateProfile(
-        ApplicationUser user,
-        ProfileInput input)
+    public async Task<IdentityResult> UpdateProfile(ApplicationUser user, ProfileInput input)
     {
         var email = input.Email.Trim();
         var existingUser = await _users.FindByEmail(email);
