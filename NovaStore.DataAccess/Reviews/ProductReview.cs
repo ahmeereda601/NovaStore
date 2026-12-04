@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace NovaStore.DataAccess.Models;
+namespace NovaStore.DataAccess.Reviews;
 
 public class ProductReview
 {

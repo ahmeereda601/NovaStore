@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 

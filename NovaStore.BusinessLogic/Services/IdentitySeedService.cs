@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
 
 namespace NovaStore.BusinessLogic.Services;
 

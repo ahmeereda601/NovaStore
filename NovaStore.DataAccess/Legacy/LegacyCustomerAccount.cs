@@ -1,6 +1,6 @@
-namespace NovaStore.DataAccess.Models;
+namespace NovaStore.DataAccess.Legacy;
 
-public class CustomerAccount
+public class LegacyCustomerAccount
 {
     public int Id { get; set; }
 

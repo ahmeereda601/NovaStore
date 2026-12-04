@@ -27,10 +27,10 @@ public class CartController : Controller
         }
 
         var cart = HttpContext.Session.GetCart();
-        var line = cart.FirstOrDefault(x => x.ProductId == id);
+        var line = cart.Items.FirstOrDefault(x => x.ProductId == id);
 
         if (line is null)
-            cart.Add(new() { ProductId = id, Quantity = Math.Clamp(quantity, 1, product.Stock) });
+            cart.Items.Add(new() { ProductId = id, Quantity = Math.Clamp(quantity, 1, product.Stock) });
         else
             line.Quantity = Math.Clamp(line.Quantity + quantity, 1, product.Stock);
 
@@ -46,7 +46,7 @@ public class CartController : Controller
     public IActionResult Update(int id, int quantity)
     {
         var cart = HttpContext.Session.GetCart();
-        var line = cart.FirstOrDefault(x => x.ProductId == id);
+        var line = cart.Items.FirstOrDefault(x => x.ProductId == id);
         var product = _store.Find(id);
 
         if (line is null || product is null)
@@ -83,7 +83,7 @@ public class CartController : Controller
     public IActionResult Remove(int id)
     {
         var cart = HttpContext.Session.GetCart();
-        cart.RemoveAll(x => x.ProductId == id);
+        cart.Items.RemoveAll(x => x.ProductId == id);
         HttpContext.Session.SetCart(cart);
         return RedirectToAction(nameof(Index));
     }

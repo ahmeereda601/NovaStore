@@ -1,4 +1,7 @@
-namespace NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Reviews;
+
+namespace NovaStore.DataAccess.ViewModels;
 
 public class ProductDetailsViewModel
 {

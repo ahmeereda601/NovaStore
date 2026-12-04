@@ -1,3 +1,5 @@
+using NovaStore.DataAccess.ViewModels;
+
 namespace NovaStore.DataAccess.Models;
 
 public class Order

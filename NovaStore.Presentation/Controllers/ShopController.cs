@@ -1,6 +1,9 @@
 
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
+using NovaStore.DataAccess.ViewModels;
 using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
@@ -108,13 +111,13 @@ public class ShopController : Controller
         return RedirectToAction(nameof(Details), new { id = productId });
     }
 
-    private CustomerAccount? CurrentCustomer()
+    private LegacyCustomerAccount? CurrentCustomer()
     {
         return int.TryParse(User.FindFirst("StoreAccountId")?.Value, out var accountId)
             ? _store.FindAccount(accountId) : null;
     }
 
-    private ProductDetailsViewModel BuildDetailsModel(Product product, CustomerAccount? account, ReviewInput? input = null)
+    private ProductDetailsViewModel BuildDetailsModel(Product product, LegacyCustomerAccount? account, ReviewInput? input = null)
     {
         var reviews = _store.Reviews(product.Id);
         ViewBag.Related = _store.Products()

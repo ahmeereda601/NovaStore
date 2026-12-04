@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.BusinessLogic.Services;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.Presentation.Controllers;
 

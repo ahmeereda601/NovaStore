@@ -1,14 +1,16 @@
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
 
 namespace NovaStore.DataAccess.Repositories;
 
 public interface IStoreRepository
 {
-    List<CustomerAccount> Accounts();
-    CustomerAccount? FindAccount(string email);
-    CustomerAccount? FindAccount(int id);
-    bool AddAccount(CustomerAccount account);
-    bool UpdateAccount(CustomerAccount account);
+    List<LegacyCustomerAccount> Accounts();
+    LegacyCustomerAccount? FindAccount(string email);
+    LegacyCustomerAccount? FindAccount(int id);
+    bool AddAccount(LegacyCustomerAccount account);
+    bool UpdateAccount(LegacyCustomerAccount account);
     bool DeleteAccount(int id);
 
     bool AddFavorite(int accountId, int productId);

@@ -1,5 +1,8 @@
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.Repositories;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
@@ -12,18 +15,18 @@ public sealed class StoreService : IStoreService
         _repository = repository;
     }
 
-    public List<CustomerAccount> Accounts() => _repository.Accounts();
+    public List<LegacyCustomerAccount> Accounts() => _repository.Accounts();
 
-    public CustomerAccount? FindAccount(string email) =>
+    public LegacyCustomerAccount? FindAccount(string email) =>
         _repository.FindAccount(email);
 
-    public CustomerAccount? FindAccount(int id) =>
+    public LegacyCustomerAccount? FindAccount(int id) =>
         _repository.FindAccount(id);
 
-    public bool AddAccount(CustomerAccount account) =>
+    public bool AddAccount(LegacyCustomerAccount account) =>
         _repository.AddAccount(account);
 
-    public bool UpdateAccount(CustomerAccount account) =>
+    public bool UpdateAccount(LegacyCustomerAccount account) =>
         _repository.UpdateAccount(account);
 
     public bool DeleteAccount(int id) =>

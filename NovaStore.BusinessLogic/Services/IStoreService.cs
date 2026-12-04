@@ -1,14 +1,17 @@
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
 public interface IStoreService
 {
-    List<CustomerAccount> Accounts();
-    CustomerAccount? FindAccount(string email);
-    CustomerAccount? FindAccount(int id);
-    bool AddAccount(CustomerAccount account);
-    bool UpdateAccount(CustomerAccount account);
+    List<LegacyCustomerAccount> Accounts();
+    LegacyCustomerAccount? FindAccount(string email);
+    LegacyCustomerAccount? FindAccount(int id);
+    bool AddAccount(LegacyCustomerAccount account);
+    bool UpdateAccount(LegacyCustomerAccount account);
     bool DeleteAccount(int id);
 
     List<Product> Products();

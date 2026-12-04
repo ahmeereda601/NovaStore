@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Repositories;
+using NovaStore.DataAccess.ViewModels;
 
 namespace NovaStore.BusinessLogic.Services;
 
@@ -60,7 +62,7 @@ public sealed class UserService : IUserService
             return (null, roleResult);
         }
 
-        var account = new CustomerAccount
+        var account = new LegacyCustomerAccount
         {
             FullName = user.FullName,
             Email = email,

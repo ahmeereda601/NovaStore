@@ -1,5 +1,7 @@
 using System.Text.Json;
 using NovaStore.DataAccess.Models;
+using NovaStore.DataAccess.Legacy;
+using NovaStore.DataAccess.Reviews;
 
 namespace NovaStore.DataAccess.Repositories;
 
@@ -183,7 +185,7 @@ public class JsonStoreRepository : IStoreRepository
             Save("orders.json", new List<Order>());
 
         if (!File.Exists(Path.Combine(folder, "accounts.json")))
-            Save("accounts.json", new List<CustomerAccount>());
+            Save("accounts.json", new List<LegacyCustomerAccount>());
 
         if (!File.Exists(Path.Combine(folder, "reviews.json")))
             Save("reviews.json", new List<ProductReview>());
@@ -282,17 +284,17 @@ public class JsonStoreRepository : IStoreRepository
         }
     }
 
-    public List<CustomerAccount> Accounts() =>
-        Read<CustomerAccount>("accounts.json");
+    public List<LegacyCustomerAccount> Accounts() =>
+        Read<LegacyCustomerAccount>("accounts.json");
 
-    public CustomerAccount? FindAccount(string email) =>
+    public LegacyCustomerAccount? FindAccount(string email) =>
         Accounts().FirstOrDefault(x =>
             string.Equals(x.Email, email, StringComparison.OrdinalIgnoreCase));
 
-    public CustomerAccount? FindAccount(int id) =>
+    public LegacyCustomerAccount? FindAccount(int id) =>
         Accounts().FirstOrDefault(x => x.Id == id);
 
-    public bool AddAccount(CustomerAccount account)
+    public bool AddAccount(LegacyCustomerAccount account)
     {
         lock (gate)
         {
@@ -311,7 +313,7 @@ public class JsonStoreRepository : IStoreRepository
         }
     }
 
-    public bool UpdateAccount(CustomerAccount account)
+    public bool UpdateAccount(LegacyCustomerAccount account)
     {
         lock (gate)
         {
