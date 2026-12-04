@@ -3,15 +3,21 @@ using NovaStore.DataAccess.Models;
 
 namespace NovaStore.DataAccess.Repositories;
 
-public sealed class UserRepository(UserManager<ApplicationUser> userManager)
-    : IUserRepository
+public sealed class UserRepository : IUserRepository
 {
+    private readonly UserManager<ApplicationUser> _userManager;
+
+    public UserRepository(UserManager<ApplicationUser> userManager)
+    {
+        _userManager = userManager;
+    }
+
     public async Task<ApplicationUser?> FindById(string id) =>
-        await userManager.FindByIdAsync(id);
+        await _userManager.FindByIdAsync(id);
 
     public async Task<ApplicationUser?> FindByEmail(string email) =>
-        await userManager.FindByEmailAsync(email);
+        await _userManager.FindByEmailAsync(email);
 
     public async Task<ApplicationUser?> FindByUserName(string userName) =>
-        await userManager.FindByNameAsync(userName);
+        await _userManager.FindByNameAsync(userName);
 }
