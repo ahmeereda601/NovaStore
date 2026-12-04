@@ -62,6 +62,8 @@ builder.Services.AddSingleton<IStoreRepository>(
 
 builder.Services.AddSingleton<IStoreService, StoreService>();
 builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IdentitySeedService>();
 var app = builder.Build();
 
