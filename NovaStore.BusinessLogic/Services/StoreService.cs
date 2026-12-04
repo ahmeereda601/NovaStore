@@ -32,6 +32,10 @@ public sealed class StoreService : IStoreService
 
     public void Delete(int id) => _repository.Delete(id);
 
+    public Cart? CartForUser(string userId) => _repository.CartForUser(userId);
+
+    public void SaveCart(string userId, Cart cart) => _repository.SaveCart(userId, cart);
+
     public List<Category> Categories() => _repository.Categories();
 
     public bool AddCategory(Category category) =>
