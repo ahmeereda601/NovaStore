@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace NovaStore.DataAccess.Migrations;
 
-[Migration("20261204233000_AddCustomerProfileFields")]
 public partial class AddCustomerProfileFields : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)

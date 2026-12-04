@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using NovaStore.DataAccess.Models;
 using NovaStore.BusinessLogic.Services;
 
 namespace NovaStore.Presentation.Controllers;
@@ -12,7 +14,11 @@ public class CartController : Controller
         _store = store;
     }
 
-    public IActionResult Index() => View(HttpContext.Session.Details(_store));
+    public IActionResult Index()
+    {
+        HttpContext.Session.SetCart(CurrentCart());
+        return View(HttpContext.Session.Details(_store));
+    }
 
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Add(int id, int quantity = 1, string? returnUrl = null)
@@ -26,7 +32,7 @@ public class CartController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        var cart = HttpContext.Session.GetCart();
+        var cart = CurrentCart();
         var line = cart.Items.FirstOrDefault(x => x.ProductId == id);
 
         if (line is null)
@@ -34,7 +40,7 @@ public class CartController : Controller
         else
             line.Quantity = Math.Clamp(line.Quantity + quantity, 1, product.Stock);
 
-        HttpContext.Session.SetCart(cart);
+        SaveCart(cart);
         TempData["Toast"] = "Added to your bag!";
 
         return !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
@@ -45,7 +51,7 @@ public class CartController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Update(int id, int quantity)
     {
-        var cart = HttpContext.Session.GetCart();
+        var cart = CurrentCart();
         var line = cart.Items.FirstOrDefault(x => x.ProductId == id);
         var product = _store.Find(id);
 
@@ -56,7 +62,7 @@ public class CartController : Controller
             return UpdateError($"Choose a quantity from 1 to {product.Stock} for this item.", StatusCodes.Status400BadRequest, line.Quantity);
 
         line.Quantity = quantity;
-        HttpContext.Session.SetCart(cart);
+        SaveCart(cart);
 
         var lines = HttpContext.Session.Details(_store);
         var subtotal = lines.Sum(x => x.Total);
@@ -82,10 +88,33 @@ public class CartController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Remove(int id)
     {
-        var cart = HttpContext.Session.GetCart();
+        var cart = CurrentCart();
         cart.Items.RemoveAll(x => x.ProductId == id);
-        HttpContext.Session.SetCart(cart);
+        SaveCart(cart);
         return RedirectToAction(nameof(Index));
+    }
+
+    private Cart CurrentCart()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            var savedCart = _store.CartForUser(userId);
+            if (savedCart is not null)
+                return savedCart;
+
+            return HttpContext.Session.GetCart();
+        }
+
+        return HttpContext.Session.GetCart();
+    }
+
+    private void SaveCart(Cart cart)
+    {
+        HttpContext.Session.SetCart(cart);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+            _store.SaveCart(userId, cart);
     }
 
     private bool WantsJson() =>

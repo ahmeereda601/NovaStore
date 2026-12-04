@@ -19,7 +19,7 @@ public class CheckoutController : Controller
 
     public IActionResult Index()
     {
-        var lines = HttpContext.Session.Details(_store);
+        var lines = CurrentLines();
 
         if (lines.Count == 0)
             return RedirectToAction("Index", "Cart");
@@ -32,7 +32,7 @@ public class CheckoutController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Index(CheckoutInput input)
     {
-        var lines = HttpContext.Session.Details(_store);
+        var lines = CurrentLines();
 
         if (lines.Count == 0)
             return RedirectToAction("Index", "Cart");
@@ -97,9 +97,31 @@ public class CheckoutController : Controller
             }
         }
 
-        HttpContext.Session.SetCart(new());
+        HttpContext.Session.SetCart(new Cart());
+        var customerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(customerId))
+            _store.SaveCart(customerId, new Cart());
 
         return RedirectToAction("Success", new { id = order.Id });
+    }
+
+    private List<CartDisplay> CurrentLines()
+    {
+        var customerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(customerId))
+        {
+            var savedCart = _store.CartForUser(customerId);
+            if (savedCart is not null)
+            {
+                HttpContext.Session.SetCart(savedCart);
+            }
+            else
+            {
+                _store.SaveCart(customerId, HttpContext.Session.GetCart());
+            }
+        }
+
+        return HttpContext.Session.Details(_store);
     }
 
     public IActionResult Success(string id)

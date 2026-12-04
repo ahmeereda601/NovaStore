@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 
 namespace NovaStore.BusinessLogic.Services;
 
@@ -75,31 +74,35 @@ public sealed class IdentitySeedService
 
         foreach (var account in _store.LegacyAccounts())
         {
-            var user = await _userManager.FindByEmailAsync(account.Email);
+            if (account.LegacyCustomerId is not int legacyId)
+                continue;
+
+            var email = account.Email ?? string.Empty;
+            var user = await _userManager.FindByEmailAsync(email);
             user ??= await _userManager.Users
-                .FirstOrDefaultAsync(existingUser => existingUser.LegacyCustomerId == account.Id);
+                .FirstOrDefaultAsync(existingUser => existingUser.LegacyCustomerId == legacyId);
 
             if (user is null)
             {
-                var baseName = account.Email.Split('@', 2)[0];
+                var baseName = email.Split('@', 2)[0];
                 if (string.IsNullOrWhiteSpace(baseName))
-                    baseName = $"customer{account.Id}";
+                    baseName = $"customer{legacyId}";
 
                 var userName = baseName;
                 var suffix = 0;
                 while (await _userManager.FindByNameAsync(userName) is not null)
                 {
                     suffix++;
-                    userName = $"{baseName}{account.Id}{suffix}";
+                    userName = $"{baseName}{legacyId}{suffix}";
                 }
 
                 user = new ApplicationUser
                 {
                     UserName = userName,
-                    Email = account.Email,
+                    Email = email,
                     FullName = account.FullName,
-                    PhoneNumber = account.Phone,
-                    LegacyCustomerId = account.Id,
+                    PhoneNumber = account.PhoneNumber,
+                    LegacyCustomerId = legacyId,
                     FavoriteProductIds = account.FavoriteProductIds.ToList(),
                     CreatedAt = account.CreatedAt,
                     PasswordHash = string.IsNullOrWhiteSpace(account.PasswordHash)
@@ -108,25 +111,25 @@ public sealed class IdentitySeedService
                 };
 
                 var createResult = await _userManager.CreateAsync(user);
-                EnsureSucceeded(createResult, $"Could not migrate account {account.Id}.");
+                EnsureSucceeded(createResult, $"Could not migrate account {legacyId}.");
             }
-            else if (user.LegacyCustomerId != account.Id)
+            else if (user.LegacyCustomerId != legacyId)
             {
                 var linkedUser = await _userManager.Users
                     .FirstOrDefaultAsync(existingUser =>
-                        existingUser.LegacyCustomerId == account.Id);
+                        existingUser.LegacyCustomerId == legacyId);
 
                 if (linkedUser is not null && linkedUser.Id != user.Id)
                 {
                     _logger.LogWarning(
                         "Could not link legacy account {AccountId}; it is already linked to another Identity user.",
-                        account.Id);
+                        legacyId);
                 }
                 else
                 {
-                    user.LegacyCustomerId = account.Id;
+                    user.LegacyCustomerId = legacyId;
                     var updateResult = await _userManager.UpdateAsync(user);
-                    EnsureSucceeded(updateResult, $"Could not link account {account.Id}.");
+                    EnsureSucceeded(updateResult, $"Could not link account {legacyId}.");
                 }
             }
 
@@ -134,17 +137,17 @@ public sealed class IdentitySeedService
             {
                 user.FavoriteProductIds = account.FavoriteProductIds.ToList();
                 var favoritesResult = await _userManager.UpdateAsync(user);
-                EnsureSucceeded(favoritesResult, $"Could not migrate favorites for account {account.Id}.");
+                EnsureSucceeded(favoritesResult, $"Could not migrate favorites for account {legacyId}.");
             }
 
             if (!await _userManager.IsInRoleAsync(user, "Admin") &&
                 !await _userManager.IsInRoleAsync(user, "User"))
             {
                 var roleResult = await _userManager.AddToRoleAsync(user, "User");
-                EnsureSucceeded(roleResult, $"Could not assign the User role to account {account.Id}.");
+                EnsureSucceeded(roleResult, $"Could not assign the User role to account {legacyId}.");
             }
 
-            customerIds[account.Id] = user.Id;
+            customerIds[legacyId] = user.Id;
         }
 
         _store.MigrateLegacyCustomerIds(customerIds);

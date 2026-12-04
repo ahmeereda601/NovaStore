@@ -62,12 +62,13 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddSingleton<JsonStoreRepository>();
-builder.Services.AddSingleton<IStoreRepository>(sp => sp.GetRequiredService<JsonStoreRepository>());
-builder.Services.AddSingleton<IStoreService, StoreService>();
+builder.Services.AddScoped<IStoreRepository, EfStoreRepository>();
+builder.Services.AddScoped<IStoreService, StoreService>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IdentitySeedService>();
+builder.Services.AddScoped<StoreDataSeedService>();
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -85,6 +86,7 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     await db.Database.MigrateAsync();
+    scope.ServiceProvider.GetRequiredService<StoreDataSeedService>().Seed();
     await scope.ServiceProvider.GetRequiredService<IdentitySeedService>().Seed();
 }
 app.MapControllerRoute(

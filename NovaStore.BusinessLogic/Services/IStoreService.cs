@@ -1,5 +1,4 @@
 using NovaStore.DataAccess.Models;
-using NovaStore.DataAccess.Legacy;
 using NovaStore.DataAccess.Reviews;
 using NovaStore.DataAccess.ViewModels;
 
@@ -7,13 +6,16 @@ namespace NovaStore.BusinessLogic.Services;
 
 public interface IStoreService
 {
-    List<LegacyCustomerAccount> LegacyAccounts();
+    List<ApplicationUser> LegacyAccounts();
     void MigrateLegacyCustomerIds(IReadOnlyDictionary<int, string> customerIds);
 
     List<Product> Products();
     Product? Find(int id);
     void Upsert(Product item);
     void Delete(int id);
+
+    Cart? CartForUser(string userId);
+    void SaveCart(string userId, Cart cart);
 
     List<Category> Categories();
     bool AddCategory(Category category);
