@@ -16,7 +16,7 @@ public class HomeController(IStoreService store) : Controller
             .Take(8)
             .ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
             ? store.FindAccount(accountId)

@@ -37,7 +37,7 @@ public class ShopController(IStoreService store) : Controller
         ViewBag.Sort = sort;
         ViewBag.Categories = store.Categories().Select(x => x.Name).Order().ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
             ? store.FindAccount(accountId)
@@ -60,7 +60,7 @@ public class ShopController(IStoreService store) : Controller
             .Take(4)
             .ToList();
 
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         var account = int.TryParse(accountIdValue, out int accountId)
             ? store.FindAccount(accountId)
@@ -103,7 +103,7 @@ public class ShopController(IStoreService store) : Controller
 
     private CustomerAccount? CurrentCustomer()
     {
-        return int.TryParse(HttpContext.Session.GetString("AccountId"), out var accountId)
+        return int.TryParse(User.FindFirst("StoreAccountId")?.Value, out var accountId)
             ? store.FindAccount(accountId) : null;
     }
 
@@ -130,7 +130,7 @@ public class ShopController(IStoreService store) : Controller
     [HttpGet]
     public IActionResult Favorites()
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
         {
@@ -158,7 +158,7 @@ public class ShopController(IStoreService store) : Controller
     [ValidateAntiForgeryToken]
     public IActionResult AddFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
         {
@@ -185,7 +185,7 @@ public class ShopController(IStoreService store) : Controller
     [ValidateAntiForgeryToken]
     public IActionResult RemoveFavorite(int id, string? returnUrl = null)
     {
-        var accountIdValue = HttpContext.Session.GetString("AccountId");
+        var accountIdValue = User.FindFirst("StoreAccountId")?.Value;
 
         if (!int.TryParse(accountIdValue, out int accountId))
             return RedirectToAction("Login", "Account");

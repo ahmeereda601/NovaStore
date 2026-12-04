@@ -32,7 +32,6 @@ public class AccountController(IUserService users, IStoreService store) : Contro
             return View(input);
         }
 
-        SetCustomerSession(user);
         TempData["Toast"] = "Welcome to NOVA! Your account has been created.";
         return RedirectToAction(nameof(Profile));
     }
@@ -65,7 +64,6 @@ public class AccountController(IUserService users, IStoreService store) : Contro
             return View(input);
         }
 
-        SetCustomerSession(user);
         TempData["Toast"] = "You are now signed in.";
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             return LocalRedirect(returnUrl);
@@ -107,7 +105,6 @@ public class AccountController(IUserService users, IStoreService store) : Contro
             return View(input);
         }
 
-        SetCustomerSession(user);
         TempData["Toast"] = "Your profile has been updated.";
         return RedirectToAction(nameof(Profile));
     }
@@ -133,10 +130,6 @@ public class AccountController(IUserService users, IStoreService store) : Contro
     public async Task<IActionResult> Logout()
     {
         await users.SignOutAsync();
-        HttpContext.Session.Remove("CustomerEmail");
-        HttpContext.Session.Remove("CustomerName");
-        HttpContext.Session.Remove("AccountId");
-        HttpContext.Session.Remove("RememberMe");
         TempData["Toast"] = "You have been signed out.";
         return RedirectToAction("Index", "Home");
     }
@@ -156,16 +149,6 @@ public class AccountController(IUserService users, IStoreService store) : Contro
             return RedirectToAction("Index", "Admin");
 
         return RedirectToAction(nameof(Profile));
-    }
-
-    private void SetCustomerSession(ApplicationUser user)
-    {
-        if (user.StoreAccountId is not int accountId)
-            return;
-
-        HttpContext.Session.SetString("AccountId", accountId.ToString());
-        HttpContext.Session.SetString("CustomerEmail", user.Email ?? string.Empty);
-        HttpContext.Session.SetString("CustomerName", user.FullName);
     }
 
     private void AddIdentityErrors(IEnumerable<Microsoft.AspNetCore.Identity.IdentityError> errors,
