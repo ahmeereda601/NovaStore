@@ -10,7 +10,7 @@ public class Product
     [Required, StringLength(100)]
     public string Name { get; set; } = "";
 
-    [Required]
+    [Required, StringLength(80)]
     public string Category { get; set; } = "";
 
     public string Description { get; set; } = "";
@@ -18,11 +18,21 @@ public class Product
     [Range(0, 1000000)]
     public decimal Price { get; set; }
 
+    [Range(0, 1000000)]
     public decimal OldPrice { get; set; }
+
+    [StringLength(2048)]
     public string Image { get; set; } = "";
+
+    [Range(0, int.MaxValue)]
     public int Stock { get; set; } = 20;
+
     public bool Featured { get; set; }
+
+    [StringLength(80)]
     public string Badge { get; set; } = "";
+
+    [Range(0, 5)]
     public double Rating { get; set; } = 4.8;
 }
 
@@ -31,8 +41,14 @@ public class ProductReview
     public int Id { get; set; }
     public int ProductId { get; set; }
     public int CustomerId { get; set; }
+
+    [Required, StringLength(80)]
     public string CustomerName { get; set; } = "";
+
+    [Range(1, 5)]
     public int Rating { get; set; }
+
+    [Required, StringLength(2000, MinimumLength = 3)]
     public string Text { get; set; } = "";
     public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
     public List<int> HelpfulCustomerIds { get; set; } = new();
@@ -82,6 +98,8 @@ public class Category
 public class CartLine
 {
     public int ProductId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int Quantity { get; set; }
 }
 
@@ -101,6 +119,7 @@ public class CheckoutInput : IValidatableObject
 
     [Required(ErrorMessage = "Please enter your email.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [StringLength(150)]
     public string Email { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter your phone number.")]
@@ -109,34 +128,51 @@ public class CheckoutInput : IValidatableObject
     public string Phone { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter your delivery address.")]
+    [StringLength(300)]
     public string Address { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter your city.")]
+    [StringLength(80)]
     public string City { get; set; } = "";
 
+    [StringLength(1000)]
     public string? Notes { get; set; }
 
-    [Required]
+    [Required, RegularExpression("^(Cash|Card|Wallet)$",
+        ErrorMessage = "Please select a valid payment method.")]
     public string PaymentMethod { get; set; } = "Cash";
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [StringLength(80, MinimumLength = 2)]
     public string? CardholderName { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [RegularExpression(@"^[\d\s-]{13,23}$",
+        ErrorMessage = "Enter a valid demo card number.")]
     public string? CardNumber { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [RegularExpression("^(0?[1-9]|1[0-2])$",
+        ErrorMessage = "Enter a valid expiry month.")]
     public string? ExpiryMonth { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [RegularExpression("^\\d{2}$",
+        ErrorMessage = "Enter a valid expiry year.")]
     public string? ExpiryYear { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [RegularExpression("^\\d{3,4}$",
+        ErrorMessage = "Enter a valid CVV format.")]
     public string? CVV { get; set; }
 
+    [RegularExpression("^(Vodafone Cash|Orange Cash|Etisalat Cash|WE Pay)$",
+        ErrorMessage = "Please choose a wallet provider.")]
     public string? WalletProvider { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore]
+    [RegularExpression(@"^01[0125]\d{8}$",
+        ErrorMessage = "Enter a valid Egyptian wallet phone number.")]
     public string? WalletPhone { get; set; }
 
     public IEnumerable<ValidationResult> Validate(
