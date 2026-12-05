@@ -177,8 +177,10 @@
                         Card number
                     </label>
                     <input asp-for="CardNumber"
-                           placeholder="Enter card number"
-                           inputmode="numeric" />
+                           placeholder="XXXX XXXX XXXX XXXX"
+                           maxlength="19"
+                           inputmode="numeric"
+                           autocomplete="off" />
                     <span asp-validation-for="CardNumber"
                           class="field-error"></span>
                 </div>
@@ -204,8 +206,11 @@
                 <div class="field">
                     <label asp-for="CVV">CVV</label>
                     <input asp-for="CVV"
-                           placeholder="Enter CVV" maxlength="4"
-                           inputmode="numeric" />
+                           type="password"
+                           placeholder="XXX"
+                           maxlength="3"
+                           inputmode="numeric"
+                           autocomplete="off" />
                     <span asp-validation-for="CVV"
                           class="field-error"></span>
                 </div>
@@ -309,6 +314,9 @@
     const cardFields = document.getElementById("cardFields");
     const walletFields = document.getElementById("walletFields");
 
+    const cardNumberInput = document.getElementById("CardNumber");
+    const cvvInput = document.getElementById("CVV");
+
     function updatePaymentFields() {
         cardFields.style.display =
             paymentMethod.value === "Card" ? "block" : "none";
@@ -319,6 +327,18 @@
 
     paymentMethod.addEventListener("change", updatePaymentFields);
     updatePaymentFields();
+
+    // Format the card number into groups of four.
+    cardNumberInput.addEventListener("input", function () {
+        const digits = this.value.replace(/\D/g, "").slice(0, 16);
+
+        this.value = digits.match(/.{1,4}/g)?.join(" ") || "";
+    });
+
+    // Allow exactly three numeric digits in the CVV field.
+    cvvInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 3);
+    });
 
     function showError(input, message) {
         const field = input.closest(".field");
@@ -383,10 +403,8 @@
 
         if (paymentMethod.value === "Card") {
             const cardholder = document.getElementById("CardholderName");
-            const cardNumber = document.getElementById("CardNumber");
             const month = document.getElementById("ExpiryMonth");
             const year = document.getElementById("ExpiryYear");
-            const cvv = document.getElementById("CVV");
 
             if (!cardholder.value.trim() ||
                 cardholder.value.trim().length < 2) {
@@ -394,12 +412,12 @@
                 valid = false;
             } else clearError(cardholder);
 
-            const digits = cardNumber.value.replace(/\D/g, "");
+            const cardDigits = cardNumberInput.value.replace(/\D/g, "");
 
-            if (digits.length < 13 || digits.length > 19) {
-                showError(cardNumber, "Enter a valid card number format.");
+            if (cardDigits.length !== 16) {
+                showError(cardNumberInput, "Card number must contain exactly 16 digits.");
                 valid = false;
-            } else clearError(cardNumber);
+            } else clearError(cardNumberInput);
 
             if (!/^(0?[1-9]|1[0-2])$/.test(month.value)) {
                 showError(month, "Enter a month between 1 and 12.");
@@ -411,10 +429,10 @@
                 valid = false;
             } else clearError(year);
 
-            if (!/^\d{3,4}$/.test(cvv.value)) {
-                showError(cvv, "Enter a 3 or 4 digit CVV.");
+            if (!/^\d{3}$/.test(cvvInput.value)) {
+                showError(cvvInput, "CVV must contain exactly 3 digits.");
                 valid = false;
-            } else clearError(cvv);
+            } else clearError(cvvInput);
         }
 
         if (paymentMethod.value === "Wallet") {
