@@ -354,6 +354,11 @@ body {
     color: var(--text-main);
 }
 
+.account-link.account-register,
+.account-link.account-register:hover {
+    color: #19221b;
+}
+
 .mobile-nav {
     background: var(--surface-bg);
     border-color: var(--border-main);
