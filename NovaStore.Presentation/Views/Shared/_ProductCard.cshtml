@@ -14,15 +14,17 @@
 
         <img src="@Model.Image" alt="@Model.Name" loading="lazy" />
 
-        @if (!string.IsNullOrEmpty(Model.Badge))
+        @if (!string.IsNullOrWhiteSpace(Model.Badge))
         {
-            <span class="product-badge">@Model.Badge</span>
+            <span class="product-badge"
+                  style="background-color: #168AFF !important; color: #ffffff !important;">
+                @Model.Badge
+            </span>
         }
 
         <span class="view-pill" data-i18n="explore">Explore ↗</span>
     </a>
 
-    <!-- FAVORITE BUTTON -->
     <form asp-controller="Shop"
           asp-action="@(isFavorite ? "RemoveFavorite" : "AddFavorite")"
           method="post"
