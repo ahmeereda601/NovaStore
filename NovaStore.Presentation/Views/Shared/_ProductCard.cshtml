@@ -1,3 +1,4 @@
+
 @model Product
 
 @{
@@ -21,10 +22,13 @@
         <span class="view-pill" data-i18n="explore">Explore ↗</span>
     </a>
 
+    <!-- FAVORITE BUTTON -->
     <form asp-controller="Shop"
           asp-action="@(isFavorite ? "RemoveFavorite" : "AddFavorite")"
           method="post"
           class="favorite-form">
+
+        @Html.AntiForgeryToken()
 
         <input type="hidden" name="id" value="@Model.Id" />
 
@@ -36,7 +40,8 @@
                 class="favorite-btn @(isFavorite ? "is-favorite" : "")"
                 aria-label="@(isFavorite ? "Remove from favorites" : "Add to favorites")"
                 title="@(isFavorite ? "Remove from favorites" : "Add to favorites")"
-                data-i18n-title="@(isFavorite ? "removeFavorite" : "addFavorite")">
+                data-i18n-title="@(isFavorite ? "removeFavorite" : "addFavorite")"
+                data-i18n-aria-label="@(isFavorite ? "removeFavorite" : "addFavorite")">
             ♥
         </button>
     </form>
@@ -45,7 +50,14 @@
         <span data-product-category="@Model.Category">@Model.Category</span>
 
         <span class="rating">
-            @(Model.Rating == 0 ? "No reviews" : $"★ {Model.Rating:0.0}")
+            @if (Model.Rating == 0)
+            {
+                <span data-i18n="noReviews">No reviews</span>
+            }
+            else
+            {
+                @($"★ {Model.Rating:0.0}")
+            }
         </span>
     </div>
 
@@ -68,6 +80,8 @@
         </div>
 
         <form asp-controller="Cart" asp-action="Add" method="post">
+            @Html.AntiForgeryToken()
+
             <input type="hidden" name="id" value="@Model.Id" />
 
             <input type="hidden"
@@ -77,6 +91,7 @@
             <button class="add-round"
                     aria-label="Add @Model.Name to cart"
                     title="Add to bag"
+                    data-i18n-title="addToBag"
                     @(Model.Stock <= 0 ? "disabled" : null)>
                 +
             </button>
