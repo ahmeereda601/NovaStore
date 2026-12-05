@@ -100,7 +100,7 @@
             <div class="navright">
 
                 <form asp-controller="Shop" asp-action="Index" method="get" class="navsearch">
-                    <svg viewBox="0 0 24 24">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" />
                         <path d="m16 16 5 5" />
                     </svg>
@@ -164,7 +164,7 @@
                    asp-action="Index"
                    aria-label="Shopping bag">
 
-                    <svg viewBox="0 0 24 24">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 8h16l-1.5 13h-13L4 8ZM9 9V6a3 3 0 0 1 6 0v3" />
                     </svg>
 
@@ -189,6 +189,7 @@
 
                 <button class="hamburger"
                         id="menuBtn"
+                        type="button"
                         aria-label="Toggle menu"
                         aria-expanded="false">☰</button>
 
@@ -245,6 +246,10 @@
                    asp-action="Register"
                    data-i18n="register">Create account</a>
             }
+
+            <a asp-controller="Shop"
+               asp-action="Favorites"
+               data-i18n="favorites">♥ Favorites</a>
 
             @foreach (var category in categories)
             {
