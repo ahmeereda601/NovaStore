@@ -747,3 +747,111 @@ html[dir="rtl"] .mobile-nav {
         left: -13px;
     }
 }
+
+/* =========================================
+   NOVA - DARK MODE BLUE ACCENT OVERRIDES
+   Messenger-inspired blue: #168AFF
+========================================= */
+
+html[data-theme="dark"] {
+    --accent: #168AFF;
+}
+
+/* Accent buttons and highlights */
+html[data-theme="dark"] .cartcount,
+html[data-theme="dark"] .hero-orbit,
+html[data-theme="dark"] .success-mark {
+    background: #168AFF;
+    color: #ffffff;
+}
+
+/* Navigation */
+html[data-theme="dark"] .navlinks a:hover,
+html[data-theme="dark"] .navlinks a.active,
+html[data-theme="dark"] .account-link:hover,
+html[data-theme="dark"] .mobile-nav a:hover,
+html[data-theme="dark"] .mobile-nav a.active {
+    color: #168AFF;
+}
+
+html[data-theme="dark"] .navlinks a::after,
+html[data-theme="dark"] .mobile-nav a.active {
+    background: #168AFF;
+    border-bottom-color: #168AFF;
+}
+
+/* Primary buttons */
+html[data-theme="dark"] .btn-dark {
+    background: #168AFF;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-dark:hover {
+    background: #0875df;
+}
+
+/* Add to cart */
+html[data-theme="dark"] .add-round:hover {
+    background: #168AFF;
+    border-color: #168AFF;
+    color: #ffffff;
+}
+
+/* Shop filters */
+html[data-theme="dark"] .filters > a.selected {
+    color: #168AFF;
+}
+
+/* Product prices */
+html[data-theme="dark"] .shop-grid .prices b {
+    background: #172e45;
+    border-color: #24527b;
+    color: #78bcff;
+}
+
+/* Theme and language buttons */
+html[data-theme="dark"] .preference-btn:hover {
+    border-color: #168AFF;
+    color: #168AFF;
+}
+
+html[data-theme="dark"] .preference-btn:focus-visible {
+    outline-color: #168AFF;
+}
+
+/* Focus states */
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    outline-color: #168AFF;
+}
+
+/* Review links */
+html[data-theme="dark"] .text-link:hover {
+    color: #168AFF;
+}
+
+/* Keep favorite state red */
+html[data-theme="dark"] .favorite-btn:hover,
+html[data-theme="dark"] .favorite-btn.is-favorite,
+html[data-theme="dark"] .detail-favorite-form .favorite-btn.is-favorite {
+    background: #48272b;
+    color: #ff7777;
+    border-color: #754047;
+}
+
+/* Announcement accent */
+html[data-theme="dark"] .announcement span {
+    color: #168AFF;
+}
+
+/* Stock status */
+html[data-theme="dark"] .stock {
+    color: #65b8ff;
+}
+
+/* Selection */
+html[data-theme="dark"] ::selection {
+    background: #168AFF;
+    color: #ffffff;
+}
