@@ -16,7 +16,8 @@ public class RegisterInput
     public string Email { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter your phone number.")]
-    [Phone, StringLength(30)]
+    [RegularExpression(@"^01[0125]\d{8}$",
+        ErrorMessage = "Enter a valid 11-digit Egyptian mobile number.")]
     public string Phone { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter a password.")]
