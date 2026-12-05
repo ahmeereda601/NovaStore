@@ -380,7 +380,11 @@ body {
     background: var(--card-bg);
 }
 
-.product-badge,
+.product-badge {
+    background: #168AFF !important;
+    color: #ffffff !important;
+}
+
 .view-pill {
     background: var(--surface-bg);
     color: var(--text-main);
