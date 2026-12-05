@@ -843,7 +843,8 @@ const applyLanguage = (language) => {
     });
 
     translateOrderStatuses(dictionary);
-    translatePaymentMethods(dictionary);
+translatePaymentMethods(dictionary);
+translateProductBadges(dictionary);
 
     const languageButton = document.getElementById('languageBtn');
 
