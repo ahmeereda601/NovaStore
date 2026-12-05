@@ -1,3 +1,4 @@
+
 using System.ComponentModel.DataAnnotations;
 
 namespace NovaStore.DataAccess.Models;
@@ -13,6 +14,8 @@ public class Product
     public string Category { get; set; } = "";
 
     public string Description { get; set; } = "";
+
+    public string DescriptionAr { get; set; } = "";
 
     [Range(0, 1000000)]
     public decimal Price { get; set; }
