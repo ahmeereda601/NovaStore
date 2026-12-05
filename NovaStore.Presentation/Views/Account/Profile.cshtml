@@ -1,3 +1,62 @@
+
 @model NovaStore.DataAccess.ViewModels.ProfileInput
-@{ViewData["Title"]="My profile";}
-<section class="account-page"><div class="account-card account-card-wide"><div class="eyebrow">YOUR NOVA ACCOUNT</div><h1>My <em>profile.</em></h1><p class="account-intro">Keep your contact details up to date.</p><form asp-action="Profile" method="post" class="account-form"><div asp-validation-summary="ModelOnly" class="validation"></div><label asp-for="FullName">Full name</label><input asp-for="FullName" autocomplete="name"/><span asp-validation-for="FullName" class="field-error"></span><label asp-for="Email">Email address</label><input asp-for="Email" autocomplete="email"/><span asp-validation-for="Email" class="field-error"></span><label asp-for="Phone">Phone number</label><input asp-for="Phone" autocomplete="tel"/><span asp-validation-for="Phone" class="field-error"></span><label asp-for="Address">Delivery address</label><input asp-for="Address" autocomplete="street-address"/><span asp-validation-for="Address" class="field-error"></span><label asp-for="City">City</label><input asp-for="City" autocomplete="address-level2"/><span asp-validation-for="City" class="field-error"></span><button class="btn btn-dark full" type="submit">Save changes <span>↗</span></button></form><div class="account-actions"><a class="btn btn-light" asp-action="MyOrders">View my orders ↗</a><form asp-action="Logout" method="post"><button class="text-link" type="submit">Log out</button></form></div></div></section>
+
+@{
+    ViewData["Title"] = "My profile";
+}
+
+<section class="account-page">
+    <div class="account-card account-card-wide">
+        <div class="eyebrow" data-i18n="yourNovaAccount">YOUR NOVA ACCOUNT</div>
+
+        <h1>
+            <span data-i18n="my">My</span>
+            <em data-i18n="profile">profile.</em>
+        </h1>
+
+        <p class="account-intro" data-i18n="profileIntro">
+            Keep your contact details up to date.
+        </p>
+
+        <form asp-action="Profile" method="post" class="account-form">
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+            <label asp-for="FullName" data-i18n="fullName">Full name</label>
+            <input asp-for="FullName" autocomplete="name" />
+            <span asp-validation-for="FullName" class="field-error"></span>
+
+            <label asp-for="Email" data-i18n="emailAddress">Email address</label>
+            <input asp-for="Email" autocomplete="email" />
+            <span asp-validation-for="Email" class="field-error"></span>
+
+            <label asp-for="Phone" data-i18n="phoneNumber">Phone number</label>
+            <input asp-for="Phone" autocomplete="tel" />
+            <span asp-validation-for="Phone" class="field-error"></span>
+
+            <label asp-for="Address" data-i18n="deliveryAddress">Delivery address</label>
+            <input asp-for="Address" autocomplete="street-address" />
+            <span asp-validation-for="Address" class="field-error"></span>
+
+            <label asp-for="City" data-i18n="city">City</label>
+            <input asp-for="City" autocomplete="address-level2" />
+            <span asp-validation-for="City" class="field-error"></span>
+
+            <button class="btn btn-dark full" type="submit">
+                <span data-i18n="saveChanges">Save changes</span>
+                <span>↗</span>
+            </button>
+        </form>
+
+        <div class="account-actions">
+            <a class="btn btn-light" asp-action="MyOrders">
+                <span data-i18n="viewMyOrders">View my orders</span> ↗
+            </a>
+
+            <form asp-action="Logout" method="post">
+                <button class="text-link" type="submit" data-i18n="logout">
+                    Log out
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
