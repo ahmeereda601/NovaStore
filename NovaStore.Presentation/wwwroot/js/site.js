@@ -23,8 +23,38 @@ const translations = {
         search: "Search products...",
         menu: "Open menu",
         changeLanguage: "Change language",
-        toggleTheme: "Toggle dark mode"
+        toggleTheme: "Toggle dark mode",
+        addFavorite: "Add to favorites",
+        removeFavorite: "Remove from favorites",
+        addToBag: "Add to bag",
+        quantity: "Quantity",
+        inStock: "● In stock — ready to ship",
+        outOfStock: "● Out of stock",
+        noReviews: "No reviews yet",
+        writeReview: "Write a review",
+        readReviews: "Read reviews",
+        submitReview: "Submit review",
+        customerVoices: "CUSTOMER VOICES",
+        reviews: "Reviews",
+        moreToExplore: "More to explore",
+        youMayAlsoLove: "YOU MAY ALSO LOVE",
+        helpful: "Helpful",
+        noReviewsFirst: "No reviews yet. Be the first to review this product.",
+        signIn: "Sign in",
+        toWriteReview: "to write a review or vote.",
+        reviewedProduct: "You have reviewed this product.",
+        updating: "Updating…",
+        cartUpdated: "Cart updated.",
+        savingQuantity: "Saving your latest quantity…",
+        free: "FREE",
+        freeShippingUnlocked: "✓ You've unlocked free shipping!",
+        addMoreForShipping: "Add {amount} more for free shipping.",
+        invalidQuantity: "Enter a quantity from {min} to {max}.",
+        updateError: "Could not update this quantity. Please try again.",
+        switchToLight: "Switch to light mode",
+        switchToDark: "Switch to dark mode"
     },
+
     ar: {
         home: "الرئيسية",
         shop: "المتجر",
@@ -44,9 +74,43 @@ const translations = {
         search: "ابحث عن المنتجات...",
         menu: "فتح القائمة",
         changeLanguage: "تغيير اللغة",
-        toggleTheme: "تغيير الوضع الليلي"
+        toggleTheme: "تغيير الوضع الليلي",
+        addFavorite: "أضف إلى المفضلة",
+        removeFavorite: "إزالة من المفضلة",
+        addToBag: "أضف إلى السلة",
+        quantity: "الكمية",
+        inStock: "● متوفر وجاهز للشحن",
+        outOfStock: "● غير متوفر",
+        noReviews: "لا توجد مراجعات حتى الآن",
+        writeReview: "اكتب مراجعة",
+        readReviews: "اقرأ المراجعات",
+        submitReview: "إرسال المراجعة",
+        customerVoices: "آراء العملاء",
+        reviews: "المراجعات",
+        moreToExplore: "اكتشف المزيد",
+        youMayAlsoLove: "قد يعجبك أيضًا",
+        helpful: "مفيد",
+        noReviewsFirst: "لا توجد مراجعات حتى الآن. كن أول من يراجع هذا المنتج.",
+        signIn: "تسجيل الدخول",
+        toWriteReview: "لكتابة مراجعة أو التصويت.",
+        reviewedProduct: "لقد أضفت مراجعة لهذا المنتج بالفعل.",
+        updating: "جارٍ التحديث…",
+        cartUpdated: "تم تحديث السلة.",
+        savingQuantity: "جارٍ حفظ الكمية الجديدة…",
+        free: "مجاني",
+        freeShippingUnlocked: "✓ لقد حصلت على الشحن المجاني!",
+        addMoreForShipping: "أضف منتجات بقيمة {amount} للحصول على الشحن المجاني.",
+        invalidQuantity: "أدخل كمية من {min} إلى {max}.",
+        updateError: "تعذر تحديث الكمية. حاول مرة أخرى.",
+        switchToLight: "التبديل إلى الوضع الفاتح",
+        switchToDark: "التبديل إلى الوضع الداكن"
     }
 };
+
+
+// ========================================
+// SAVED SETTINGS
+// ========================================
 
 const getSavedSetting = (key, fallback) => {
     try {
@@ -64,17 +128,37 @@ const saveSetting = (key, value) => {
     }
 };
 
+const currentLanguage = () =>
+    document.documentElement.lang === 'ar' ? 'ar' : 'en';
+
+const translate = (key, values = {}) => {
+    const dictionary = translations[currentLanguage()];
+    let result = dictionary[key] ?? translations.en[key] ?? key;
+
+    Object.entries(values).forEach(([name, value]) => {
+        result = result.replaceAll(`{${name}}`, String(value));
+    });
+
+    return result;
+};
+
+
+// ========================================
+// APPLY LANGUAGE
+// ========================================
+
 const applyLanguage = (language) => {
     const selectedLanguage = language === 'ar' ? 'ar' : 'en';
     const dictionary = translations[selectedLanguage];
 
     document.documentElement.lang = selectedLanguage;
-    document.documentElement.dir = selectedLanguage === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir =
+        selectedLanguage === 'ar' ? 'rtl' : 'ltr';
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
         const key = element.dataset.i18n;
 
-        if (dictionary[key]) {
+        if (dictionary[key] !== undefined) {
             element.textContent = dictionary[key];
         }
     });
@@ -82,27 +166,57 @@ const applyLanguage = (language) => {
     document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
         const key = element.dataset.i18nPlaceholder;
 
-        if (dictionary[key]) {
+        if (dictionary[key] !== undefined) {
             element.placeholder = dictionary[key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+        const key = element.dataset.i18nTitle;
+
+        if (dictionary[key] !== undefined) {
+            element.title = dictionary[key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+        const key = element.dataset.i18nAriaLabel;
+
+        if (dictionary[key] !== undefined) {
+            element.setAttribute('aria-label', dictionary[key]);
         }
     });
 
     const languageButton = document.getElementById('languageBtn');
 
     if (languageButton) {
-        languageButton.textContent = selectedLanguage === 'ar' ? 'EN' : 'AR';
-        languageButton.setAttribute('aria-label', dictionary.changeLanguage);
+        languageButton.textContent =
+            selectedLanguage === 'ar' ? 'EN' : 'AR';
+
+        languageButton.setAttribute(
+            'aria-label',
+            dictionary.changeLanguage
+        );
+
         languageButton.title = dictionary.changeLanguage;
     }
 
     const themeButton = document.getElementById('themeBtn');
 
     if (themeButton) {
-        themeButton.setAttribute('aria-label', dictionary.toggleTheme);
+        themeButton.setAttribute(
+            'aria-label',
+            dictionary.toggleTheme
+        );
     }
 
     saveSetting('nova-language', selectedLanguage);
 };
+
+
+// ========================================
+// APPLY THEME
+// ========================================
 
 const applyTheme = (theme) => {
     const selectedTheme = theme === 'dark' ? 'dark' : 'light';
@@ -112,28 +226,49 @@ const applyTheme = (theme) => {
     const themeButton = document.getElementById('themeBtn');
 
     if (themeButton) {
-        themeButton.textContent = selectedTheme === 'dark' ? '☀' : '☾';
-        themeButton.title = selectedTheme === 'dark'
-            ? 'Switch to light mode'
-            : 'Switch to dark mode';
+        themeButton.textContent =
+            selectedTheme === 'dark' ? '☀' : '☾';
+
+        themeButton.title = translate(
+            selectedTheme === 'dark'
+                ? 'switchToLight'
+                : 'switchToDark'
+        );
     }
 
     saveSetting('nova-theme', selectedTheme);
 };
 
-// Apply saved settings when the page loads.
+
+// ========================================
+// INITIALIZE SETTINGS
+// ========================================
+
 applyLanguage(getSavedSetting('nova-language', 'en'));
 applyTheme(getSavedSetting('nova-theme', 'light'));
 
-// Language button.
+
+// ========================================
+// LANGUAGE BUTTON
+// ========================================
+
 document.getElementById('languageBtn')?.addEventListener('click', () => {
-    const currentLanguage = document.documentElement.lang || 'en';
-    applyLanguage(currentLanguage === 'en' ? 'ar' : 'en');
+    applyLanguage(currentLanguage() === 'en' ? 'ar' : 'en');
+
+    applyTheme(
+        document.documentElement.dataset.theme || 'light'
+    );
 });
 
-// Theme button.
+
+// ========================================
+// THEME BUTTON
+// ========================================
+
 document.getElementById('themeBtn')?.addEventListener('click', () => {
-    const currentTheme = document.documentElement.dataset.theme || 'light';
+    const currentTheme =
+        document.documentElement.dataset.theme || 'light';
+
     applyTheme(currentTheme === 'light' ? 'dark' : 'light');
 });
 
@@ -147,6 +282,7 @@ const mobileNav = document.getElementById('mobileNav');
 
 menuButton?.addEventListener('click', () => {
     const isOpen = mobileNav?.classList.toggle('open') ?? false;
+
     menuButton.setAttribute('aria-expanded', String(isOpen));
 });
 
@@ -192,12 +328,17 @@ if (cart) {
     let updateInFlight = false;
 
     const quantityInputs = [
-        ...cart.querySelectorAll('[data-quantity-form] input[name="quantity"]')
+        ...cart.querySelectorAll(
+            '[data-quantity-form] input[name="quantity"]'
+        )
     ];
 
     const scheduleQuantityUpdate = (input) => {
         clearTimeout(updateTimer);
-        updateTimer = setTimeout(() => updateQuantity(input), 350);
+
+        updateTimer = setTimeout(() => {
+            updateQuantity(input);
+        }, 350);
     };
 
     const updateQuantity = async (input) => {
@@ -222,7 +363,12 @@ if (cart) {
             quantity > maximum
         ) {
             input.setAttribute('aria-invalid', 'true');
-            status.textContent = `Enter a quantity from ${minimum} to ${maximum}.`;
+
+            status.textContent = translate('invalidQuantity', {
+                min: minimum,
+                max: maximum
+            });
+
             return;
         }
 
@@ -238,13 +384,14 @@ if (cart) {
         updateInFlight = true;
 
         const sentQuantity = quantity;
+
         const removeButtons = cart.querySelectorAll('.remove-btn');
 
         removeButtons.forEach((button) => {
             button.disabled = true;
         });
 
-        status.textContent = 'Updating…';
+        status.textContent = translate('updating');
 
         try {
             const token = form.querySelector(
@@ -253,11 +400,14 @@ if (cart) {
 
             const response = await fetch(form.action, {
                 method: 'POST',
+
                 headers: {
                     'Accept': 'application/json',
-                    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                    'Content-Type':
+                        'application/x-www-form-urlencoded;charset=UTF-8',
                     'RequestVerificationToken': token ?? ''
                 },
+
                 body: new URLSearchParams(new FormData(form))
             });
 
@@ -266,21 +416,25 @@ if (cart) {
             if (!response.ok) {
                 if (Number.isInteger(result.quantity)) {
                     input.value = String(result.quantity);
-                    input.dataset.savedQuantity = String(result.quantity);
+
+                    input.dataset.savedQuantity =
+                        String(result.quantity);
                 }
 
                 throw new Error(
-                    result.message ?? 'Could not update this quantity. Please try again.'
+                    result.message ?? translate('updateError')
                 );
             }
 
-            const hasNewerInput = input.value !== String(sentQuantity);
+            const hasNewerInput =
+                input.value !== String(sentQuantity);
 
             if (!hasNewerInput) {
                 input.value = String(result.quantity);
             }
 
-            input.dataset.savedQuantity = String(result.quantity);
+            input.dataset.savedQuantity =
+                String(result.quantity);
 
             item.querySelector('[data-line-total]').textContent =
                 currency.format(result.lineTotal);
@@ -290,7 +444,7 @@ if (cart) {
 
             cart.querySelector('[data-shipping]').textContent =
                 result.shipping === 0
-                    ? 'FREE'
+                    ? translate('free')
                     : currency.format(result.shipping);
 
             cart.querySelector('[data-total]').textContent =
@@ -307,17 +461,22 @@ if (cart) {
 
             cart.querySelector('[data-shipping-message]').textContent =
                 result.subtotal >= threshold
-                    ? '✓ You\'ve unlocked free shipping!'
-                    : `Add ${currency.format(threshold - result.subtotal)} more for free shipping.`;
+                    ? translate('freeShippingUnlocked')
+                    : translate('addMoreForShipping', {
+                        amount: currency.format(
+                            threshold - result.subtotal
+                        )
+                    });
 
             status.textContent = hasNewerInput
-                ? 'Saving your latest quantity…'
-                : 'Cart updated.';
+                ? translate('savingQuantity')
+                : translate('cartUpdated');
 
         } catch (error) {
-            status.textContent = error instanceof Error
-                ? error.message
-                : 'Could not update this quantity. Please try again.';
+            status.textContent =
+                error instanceof Error
+                    ? error.message
+                    : translate('updateError');
 
         } finally {
             updateInFlight = false;
@@ -327,12 +486,20 @@ if (cart) {
             });
 
             const changedInput = quantityInputs.find((quantityInput) => {
-                const current = Number.parseInt(quantityInput.value, 10);
-                const minimum = Number.parseInt(quantityInput.min, 10) || 1;
-                const maximum = Number.parseInt(quantityInput.max, 10);
+                const current = Number.parseInt(
+                    quantityInput.value,
+                    10
+                );
+
+                const minimum =
+                    Number.parseInt(quantityInput.min, 10) || 1;
+
+                const maximum =
+                    Number.parseInt(quantityInput.max, 10);
 
                 const saved = Number.parseInt(
-                    quantityInput.dataset.savedQuantity ?? quantityInput.defaultValue,
+                    quantityInput.dataset.savedQuantity ??
+                    quantityInput.defaultValue,
                     10
                 );
 
@@ -378,13 +545,14 @@ document.querySelector('[data-clear-login-credentials]')
     ?.addEventListener('change', (event) => {
         const form = event.currentTarget.closest('form');
 
-        form?.querySelectorAll('[data-login-credential]').forEach((input) => {
-            input.value = '';
+        form?.querySelectorAll('[data-login-credential]')
+            .forEach((input) => {
+                input.value = '';
 
-            input.dispatchEvent(
-                new Event('input', { bubbles: true })
-            );
-        });
+                input.dispatchEvent(
+                    new Event('input', { bubbles: true })
+                );
+            });
     });
 
 
@@ -392,64 +560,69 @@ document.querySelector('[data-clear-login-credentials]')
 // PASSWORD VISIBILITY TOGGLE
 // ========================================
 
-document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
-    const input = document.getElementById(toggle.dataset.passwordToggle);
+document.querySelectorAll('[data-password-toggle]')
+    .forEach((toggle) => {
+        const input = document.getElementById(
+            toggle.dataset.passwordToggle
+        );
 
-    if (!input) return;
+        if (!input) return;
 
-    const updateToggleVisibility = () => {
-        const hasPassword = input.value.length > 0;
+        const updateToggleVisibility = () => {
+            const hasPassword = input.value.length > 0;
 
-        toggle.hidden = !hasPassword;
+            toggle.hidden = !hasPassword;
 
-        if (!hasPassword) {
-            input.type = 'password';
+            if (!hasPassword) {
+                input.type = 'password';
 
-            toggle.setAttribute('aria-pressed', 'false');
+                toggle.setAttribute('aria-pressed', 'false');
+
+                toggle.setAttribute(
+                    'aria-label',
+                    `Show ${
+                        input.name === 'ConfirmPassword'
+                            ? 'confirm password'
+                            : 'password'
+                    }`
+                );
+
+                toggle.querySelector('[data-eye]')
+                    ?.removeAttribute('hidden');
+
+                toggle.querySelector('[data-eye-off]')
+                    ?.setAttribute('hidden', '');
+            }
+        };
+
+        updateToggleVisibility();
+
+        input.addEventListener('input', updateToggleVisibility);
+        input.addEventListener('change', updateToggleVisibility);
+
+        toggle.addEventListener('click', () => {
+            const showPassword = input.type === 'password';
+
+            input.type = showPassword ? 'text' : 'password';
+
+            toggle.setAttribute(
+                'aria-pressed',
+                String(showPassword)
+            );
 
             toggle.setAttribute(
                 'aria-label',
-                `Show ${input.name === 'ConfirmPassword'
-                    ? 'confirm password'
-                    : 'password'}`
+                `${showPassword ? 'Hide' : 'Show'} ${
+                    input.name === 'ConfirmPassword'
+                        ? 'confirm password'
+                        : 'password'
+                }`
             );
 
             toggle.querySelector('[data-eye]')
-                ?.removeAttribute('hidden');
+                ?.toggleAttribute('hidden', showPassword);
 
             toggle.querySelector('[data-eye-off]')
-                ?.setAttribute('hidden', '');
-        }
-    };
-
-    updateToggleVisibility();
-
-    input.addEventListener('input', updateToggleVisibility);
-    input.addEventListener('change', updateToggleVisibility);
-
-    toggle.addEventListener('click', () => {
-        const showPassword = input.type === 'password';
-
-        input.type = showPassword ? 'text' : 'password';
-
-        toggle.setAttribute(
-            'aria-pressed',
-            String(showPassword)
-        );
-
-        toggle.setAttribute(
-            'aria-label',
-            `${showPassword ? 'Hide' : 'Show'} ${
-                input.name === 'ConfirmPassword'
-                    ? 'confirm password'
-                    : 'password'
-            }`
-        );
-
-        toggle.querySelector('[data-eye]')
-            ?.toggleAttribute('hidden', showPassword);
-
-        toggle.querySelector('[data-eye-off]')
-            ?.toggleAttribute('hidden', !showPassword);
+                ?.toggleAttribute('hidden', !showPassword);
+        });
     });
-});
