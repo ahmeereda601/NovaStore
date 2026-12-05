@@ -1,4 +1,3 @@
-
 @model Order
 
 @{
@@ -16,53 +15,59 @@
 
     <div class="success-mark">✓</div>
 
-    <div class="eyebrow">THANK YOU FOR SHOPPING NOVA</div>
+    <div class="eyebrow" data-i18n="thankYouNOVA">
+        THANK YOU FOR SHOPPING NOVA
+    </div>
 
-    <h1>It's officially <em>yours.</em></h1>
+    <h1 data-i18n="orderSuccessHeading">
+        It's officially <em>yours.</em>
+    </h1>
 
-    <p>
+    <p data-i18n="orderSuccessDescription">
         Your order has been placed successfully.
         No real shipment is arranged and no online payment is processed.
     </p>
 
     <div class="success-card">
 
-        <span>ORDER REFERENCE</span>
+        <span data-i18n="orderReference">ORDER REFERENCE</span>
 
         <h2>@Model.Id</h2>
 
         <div>
-            <span>Customer</span>
+            <span data-i18n="customer">Customer</span>
             <b>@Model.Customer.FullName</b>
         </div>
 
         <div>
-            <span>Email</span>
+            <span data-i18n="emailAddress">Email</span>
             <b>@Model.Customer.Email</b>
         </div>
 
         <div>
-            <span>Payment method</span>
-            <b>@paymentMethod</b>
+            <span data-i18n="paymentMethod">Payment method</span>
+            <b data-payment-method="@Model.Customer.PaymentMethod">
+                @paymentMethod
+            </b>
         </div>
 
         <div>
-            <span>Subtotal</span>
+            <span data-i18n="subtotal">Subtotal</span>
             <b>$@Model.Subtotal.ToString("0.00")</b>
         </div>
 
         <div>
-            <span>Shipping</span>
+            <span data-i18n="shipping">Shipping</span>
             <b>@(Model.Shipping == 0 ? "FREE" : "$" + Model.Shipping.ToString("0.00"))</b>
         </div>
 
         <div>
-            <span>Order total</span>
+            <span data-i18n="orderTotal">Order total</span>
             <b>$@Model.Total.ToString("0.00")</b>
         </div>
 
         <div>
-            <span>Status</span>
+            <span data-i18n="status">Status</span>
             <b>@Model.Status</b>
         </div>
 
@@ -70,7 +75,8 @@
 
     <a class="btn btn-dark"
        asp-controller="Shop"
-       asp-action="Index">
+       asp-action="Index"
+       data-i18n="keepExploring">
         Keep exploring ↗
     </a>
 
