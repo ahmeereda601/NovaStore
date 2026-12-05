@@ -1,3 +1,4 @@
+
 // ========================================
 // NOVASTORE - LANGUAGE & THEME SETTINGS
 // ========================================
@@ -42,6 +43,47 @@ const translations = {
         quantityShort: "Qty:",
         items: "item(s)",
         free: "FREE",
+
+        // Home page
+        heroEyebrow: "THE NEW STANDARD IN EVERYDAY",
+        heroHeadingFirst: "Good design.",
+        heroHeadingSecond: "Great living.",
+        heroDescription: "Thoughtfully selected pieces that make every day feel a little more extraordinary. Find what speaks to you.",
+        exploreCollectionHome: "Explore collection",
+        discoverFavorites: "Discover favorites",
+        happyShoppers: "Loved by 2,000+ happy shoppers",
+        designedToInspire: "Designed to inspire",
+        everydayArt: "The art of everyday living",
+        newDrop: "NEW<br>DROP",
+        curatedCollection: "01 / CURATED COLLECTION",
+        scrollToExplore: "SCROLL TO EXPLORE ↓",
+        thoughtfullyCurated: "Thoughtfully curated",
+        onlyThingsWeLove: "Only the things we truly love",
+        freeShippingBenefit: "Free shipping over $200",
+        deliveredDoorstep: "Delivered to your doorstep",
+        madeForLifestyle: "Made for your lifestyle",
+        qualityYouCanCount: "Quality you can count on",
+        handpickedForYou: "✳ HANDPICKED FOR YOU",
+        crowdFavoritesFirst: "The crowd",
+        crowdFavoritesSecond: "favorites.",
+        crowdFavoritesDescription: "Meet the pieces everyone keeps coming back for.",
+        shopAllProductsHome: "Shop all products",
+        novaEdit: "THE NOVA EDIT / 2026",
+        lessOrdinary: "Less ordinary.",
+        moreYou: "More you.",
+        editorialDescription: "Discover a collection of expressive essentials. Made to be worn, loved, and lived in — on your terms.",
+        exploreFashion: "Explore fashion",
+        theEdit: "N° 01 — THE EDIT",
+        discoverSomethingNew: "DISCOVER SOMETHING NEW",
+        freshFindsFirst: "Fresh",
+        freshFindsSecond: "finds.",
+        freshFindsDescription: "A little inspiration for your next favorite thing.",
+        viewCollection: "View the collection",
+        littleNote: "✳ A LITTLE NOTE FROM US",
+        goodThingsComingFirst: "Good things are",
+        coming: "coming.",
+        newsletterDescription: "New drops, fresh inspiration, and a little something special.",
+        sayHello: "Say hello",
 
         // Product cards and details
         addFavorite: "Add to favorites",
@@ -296,6 +338,47 @@ const translations = {
         quantityShort: "الكمية:",
         items: "منتج",
         free: "مجاني",
+
+        // Home page
+        heroEyebrow: "المعيار الجديد للحياة اليومية",
+        heroHeadingFirst: "تصميم جميل.",
+        heroHeadingSecond: "حياة أجمل.",
+        heroDescription: "قطع مختارة بعناية تجعل كل يوم أكثر تميزًا. اكتشف ما يناسب ذوقك.",
+        exploreCollectionHome: "اكتشف المجموعة",
+        discoverFavorites: "اكتشف المنتجات المفضلة",
+        happyShoppers: "محبوب من أكثر من 2,000 متسوق سعيد",
+        designedToInspire: "تصميم يلهمك",
+        everydayArt: "فن الاستمتاع بالحياة اليومية",
+        newDrop: "جديد<br>وصل",
+        curatedCollection: "01 / مجموعة مختارة بعناية",
+        scrollToExplore: "مرر لاكتشاف المزيد ↓",
+        thoughtfullyCurated: "اختيارات منتقاة بعناية",
+        onlyThingsWeLove: "فقط المنتجات التي نحبها حقًا",
+        freeShippingBenefit: "شحن مجاني للطلبات فوق 200 دولار",
+        deliveredDoorstep: "يصل إلى باب منزلك",
+        madeForLifestyle: "مصمم ليناسب أسلوب حياتك",
+        qualityYouCanCount: "جودة يمكنك الاعتماد عليها",
+        handpickedForYou: "✳ اختيرت بعناية من أجلك",
+        crowdFavoritesFirst: "الأكثر",
+        crowdFavoritesSecond: "إعجابًا.",
+        crowdFavoritesDescription: "اكتشف المنتجات التي يعود الجميع لشرائها مرة بعد مرة.",
+        shopAllProductsHome: "تسوق كل المنتجات",
+        novaEdit: "اختيارات NOVA / 2026",
+        lessOrdinary: "أقل اعتيادية.",
+        moreYou: "أكثر تعبيرًا عنك.",
+        editorialDescription: "اكتشف مجموعة من القطع المميزة التي صُممت لترتديها وتحبها وتعيش بها، بأسلوبك الخاص.",
+        exploreFashion: "اكتشف الأزياء",
+        theEdit: "رقم 01 — المجموعة المختارة",
+        discoverSomethingNew: "اكتشف شيئًا جديدًا",
+        freshFindsFirst: "اكتشافات",
+        freshFindsSecond: "جديدة.",
+        freshFindsDescription: "قليل من الإلهام لتجد منتجك المفضل القادم.",
+        viewCollection: "شاهد المجموعة",
+        littleNote: "✳ رسالة صغيرة منّا",
+        goodThingsComingFirst: "أشياء جميلة",
+        coming: "في الطريق.",
+        newsletterDescription: "منتجات جديدة، وإلهام متجدد، ولمسات مميزة من أجلك.",
+        sayHello: "تواصل معنا",
 
         // Product cards and details
         addFavorite: "أضف إلى المفضلة",
@@ -642,7 +725,12 @@ const applyLanguage = (language) => {
         const key = element.dataset.i18n;
 
         if (dictionary[key] !== undefined) {
-            updateTranslatedText(element, dictionary[key]);
+            // Keep the NEW / DROP text on two lines.
+            if (key === 'newDrop') {
+                element.innerHTML = dictionary[key];
+            } else {
+                updateTranslatedText(element, dictionary[key]);
+            }
         }
     });
 
