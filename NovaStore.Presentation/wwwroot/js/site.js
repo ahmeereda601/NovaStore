@@ -115,6 +115,9 @@ const translations = {
         saveProduct: "Save product",
         editProduct: "Edit product",
         backToDashboard: "Back to dashboard",
+        perkQuality: "✧ Carefully curated quality",
+perkShipping: "↗ Free shipping over $200",
+perkEveryday: "♡ Made for everyday living",
 
         // Shop
         shopBreadcrumb: "Shop",
@@ -420,6 +423,9 @@ const translations = {
         saveProduct: "حفظ المنتج",
         editProduct: "تعديل المنتج",
         backToDashboard: "العودة إلى لوحة التحكم",
+        perkQuality: "✧ جودة مختارة بعناية",
+perkShipping: "↗ شحن مجاني للطلبات فوق 200 دولار",
+perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
 
         // Shop
         shopBreadcrumb: "المتجر",
