@@ -343,6 +343,11 @@ body {
 }
 
 /* Navigation */
+.navright {
+    flex-shrink: 0;
+    gap: clamp(10px, 1.4vw, 18px);
+}
+
 .navlinks a,
 .account-link,
 .logout-form button {
@@ -653,11 +658,14 @@ html[data-theme="dark"] .newsletter p {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .preference-btn {
+    width: 38px;
     min-width: 38px;
     height: 36px;
+    flex-shrink: 0;
     padding: 0 10px;
     border: 1px solid var(--border-main);
     border-radius: 8px;
@@ -753,6 +761,7 @@ html[dir="rtl"] .mobile-nav {
     }
 
     .preference-btn {
+        width: 34px;
         min-width: 34px;
         height: 34px;
         padding: 0 8px;
