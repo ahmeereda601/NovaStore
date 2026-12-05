@@ -6,8 +6,7 @@
       "launchBrowser": true,
       "applicationUrl": "http://localhost:5188",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__IdentityDatabase": "Server=(localdb)\\MSSQLLocalDB;Database=NovaStoreIdentity;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+        "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
     "NovaStore.Presentation (HTTPS)": {
@@ -15,8 +14,7 @@
       "launchBrowser": true,
       "applicationUrl": "https://localhost:7188",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__IdentityDatabase": "Server=(localdb)\\MSSQLLocalDB;Database=NovaStoreIdentity;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+        "ASPNETCORE_ENVIRONMENT": "Development"
       }
     }
   }

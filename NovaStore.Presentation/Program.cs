@@ -16,8 +16,8 @@ builder.Services.AddDataProtection()
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("IdentityDatabase")
-        ?? throw new InvalidOperationException("The Identity database connection string is missing.")));
+        builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("The database connection string is missing.")));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
