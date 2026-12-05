@@ -14,8 +14,8 @@
             </div>
 
             <h1>
-                <span data-i18n="goodDesign">Good design.</span><br />
-                <em data-i18n="greatLiving">Great living.</em>
+                <span data-i18n="heroHeadingFirst">Good design.</span><br />
+                <em data-i18n="heroHeadingSecond">Great living.</em>
             </h1>
 
             <p data-i18n="heroDescription">
@@ -24,7 +24,7 @@
 
             <div class="hero-actions">
                 <a class="btn btn-dark" asp-controller="Shop" asp-action="Index">
-                    <span data-i18n="exploreCollection">Explore collection</span>
+                    <span data-i18n="exploreCollectionHome">Explore collection</span>
                     <span>↗</span>
                 </a>
 
@@ -44,7 +44,7 @@
 
                 <div>
                     <b>4.9/5 <span class="stars">★★★★★</span></b>
-                    <small data-i18n="lovedByShoppers">Loved by 2,000+ happy shoppers</small>
+                    <small data-i18n="happyShoppers">Loved by 2,000+ happy shoppers</small>
                 </div>
             </div>
         </div>
@@ -80,14 +80,14 @@
         <span class="benefit-icon">✧</span>
         <div>
             <b data-i18n="thoughtfullyCurated">Thoughtfully curated</b>
-            <small data-i18n="onlyThingsLove">Only the things we truly love</small>
+            <small data-i18n="onlyThingsWeLove">Only the things we truly love</small>
         </div>
     </div>
 
     <div>
         <span class="benefit-icon">↗</span>
         <div>
-            <b data-i18n="freeShippingOver200">Free shipping over $200</b>
+            <b data-i18n="freeShippingBenefit">Free shipping over $200</b>
             <small data-i18n="deliveredDoorstep">Delivered to your doorstep</small>
         </div>
     </div>
@@ -96,7 +96,7 @@
         <span class="benefit-icon">♡</span>
         <div>
             <b data-i18n="madeForLifestyle">Made for your lifestyle</b>
-            <small data-i18n="qualityYouCanCountOn">Quality you can count on</small>
+            <small data-i18n="qualityYouCanCount">Quality you can count on</small>
         </div>
     </div>
 </section>
@@ -107,8 +107,8 @@
             <div class="eyebrow" data-i18n="handpickedForYou">✳ HANDPICKED FOR YOU</div>
 
             <h2>
-                <span data-i18n="crowd">The crowd</span>
-                <em data-i18n="favorites">favorites.</em>
+                <span data-i18n="crowdFavoritesFirst">The crowd</span>
+                <em data-i18n="crowdFavoritesSecond">favorites.</em>
             </h2>
 
             <p data-i18n="crowdFavoritesDescription">
@@ -116,8 +116,9 @@
             </p>
         </div>
 
-        <a class="text-link" asp-controller="Shop" asp-action="Index"
-           data-i18n="shopAllProducts">Shop all products ↗</a>
+        <a class="text-link" asp-controller="Shop" asp-action="Index">
+            <span data-i18n="shopAllProductsHome">Shop all products</span> ↗
+        </a>
     </div>
 
     <div class="product-grid">
@@ -147,7 +148,9 @@
             Discover a collection of expressive essentials. Made to be worn, loved, and lived in — on your terms.
         </p>
 
-        <a class="btn btn-light" asp-controller="Shop" asp-action="Index"
+        <a class="btn btn-light"
+           asp-controller="Shop"
+           asp-action="Index"
            asp-route-category="Fashion">
             <span data-i18n="exploreFashion">Explore fashion</span> ↗
         </a>
@@ -162,8 +165,8 @@
             <div class="eyebrow" data-i18n="discoverSomethingNew">DISCOVER SOMETHING NEW</div>
 
             <h2>
-                <span data-i18n="fresh">Fresh</span>
-                <em data-i18n="finds">finds.</em>
+                <span data-i18n="freshFindsFirst">Fresh</span>
+                <em data-i18n="freshFindsSecond">finds.</em>
             </h2>
 
             <p data-i18n="freshFindsDescription">
@@ -171,8 +174,9 @@
             </p>
         </div>
 
-        <a class="text-link" asp-controller="Shop" asp-action="Index"
-           data-i18n="viewCollection">View the collection ↗</a>
+        <a class="text-link" asp-controller="Shop" asp-action="Index">
+            <span data-i18n="viewCollection">View the collection</span> ↗
+        </a>
     </div>
 
     <div class="product-grid">
@@ -189,7 +193,7 @@
             <span class="eyebrow" data-i18n="littleNote">✳ A LITTLE NOTE FROM US</span>
 
             <h2>
-                <span data-i18n="goodThings">Good things are</span>
+                <span data-i18n="goodThingsComingFirst">Good things are</span>
                 <em data-i18n="coming">coming.</em>
             </h2>
 
