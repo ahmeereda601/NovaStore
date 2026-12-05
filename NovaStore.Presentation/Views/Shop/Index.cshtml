@@ -8,20 +8,22 @@
 
 <section class="page-banner">
     <div class="container">
-        <div class="eyebrow">HOME / SHOP</div>
-        <h1>Find your <em>favorite.</em></h1>
-        <p>Discover pieces that make the everyday extraordinary.</p>
+        <div class="eyebrow" data-i18n="shopBreadcrumb">HOME / SHOP</div>
+        <h1 data-i18n="shopHeading">Find your <em>favorite.</em></h1>
+        <p data-i18n="shopDescription">Discover pieces that make the everyday extraordinary.</p>
     </div>
 </section>
 
 <div class="container shop-layout">
+
     <aside class="filters">
-        <h3>Categories</h3>
+        <h3 data-i18n="categories">Categories</h3>
 
         <a class="@(ViewBag.Category == null ? "selected" : "")"
            asp-action="Index"
            asp-route-q="@ViewBag.Query"
-           asp-route-sort="@ViewBag.Sort">
+           asp-route-sort="@ViewBag.Sort"
+           data-i18n="allProducts">
             All products <span>↗</span>
         </a>
 
@@ -37,12 +39,14 @@
         }
 
         <div class="filter-note">
-            ✳ Good things, great prices.<br />
-            Free shipping on orders $200+
+            <span data-i18n="filterNote">✳ Good things, great prices.</span>
+            <br />
+            <span data-i18n="freeShippingNote">Free shipping on orders $200+</span>
         </div>
     </aside>
 
     <div class="shop-main">
+
         <form method="get" class="shop-toolbar">
 
             <input type="hidden" name="category" value="@ViewBag.Category" />
@@ -50,28 +54,64 @@
             <input class="search-field"
                    name="q"
                    value="@ViewBag.Query"
-                   placeholder="Search the collection..." />
+                   placeholder="Search the collection..."
+                   aria-label="Search the collection"
+                   data-i18n-placeholder="searchCollection" />
 
-            <span>@Model.Count products</span>
+            <span>
+                @Model.Count <span data-i18n="products">products</span>
+            </span>
 
-            <select name="sort" onchange="this.form.submit()">
-                <option value="featured" selected="@(ViewBag.Sort == "featured")">Featured</option>
-                <option value="price-low" selected="@(ViewBag.Sort == "price-low")">Price: low to high</option>
-                <option value="price-high" selected="@(ViewBag.Sort == "price-high")">Price: high to low</option>
-                <option value="name" selected="@(ViewBag.Sort == "name")">Name A–Z</option>
-                <option value="under" selected="@(ViewBag.Sort == "under")">Under $200</option>
-                <option value="over" selected="@(ViewBag.Sort == "over")">Over $200</option>
+            <select name="sort"
+                    aria-label="Sort products"
+                    data-i18n-aria-label="sortProducts"
+                    onchange="this.form.submit()">
+
+                <option value="featured" selected="@(ViewBag.Sort == "featured")" data-i18n="featured">Featured</option>
+
+                <option value="price-low" selected="@(ViewBag.Sort == "price-low")" data-i18n="priceLowHigh">
+                    Price: low to high
+                </option>
+
+                <option value="price-high" selected="@(ViewBag.Sort == "price-high")" data-i18n="priceHighLow">
+                    Price: high to low
+                </option>
+
+                <option value="name" selected="@(ViewBag.Sort == "name")" data-i18n="nameAZ">
+                    Name A–Z
+                </option>
+
+                <option value="under" selected="@(ViewBag.Sort == "under")" data-i18n="under200">
+                    Under $200
+                </option>
+
+                <option value="over" selected="@(ViewBag.Sort == "over")" data-i18n="over200">
+                    Over $200
+                </option>
             </select>
 
-            <button class="btn btn-dark search-btn">Search</button>
+            <button type="submit"
+                    class="btn btn-dark search-btn"
+                    data-i18n="searchButton">
+                Search
+            </button>
+
         </form>
 
         @if (Model.Count == 0)
         {
             <div class="empty">
-                <h2>No products found.</h2>
-                <p>Try another search or browse all products.</p>
-                <a class="btn btn-dark" asp-action="Index">Browse all ↗</a>
+                <h2 data-i18n="noProductsFound">No products found.</h2>
+
+                <p data-i18n="tryAnotherSearch">
+                    Try another search or browse all products.
+                </p>
+
+                <a class="btn btn-dark"
+                   asp-action="Index"
+                   data-i18n="browseAll">
+                    Browse all ↗
+                </a>
             </div>
         }
         else
@@ -83,5 +123,6 @@
                 }
             </div>
         }
+
     </div>
 </div>
