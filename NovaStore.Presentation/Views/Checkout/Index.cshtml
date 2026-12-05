@@ -1,3 +1,4 @@
+
 @model CheckoutInput
 
 @{
@@ -74,87 +75,91 @@
 
 <section class="page-banner">
     <div class="container">
-        <div class="eyebrow">ALMOST THERE</div>
-        <h1>Make it <em>yours.</em></h1>
-        <p>Just a few details and you're all set.</p>
+        <div class="eyebrow" data-i18n="almostThere">ALMOST THERE</div>
+        <h1 data-i18n="checkoutHeading">Make it <em>yours.</em></h1>
+        <p data-i18n="checkoutDescription">Just a few details and you're all set.</p>
     </div>
 </section>
 
 <div class="container checkout-layout">
 
-    <form asp-action="Index" method="post"
-          class="checkout-form" id="checkoutForm" novalidate>
+    <form asp-action="Index"
+          method="post"
+          class="checkout-form"
+          id="checkoutForm"
+          novalidate>
 
-        <h2>Shipping information</h2>
+        <h2 data-i18n="shippingInformation">Shipping information</h2>
 
         <div class="form-grid">
 
             <div class="field">
-                <label asp-for="FullName">Full name</label>
+                <label asp-for="FullName" data-i18n="fullName">Full name</label>
                 <input asp-for="FullName"
-                       placeholder="Your full name" />
-                <span asp-validation-for="FullName"
-                      class="field-error"></span>
+                       placeholder="Your full name"
+                       data-i18n-placeholder="yourFullName" />
+                <span asp-validation-for="FullName" class="field-error"></span>
             </div>
 
             <div class="field">
-                <label asp-for="Email">Email address</label>
-                <input asp-for="Email" type="email"
+                <label asp-for="Email" data-i18n="emailAddress">Email address</label>
+                <input asp-for="Email"
+                       type="email"
                        placeholder="you@example.com" />
-                <span asp-validation-for="Email"
-                      class="field-error"></span>
+                <span asp-validation-for="Email" class="field-error"></span>
             </div>
 
             <div class="field">
-                <label asp-for="Phone">Phone number</label>
+                <label asp-for="Phone" data-i18n="phoneNumber">Phone number</label>
                 <input asp-for="Phone"
                        placeholder="01xxxxxxxxx"
+                       data-i18n-placeholder="phonePlaceholder"
                        inputmode="numeric" />
-                <span asp-validation-for="Phone"
-                      class="field-error"></span>
+                <span asp-validation-for="Phone" class="field-error"></span>
             </div>
 
             <div class="field">
-                <label asp-for="City">City</label>
+                <label asp-for="City" data-i18n="city">City</label>
                 <input asp-for="City"
-                       placeholder="Your city" />
-                <span asp-validation-for="City"
-                      class="field-error"></span>
+                       placeholder="Your city"
+                       data-i18n-placeholder="yourCity" />
+                <span asp-validation-for="City" class="field-error"></span>
             </div>
 
             <div class="field wide">
-                <label asp-for="Address">Delivery address</label>
+                <label asp-for="Address" data-i18n="deliveryAddress">Delivery address</label>
                 <input asp-for="Address"
-                       placeholder="Street, building, apartment" />
-                <span asp-validation-for="Address"
-                      class="field-error"></span>
+                       placeholder="Street, building, apartment"
+                       data-i18n-placeholder="addressPlaceholder" />
+                <span asp-validation-for="Address" class="field-error"></span>
             </div>
 
             <div class="field wide">
-                <label asp-for="Notes">
+                <label asp-for="Notes" data-i18n="orderNotes">
                     Order notes (optional)
                 </label>
-                <textarea asp-for="Notes" rows="4"
-                          placeholder="Anything we should know?"></textarea>
+                <textarea asp-for="Notes"
+                          rows="4"
+                          placeholder="Anything we should know?"
+                          data-i18n-placeholder="orderNotesPlaceholder"></textarea>
             </div>
 
         </div>
 
-        <h2>Payment method</h2>
+        <h2 data-i18n="paymentMethod">Payment method</h2>
 
         <div class="field">
-            <label asp-for="PaymentMethod">
+            <label asp-for="PaymentMethod" data-i18n="choosePaymentMethod">
                 Choose payment method
             </label>
 
             <select asp-for="PaymentMethod" id="paymentMethod">
-                <option value="Cash">Cash on delivery</option>
-                <option value="Card">Credit / Debit Card</option>
-                <option value="Wallet">Mobile Wallet</option>
+                <option value="Cash" data-i18n="cashOnDelivery">Cash on delivery</option>
+                <option value="Card" data-i18n="creditDebitCard">Credit / Debit Card</option>
+                <option value="Wallet" data-i18n="mobileWallet">Mobile Wallet</option>
             </select>
 
-            <span asp-validation-for="PaymentMethod"
-                  class="field-error"></span>
+            <span asp-validation-for="PaymentMethod" class="field-error"></span>
         </div>
 
         <div id="cardFields" class="payment-fields" style="display:none;">
@@ -162,17 +167,17 @@
             <div class="form-grid">
 
                 <div class="field wide">
-                    <label asp-for="CardholderName">
+                    <label asp-for="CardholderName" data-i18n="cardholderName">
                         Cardholder name
                     </label>
                     <input asp-for="CardholderName"
-                           placeholder="Enter cardholder name" />
-                    <span asp-validation-for="CardholderName"
-                          class="field-error"></span>
+                           placeholder="Enter cardholder name"
+                           data-i18n-placeholder="cardholderPlaceholder" />
+                    <span asp-validation-for="CardholderName" class="field-error"></span>
                 </div>
 
                 <div class="field wide">
-                    <label asp-for="CardNumber">
+                    <label asp-for="CardNumber" data-i18n="cardNumber">
                         Card number
                     </label>
                     <input asp-for="CardNumber"
@@ -180,26 +185,25 @@
                            maxlength="19"
                            inputmode="numeric"
                            autocomplete="off" />
-                    <span asp-validation-for="CardNumber"
-                          class="field-error"></span>
+                    <span asp-validation-for="CardNumber" class="field-error"></span>
                 </div>
 
                 <div class="field">
-                    <label asp-for="ExpiryMonth">Expiry month</label>
+                    <label asp-for="ExpiryMonth" data-i18n="expiryMonth">Expiry month</label>
                     <input asp-for="ExpiryMonth"
-                           placeholder="MM" maxlength="2"
+                           placeholder="MM"
+                           maxlength="2"
                            inputmode="numeric" />
-                    <span asp-validation-for="ExpiryMonth"
-                          class="field-error"></span>
+                    <span asp-validation-for="ExpiryMonth" class="field-error"></span>
                 </div>
 
                 <div class="field">
-                    <label asp-for="ExpiryYear">Expiry year</label>
+                    <label asp-for="ExpiryYear" data-i18n="expiryYear">Expiry year</label>
                     <input asp-for="ExpiryYear"
-                           placeholder="YY" maxlength="2"
+                           placeholder="YY"
+                           maxlength="2"
                            inputmode="numeric" />
-                    <span asp-validation-for="ExpiryYear"
-                          class="field-error"></span>
+                    <span asp-validation-for="ExpiryYear" class="field-error"></span>
                 </div>
 
                 <div class="field">
@@ -210,60 +214,59 @@
                            maxlength="3"
                            inputmode="numeric"
                            autocomplete="off" />
-                    <span asp-validation-for="CVV"
-                          class="field-error"></span>
+                    <span asp-validation-for="CVV" class="field-error"></span>
                 </div>
 
             </div>
         </div>
 
-        <div id="walletFields" class="payment-fields"
-             style="display:none;">
+        <div id="walletFields" class="payment-fields" style="display:none;">
 
             <div class="form-grid">
 
                 <div class="field wide">
-                    <label asp-for="WalletProvider">
+                    <label asp-for="WalletProvider" data-i18n="walletProvider">
                         Wallet provider
                     </label>
 
                     <select asp-for="WalletProvider">
-                        <option value="">Choose wallet</option>
+                        <option value="" data-i18n="chooseWallet">Choose wallet</option>
                         <option value="Vodafone Cash">Vodafone Cash</option>
                         <option value="Orange Cash">Orange Cash</option>
                         <option value="Etisalat Cash">Etisalat Cash</option>
                         <option value="WE Pay">WE Pay</option>
                     </select>
 
-                    <span asp-validation-for="WalletProvider"
-                          class="field-error"></span>
+                    <span asp-validation-for="WalletProvider" class="field-error"></span>
                 </div>
 
                 <div class="field wide">
-                    <label asp-for="WalletPhone">
+                    <label asp-for="WalletPhone" data-i18n="walletPhone">
                         Wallet phone number
                     </label>
 
                     <input asp-for="WalletPhone"
                            placeholder="01xxxxxxxxx"
+                           data-i18n-placeholder="phonePlaceholder"
                            inputmode="numeric" />
 
-                    <span asp-validation-for="WalletPhone"
-                          class="field-error"></span>
+                    <span asp-validation-for="WalletPhone" class="field-error"></span>
                 </div>
 
             </div>
         </div>
 
         <div class="payment-notice">
-            <b>Online payments are not processed</b>
-            <p>
+            <b data-i18n="onlinePaymentsNotice">Online payments are not processed</b>
+            <p data-i18n="paymentDisclaimer">
                 This sample store does not process real payments.
                 No actual payment will be made.
             </p>
         </div>
 
-        <button type="submit" class="btn btn-dark full">
+        <button type="submit"
+                class="btn btn-dark full"
+                data-i18n="placeOrder">
             Place order ↗
         </button>
 
@@ -271,17 +274,19 @@
 
     <aside class="summary">
 
-        <h3>Your order</h3>
+        <h3 data-i18n="yourOrder">Your order</h3>
 
         @foreach (var item in lines)
         {
             <div class="checkout-line">
-                <img src="@item.Product.Image"
-                     alt="@item.Product.Name" />
+                <img src="@item.Product.Image" alt="@item.Product.Name" />
 
                 <span>
                     @item.Product.Name
-                    <small>Qty: @item.Quantity</small>
+                    <small>
+                        <span data-i18n="quantityShort">Qty:</span>
+                        @item.Quantity
+                    </small>
                 </span>
 
                 <b>$@item.Total.ToString("0.00")</b>
@@ -289,17 +294,17 @@
         }
 
         <div>
-            <span>Subtotal</span>
+            <span data-i18n="subtotal">Subtotal</span>
             <b>$@sub.ToString("0.00")</b>
         </div>
 
         <div>
-            <span>Shipping</span>
+            <span data-i18n="shipping">Shipping</span>
             <b>@(shipping == 0 ? "FREE" : "$" + shipping.ToString("0.00"))</b>
         </div>
 
         <div class="summary-total">
-            <span>Total</span>
+            <span data-i18n="total">Total</span>
             <b>$@((sub + shipping).ToString("0.00"))</b>
         </div>
 
