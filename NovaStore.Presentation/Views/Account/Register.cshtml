@@ -1,56 +1,130 @@
+
 @model NovaStore.DataAccess.ViewModels.RegisterInput
-@{ ViewData["Title"] = "Create account"; }
+
+@{
+    ViewData["Title"] = "Create account";
+}
 
 <section class="account-page">
     <div class="account-card">
-        <div class="eyebrow">WELCOME TO NOVA</div>
-        <h1>Create your <em>account.</em></h1>
-        <p class="account-intro">Save your details and keep track of your orders in one place.</p>
+        <div class="eyebrow" data-i18n="welcomeToNova">WELCOME TO NOVA</div>
+
+        <h1>
+            <span data-i18n="createYour">Create your</span>
+            <em data-i18n="account">account.</em>
+        </h1>
+
+        <p class="account-intro" data-i18n="registerIntro">
+            Save your details and keep track of your orders in one place.
+        </p>
+
         <form asp-action="Register" method="post" class="account-form" id="registerForm">
             <div asp-validation-summary="ModelOnly" class="validation"></div>
-            <label asp-for="FullName">Full name</label>
-            <input asp-for="FullName" autocomplete="name" placeholder="Your full name" />
+
+            <label asp-for="FullName" data-i18n="fullName">Full name</label>
+            <input asp-for="FullName"
+                   autocomplete="name"
+                   placeholder="Your full name"
+                   data-i18n-placeholder="yourFullName" />
             <span asp-validation-for="FullName" class="field-error"></span>
 
-            <label asp-for="UserName">Username</label>
-            <input asp-for="UserName" autocomplete="username" placeholder="Choose a username" />
+            <label asp-for="UserName" data-i18n="username">Username</label>
+            <input asp-for="UserName"
+                   autocomplete="username"
+                   placeholder="Choose a username"
+                   data-i18n-placeholder="chooseUsername" />
             <span asp-validation-for="UserName" class="field-error"></span>
 
-            <label asp-for="Email">Email address</label>
-            <input asp-for="Email" autocomplete="email" placeholder="you@example.com" />
+            <label asp-for="Email" data-i18n="emailAddress">Email address</label>
+            <input asp-for="Email"
+                   autocomplete="email"
+                   placeholder="you@example.com" />
             <span asp-validation-for="Email" class="field-error"></span>
 
-            <label asp-for="Phone">Phone number</label>
-            <input asp-for="Phone" autocomplete="tel" placeholder="Your phone number" />
+            <label asp-for="Phone" data-i18n="phoneNumber">Phone number</label>
+            <input asp-for="Phone"
+                   autocomplete="tel"
+                   placeholder="Your phone number"
+                   data-i18n-placeholder="yourPhoneNumber" />
             <span asp-validation-for="Phone" class="field-error"></span>
 
-            <label asp-for="Password">Password</label>
+            <label asp-for="Password" data-i18n="password">Password</label>
+
             <div class="password-field">
-                <input asp-for="Password" type="password" autocomplete="new-password"
-                       placeholder="At least 8 characters" aria-describedby="password-requirements" />
-                <button class="password-toggle" type="button" data-password-toggle="Password" hidden
-                        aria-label="Show password" aria-pressed="false">
-                    <svg data-eye viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <svg data-eye-off viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"/></svg>
+                <input asp-for="Password"
+                       type="password"
+                       autocomplete="new-password"
+                       placeholder="At least 8 characters"
+                       data-i18n-placeholder="passwordPlaceholder"
+                       aria-describedby="password-requirements" />
+
+                <button class="password-toggle"
+                        type="button"
+                        data-password-toggle="Password"
+                        hidden
+                        aria-label="Show password"
+                        data-i18n-aria-label="showPassword"
+                        aria-pressed="false">
+
+                    <svg data-eye viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+
+                    <svg data-eye-off viewBox="0 0 24 24" aria-hidden="true" hidden>
+                        <path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8" />
+                    </svg>
                 </button>
             </div>
-            <span asp-validation-for="Password" class="field-error" id="password-requirements">
+
+            <span asp-validation-for="Password"
+                  class="field-error"
+                  id="password-requirements"
+                  data-i18n="passwordRequirements">
                 Use 8 or more characters, including a number, uppercase and lowercase letters, and a special character.
             </span>
 
-            <label asp-for="ConfirmPassword">Confirm password</label>
+            <label asp-for="ConfirmPassword" data-i18n="confirmPassword">
+                Confirm password
+            </label>
+
             <div class="password-field">
-                <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" />
-                <button class="password-toggle" type="button" data-password-toggle="ConfirmPassword" hidden
-                        aria-label="Show confirm password" aria-pressed="false">
-                    <svg data-eye viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <svg data-eye-off viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"/></svg>
+                <input asp-for="ConfirmPassword"
+                       type="password"
+                       autocomplete="new-password"
+                       placeholder="Repeat your password"
+                       data-i18n-placeholder="repeatPassword" />
+
+                <button class="password-toggle"
+                        type="button"
+                        data-password-toggle="ConfirmPassword"
+                        hidden
+                        aria-label="Show confirm password"
+                        data-i18n-aria-label="showConfirmPassword"
+                        aria-pressed="false">
+
+                    <svg data-eye viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+
+                    <svg data-eye-off viewBox="0 0 24 24" aria-hidden="true" hidden>
+                        <path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8" />
+                    </svg>
                 </button>
             </div>
+
             <span asp-validation-for="ConfirmPassword" class="field-error"></span>
 
-            <button class="btn btn-dark full" type="submit">Create account <span>↗</span></button>
+            <button class="btn btn-dark full" type="submit">
+                <span data-i18n="createAccount">Create account</span>
+                <span>↗</span>
+            </button>
         </form>
-        <p class="account-switch">Already have an account? <a asp-action="Login">Log in</a></p>
+
+        <p class="account-switch">
+            <span data-i18n="alreadyHaveAccount">Already have an account?</span>
+            <a asp-action="Login" data-i18n="login">Log in</a>
+        </p>
     </div>
 </section>
