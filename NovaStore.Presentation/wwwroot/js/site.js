@@ -24,25 +24,41 @@ const translations = {
         menu: "Open menu",
         changeLanguage: "Change language",
         toggleTheme: "Toggle dark mode",
+
         addFavorite: "Add to favorites",
         removeFavorite: "Remove from favorites",
         addToBag: "Add to bag",
         quantity: "Quantity",
         inStock: "● In stock — ready to ship",
         outOfStock: "● Out of stock",
+        stock: "Stock",
+        save: "Save",
+
         noReviews: "No reviews yet",
+        noReviewsYet: "No reviews yet",
+        noReviewsFirst: "No reviews yet. Be the first to review this product.",
         writeReview: "Write a review",
         readReviews: "Read reviews",
         submitReview: "Submit review",
         customerVoices: "CUSTOMER VOICES",
         reviews: "Reviews",
-        moreToExplore: "More to explore",
-        youMayAlsoLove: "YOU MAY ALSO LOVE",
+        reviewCount: "Reviews",
+        rating: "Rating",
+        chooseStars: "Choose your rating",
+        yourReview: "Your review",
+        reviewPlaceholder: "Share your experience with this product...",
+        foundHelpful: "Was this review helpful?",
+        youFoundHelpful: "You found this review helpful.",
         helpful: "Helpful",
-        noReviewsFirst: "No reviews yet. Be the first to review this product.",
+        reviewedProduct: "You have reviewed this product.",
         signIn: "Sign in",
         toWriteReview: "to write a review or vote.",
-        reviewedProduct: "You have reviewed this product.",
+
+        moreToExplore: "More to explore",
+        moreTo: "More to",
+        youMayAlsoLove: "YOU MAY ALSO LOVE",
+        perks: "Product benefits",
+
         updating: "Updating…",
         cartUpdated: "Cart updated.",
         savingQuantity: "Saving your latest quantity…",
@@ -51,8 +67,14 @@ const translations = {
         addMoreForShipping: "Add {amount} more for free shipping.",
         invalidQuantity: "Enter a quantity from {min} to {max}.",
         updateError: "Could not update this quantity. Please try again.",
+
         switchToLight: "Switch to light mode",
-        switchToDark: "Switch to dark mode"
+        switchToDark: "Switch to dark mode",
+
+        showPassword: "Show password",
+        hidePassword: "Hide password",
+        showConfirmPassword: "Show confirm password",
+        hideConfirmPassword: "Hide confirm password"
     },
 
     ar: {
@@ -75,25 +97,41 @@ const translations = {
         menu: "فتح القائمة",
         changeLanguage: "تغيير اللغة",
         toggleTheme: "تغيير الوضع الليلي",
+
         addFavorite: "أضف إلى المفضلة",
         removeFavorite: "إزالة من المفضلة",
         addToBag: "أضف إلى السلة",
         quantity: "الكمية",
         inStock: "● متوفر وجاهز للشحن",
         outOfStock: "● غير متوفر",
+        stock: "المخزون",
+        save: "حفظ",
+
         noReviews: "لا توجد مراجعات حتى الآن",
+        noReviewsYet: "لا توجد مراجعات حتى الآن",
+        noReviewsFirst: "لا توجد مراجعات حتى الآن. كن أول من يراجع هذا المنتج.",
         writeReview: "اكتب مراجعة",
         readReviews: "اقرأ المراجعات",
         submitReview: "إرسال المراجعة",
         customerVoices: "آراء العملاء",
         reviews: "المراجعات",
-        moreToExplore: "اكتشف المزيد",
-        youMayAlsoLove: "قد يعجبك أيضًا",
+        reviewCount: "مراجعات",
+        rating: "التقييم",
+        chooseStars: "اختر تقييمك",
+        yourReview: "مراجعتك",
+        reviewPlaceholder: "شاركنا تجربتك مع هذا المنتج...",
+        foundHelpful: "هل كانت هذه المراجعة مفيدة؟",
+        youFoundHelpful: "لقد وجدت هذه المراجعة مفيدة.",
         helpful: "مفيد",
-        noReviewsFirst: "لا توجد مراجعات حتى الآن. كن أول من يراجع هذا المنتج.",
+        reviewedProduct: "لقد أضفت مراجعة لهذا المنتج بالفعل.",
         signIn: "تسجيل الدخول",
         toWriteReview: "لكتابة مراجعة أو التصويت.",
-        reviewedProduct: "لقد أضفت مراجعة لهذا المنتج بالفعل.",
+
+        moreToExplore: "اكتشف المزيد",
+        moreTo: "المزيد من",
+        youMayAlsoLove: "قد يعجبك أيضًا",
+        perks: "مميزات المنتج",
+
         updating: "جارٍ التحديث…",
         cartUpdated: "تم تحديث السلة.",
         savingQuantity: "جارٍ حفظ الكمية الجديدة…",
@@ -102,8 +140,14 @@ const translations = {
         addMoreForShipping: "أضف منتجات بقيمة {amount} للحصول على الشحن المجاني.",
         invalidQuantity: "أدخل كمية من {min} إلى {max}.",
         updateError: "تعذر تحديث الكمية. حاول مرة أخرى.",
+
         switchToLight: "التبديل إلى الوضع الفاتح",
-        switchToDark: "التبديل إلى الوضع الداكن"
+        switchToDark: "التبديل إلى الوضع الداكن",
+
+        showPassword: "إظهار كلمة المرور",
+        hidePassword: "إخفاء كلمة المرور",
+        showConfirmPassword: "إظهار تأكيد كلمة المرور",
+        hideConfirmPassword: "إخفاء تأكيد كلمة المرور"
     }
 };
 
@@ -144,6 +188,24 @@ const translate = (key, values = {}) => {
 
 
 // ========================================
+// UPDATE TRANSLATED TEXT
+// Preserve nested icons and elements
+// ========================================
+
+const updateTranslatedText = (element, text) => {
+    const textNode = [...element.childNodes].find((node) =>
+        node.nodeType === 3 && node.textContent.trim().length > 0
+    );
+
+    if (textNode) {
+        textNode.textContent = text;
+    } else {
+        element.prepend(document.createTextNode(text));
+    }
+};
+
+
+// ========================================
 // APPLY LANGUAGE
 // ========================================
 
@@ -159,7 +221,7 @@ const applyLanguage = (language) => {
         const key = element.dataset.i18n;
 
         if (dictionary[key] !== undefined) {
-            element.textContent = dictionary[key];
+            updateTranslatedText(element, dictionary[key]);
         }
     });
 
@@ -568,6 +630,23 @@ document.querySelectorAll('[data-password-toggle]')
 
         if (!input) return;
 
+        const getPasswordLabel = (show) => {
+            const isConfirmPassword =
+                input.name === 'ConfirmPassword';
+
+            if (isConfirmPassword) {
+                return translate(
+                    show
+                        ? 'showConfirmPassword'
+                        : 'hideConfirmPassword'
+                );
+            }
+
+            return translate(
+                show ? 'showPassword' : 'hidePassword'
+            );
+        };
+
         const updateToggleVisibility = () => {
             const hasPassword = input.value.length > 0;
 
@@ -577,15 +656,7 @@ document.querySelectorAll('[data-password-toggle]')
                 input.type = 'password';
 
                 toggle.setAttribute('aria-pressed', 'false');
-
-                toggle.setAttribute(
-                    'aria-label',
-                    `Show ${
-                        input.name === 'ConfirmPassword'
-                            ? 'confirm password'
-                            : 'password'
-                    }`
-                );
+                toggle.setAttribute('aria-label', getPasswordLabel(true));
 
                 toggle.querySelector('[data-eye]')
                     ?.removeAttribute('hidden');
@@ -612,11 +683,7 @@ document.querySelectorAll('[data-password-toggle]')
 
             toggle.setAttribute(
                 'aria-label',
-                `${showPassword ? 'Hide' : 'Show'} ${
-                    input.name === 'ConfirmPassword'
-                        ? 'confirm password'
-                        : 'password'
-                }`
+                getPasswordLabel(!showPassword)
             );
 
             toggle.querySelector('[data-eye]')
