@@ -1,5 +1,9 @@
+
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace NovaStore.DataAccess.ViewModels;
 
@@ -54,7 +58,8 @@ public class CheckoutInput : IValidatableObject
     [System.Text.Json.Serialization.JsonIgnore]
     public string? WalletPhone { get; set; }
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext context)
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext context)
     {
         if (PaymentMethod == "Card")
         {
@@ -67,12 +72,14 @@ public class CheckoutInput : IValidatableObject
             }
 
             var number = new string(
-                (CardNumber ?? "").Where(char.IsDigit).ToArray());
+                (CardNumber ?? "")
+                .Where(char.IsDigit)
+                .ToArray());
 
-            if (number.Length < 13 || number.Length > 19)
+            if (number.Length != 16)
             {
                 yield return new ValidationResult(
-                    "Enter a valid card number.",
+                    "Card number must contain exactly 16 digits.",
                     new[] { nameof(CardNumber) });
             }
 
@@ -100,25 +107,29 @@ public class CheckoutInput : IValidatableObject
                     new[] { nameof(ExpiryMonth) });
             }
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(
-                CVV ?? "", @"^\d{3,4}$"))
+            if (!Regex.IsMatch(CVV ?? "", @"^\d{3}$"))
             {
                 yield return new ValidationResult(
-                    "Enter a valid CVV format.",
+                    "CVV must contain exactly 3 digits.",
                     new[] { nameof(CVV) });
             }
         }
         else if (PaymentMethod == "Wallet")
         {
-            if (!new[] { "Vodafone Cash", "Orange Cash",
-                "Etisalat Cash", "WE Pay" }.Contains(WalletProvider))
+            if (!new[]
+                {
+                    "Vodafone Cash",
+                    "Orange Cash",
+                    "Etisalat Cash",
+                    "WE Pay"
+                }.Contains(WalletProvider))
             {
                 yield return new ValidationResult(
                     "Please choose a wallet provider.",
                     new[] { nameof(WalletProvider) });
             }
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(
+            if (!Regex.IsMatch(
                 WalletPhone ?? "", @"^01[0125]\d{8}$"))
             {
                 yield return new ValidationResult(
