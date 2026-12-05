@@ -726,7 +726,62 @@ const translatePaymentMethods = (dictionary) => {
         }
     });
 };
+// ========================================
+// PRODUCT BADGE TRANSLATION
+// ========================================
 
+const translateProductBadges = (dictionary) => {
+    const badgeTranslations = {
+        "trending": "رائج",
+        "new": "جديد",
+        "best seller": "الأكثر مبيعًا",
+        "bestseller": "الأكثر مبيعًا",
+        "sale": "تخفيض",
+        "limited edition": "إصدار محدود",
+        "featured": "مميز",
+        "popular": "الأكثر شعبية",
+        "top rated": "الأعلى تقييمًا",
+        "exclusive": "حصري",
+        "hot": "الأكثر طلبًا"
+    };
+
+    const englishBadges = {
+        "trending": "Trending",
+        "new": "New",
+        "best seller": "Best Seller",
+        "bestseller": "Best Seller",
+        "sale": "Sale",
+        "limited edition": "Limited Edition",
+        "featured": "Featured",
+        "popular": "Popular",
+        "top rated": "Top Rated",
+        "exclusive": "Exclusive",
+        "hot": "Hot"
+    };
+
+    document.querySelectorAll('.product-badge').forEach((element) => {
+        const originalBadge =
+            element.dataset.originalBadge ??
+            element.textContent.trim();
+
+        if (!element.dataset.originalBadge) {
+            element.dataset.originalBadge = originalBadge;
+        }
+
+        const normalizedBadge = originalBadge
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, ' ');
+
+        if (currentLanguage() === 'ar') {
+            element.textContent =
+                badgeTranslations[normalizedBadge] ?? originalBadge;
+        } else {
+            element.textContent =
+                englishBadges[normalizedBadge] ?? originalBadge;
+        }
+    });
+};
 
 // ========================================
 // APPLY LANGUAGE
