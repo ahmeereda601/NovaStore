@@ -10,7 +10,9 @@ public class ProfileInput
     [Required, EmailAddress, StringLength(150)]
     public string Email { get; set; } = "";
 
-    [Phone, StringLength(30)]
+    [Required(ErrorMessage = "Please enter your phone number.")]
+    [RegularExpression(@"^01[0125]\d{8}$",
+        ErrorMessage = "Enter a valid 11-digit Egyptian mobile number.")]
     public string Phone { get; set; } = "";
 
     [StringLength(300)]
