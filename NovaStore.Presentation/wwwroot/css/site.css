@@ -5,7 +5,7 @@
     left: 14px;
     z-index: 20;
     display: inline-block;
-    background: #168AFF !important;
+    background: #4f702c !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     padding: 8px 10px;
@@ -402,7 +402,7 @@ body {
 }
 
 .product-badge {
-    background: #168AFF !important;
+    background: #4f702c !important;
     color: #ffffff !important;
 }
 
@@ -777,21 +777,18 @@ html[dir="rtl"] .mobile-nav {
     }
 }
 
-/* =========================================
-   NOVA - DARK MODE BLUE ACCENT OVERRIDES
-   Messenger-inspired blue: #168AFF
-========================================= */
+/* Keep NOVA's green accent colors in dark mode */
 
 html[data-theme="dark"] {
-    --accent: #168AFF;
+    --accent: #d8ef80;
 }
 
 /* Accent buttons and highlights */
 html[data-theme="dark"] .cartcount,
 html[data-theme="dark"] .hero-orbit,
 html[data-theme="dark"] .success-mark {
-    background: #168AFF;
-    color: #ffffff;
+    background: #d8ef80;
+    color: #19221b;
 }
 
 /* Navigation */
@@ -800,64 +797,64 @@ html[data-theme="dark"] .navlinks a.active,
 html[data-theme="dark"] .account-link:hover,
 html[data-theme="dark"] .mobile-nav a:hover,
 html[data-theme="dark"] .mobile-nav a.active {
-    color: #168AFF;
+    color: #d8ef80;
 }
 
 html[data-theme="dark"] .navlinks a::after,
 html[data-theme="dark"] .mobile-nav a.active {
-    background: #168AFF;
-    border-bottom-color: #168AFF;
+    background: #d8ef80;
+    border-bottom-color: #d8ef80;
 }
 
 /* Primary buttons */
 html[data-theme="dark"] .btn-dark {
-    background: #168AFF;
-    color: #ffffff;
+    background: #d8ef80;
+    color: #19221b;
 }
 
 html[data-theme="dark"] .btn-dark:hover {
-    background: #0875df;
+    background: #c5e66b;
 }
 
 /* Add to cart */
 html[data-theme="dark"] .add-round:hover {
-    background: #168AFF;
-    border-color: #168AFF;
-    color: #ffffff;
+    background: #d8ef80;
+    border-color: #d8ef80;
+    color: #19221b;
 }
 
 /* Shop filters */
 html[data-theme="dark"] .filters > a.selected {
-    color: #168AFF;
+    color: #d8ef80;
 }
 
 /* Product prices */
 html[data-theme="dark"] .shop-grid .prices b {
-    background: #172e45;
-    border-color: #24527b;
-    color: #78bcff;
+    background: #283326;
+    border-color: #556b3d;
+    color: #d8ef80;
 }
 
 /* Theme and language buttons */
 html[data-theme="dark"] .preference-btn:hover {
-    border-color: #168AFF;
-    color: #168AFF;
+    border-color: #9bc646;
+    color: #d8ef80;
 }
 
 html[data-theme="dark"] .preference-btn:focus-visible {
-    outline-color: #168AFF;
+    outline-color: #9bc646;
 }
 
 /* Focus states */
 html[data-theme="dark"] input:focus,
 html[data-theme="dark"] textarea:focus,
 html[data-theme="dark"] select:focus {
-    outline-color: #168AFF;
+    outline-color: #9bc646;
 }
 
 /* Review links */
 html[data-theme="dark"] .text-link:hover {
-    color: #168AFF;
+    color: #d8ef80;
 }
 
 /* Keep favorite state red */
@@ -871,16 +868,16 @@ html[data-theme="dark"] .detail-favorite-form .favorite-btn.is-favorite {
 
 /* Announcement accent */
 html[data-theme="dark"] .announcement span {
-    color: #168AFF;
+    color: #d8ef80;
 }
 
 /* Stock status */
 html[data-theme="dark"] .stock {
-    color: #65b8ff;
+    color: #d8ef80;
 }
 
 /* Selection */
 html[data-theme="dark"] ::selection {
-    background: #168AFF;
-    color: #ffffff;
+    background: #9bc646;
+    color: #19221b;
 }
