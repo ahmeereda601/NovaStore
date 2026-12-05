@@ -784,6 +784,23 @@ const translateProductBadges = (dictionary) => {
 };
 
 // ========================================
+// PRODUCT DESCRIPTION TRANSLATION
+// ========================================
+
+const translateProductDescriptions = (language) => {
+    document.querySelectorAll('[data-product-description]').forEach((element) => {
+        const englishDescription = element.dataset.descriptionEn || '';
+        const arabicDescription = element.dataset.descriptionAr || '';
+
+        if (language === 'ar' && arabicDescription.trim()) {
+            element.textContent = arabicDescription;
+        } else {
+            element.textContent = englishDescription;
+        }
+    });
+};
+
+// ========================================
 // APPLY LANGUAGE
 // ========================================
 
@@ -845,7 +862,8 @@ const applyLanguage = (language) => {
     translateOrderStatuses(dictionary);
 translatePaymentMethods(dictionary);
 translateProductBadges(dictionary);
-
+translateProductDescriptions(selectedLanguage);
+    
     const languageButton = document.getElementById('languageBtn');
 
     if (languageButton) {
