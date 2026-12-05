@@ -4,7 +4,7 @@ Nova Store is a .NET 10 ASP.NET Core MVC e-commerce application arranged as a th
 
 - `NovaStore.Presentation` contains the MVC controllers, Razor views, static assets, configuration, session cart, and application startup.
 - `NovaStore.BusinessLogic` contains store and user service interfaces and implementations.
-- `NovaStore.DataAccess` contains the Identity EF Core context, user repository, and the product, category, account, cart, and order models plus the JSON repository.
+- `NovaStore.DataAccess` contains the shared Identity and store EF Core context, SQL Server repositories, and the product, category, customer, cart, and order models.
 
 Dependency direction is `Presentation → BusinessLogic → DataAccess`. Open `NovaStore.slnx` or run `dotnet run --project NovaStore.Presentation`.
 
@@ -12,13 +12,13 @@ Dependency direction is `Presentation → BusinessLogic → DataAccess`. Open `N
 
 The storefront supports product browsing, search, category filtering, sorting, product details, cart updates, checkout, customer registration/login/profile, and order history. The admin area supports product CRUD, product details, category management, and order status updates. Authentication uses ASP.NET Core Identity with SQL Server and the `Admin`/`User` roles. All Admin routes require the `Admin` role.
 
-Products, orders, categories, reviews, and customer store-account records retain their JSON format in `App_Data` under the app output folder. Identity users, password hashes, and roles are stored in the separate SQL Server database. On startup, existing JSON customer accounts are imported into Identity and linked to their existing store-account IDs; product, order, favorite, and review data stay in JSON. New passwords are stored only by Identity. When upgrading from the original project output layout, existing JSON files are copied forward if the new output has no corresponding file; the source files are left untouched. The cart remains in ASP.NET Core session.
+Products, categories, carts, orders, Identity users, password hashes, and roles are stored in the shared SQL Server database through `ApplicationDbContext`. Product, category, and order JSON files are imported once when their matching SQL tables are empty, to preserve existing store data; normal store reads and writes use SQL Server. Existing JSON customer accounts are imported into Identity and linked to their legacy customer IDs. Product reviews remain in `App_Data/reviews.json`, and guest carts remain in ASP.NET Core session. Signed-in customer carts are stored in SQL Server. New passwords are stored only by Identity. The source JSON files are left untouched during migration.
 
-`ApplicationDbContext` contains the Identity tables only. The `IdentityInitialCreate` EF Core migration creates those tables without changing the JSON-backed store. Startup applies pending EF migrations. The default development connection uses SQL Server LocalDB; configure `ConnectionStrings__IdentityDatabase` for another SQL Server instance.
+`ApplicationDbContext` contains both the Identity tables and store tables. EF Core migrations create or update the schema, and startup applies pending migrations. The default connection string is `ConnectionStrings:DefaultConnection` in `NovaStore.Presentation/appsettings.json`; it targets the `NovaStore` database on the local SQL Server instance. Change that setting for another SQL Server instance.
 
 ## Run
 
-Install the .NET 10 SDK and SQL Server LocalDB (or configure another SQL Server), then run:
+Install the .NET 10 SDK and SQL Server (the configured default instance is `.`), then run:
 
 ```powershell
 dotnet restore NovaStore.slnx
