@@ -1,17 +1,17 @@
-
 // ========================================
 // NOVASTORE - LANGUAGE & THEME SETTINGS
 // ========================================
 
 const translations = {
     en: {
+        // General
         home: "Home",
         shop: "Shop",
         admin: "Admin",
         orders: "Orders",
         login: "Login",
         register: "Register",
-        logout: "Logout",
+        logout: "Log out",
         favorites: "Favorites",
         announcement: "Free shipping on orders over $200",
         footerDescription: "Thoughtful essentials for everyday living.",
@@ -24,16 +24,31 @@ const translations = {
         menu: "Open menu",
         changeLanguage: "Change language",
         toggleTheme: "Toggle dark mode",
+        save: "Save",
+        cancel: "Cancel",
+        name: "Name",
+        description: "Description",
+        category: "Category",
+        price: "Price",
+        stock: "Stock",
+        rating: "Rating",
+        products: "Products",
+        customer: "Customer",
+        total: "Total",
+        status: "Status",
+        date: "Date",
+        details: "details.",
+        quantity: "Quantity",
+        quantityShort: "Qty:",
+        items: "item(s)",
+        free: "FREE",
 
+        // Product cards and details
         addFavorite: "Add to favorites",
         removeFavorite: "Remove from favorites",
         addToBag: "Add to bag",
-        quantity: "Quantity",
         inStock: "● In stock — ready to ship",
         outOfStock: "● Out of stock",
-        stock: "Stock",
-        save: "Save",
-
         noReviews: "No reviews yet",
         noReviewsYet: "No reviews yet",
         noReviewsFirst: "No reviews yet. Be the first to review this product.",
@@ -43,7 +58,6 @@ const translations = {
         customerVoices: "CUSTOMER VOICES",
         reviews: "Reviews",
         reviewCount: "Reviews",
-        rating: "Rating",
         chooseStars: "Choose your rating",
         yourReview: "Your review",
         reviewPlaceholder: "Share your experience with this product...",
@@ -53,24 +67,190 @@ const translations = {
         reviewedProduct: "You have reviewed this product.",
         signIn: "Sign in",
         toWriteReview: "to write a review or vote.",
-
         moreToExplore: "More to explore",
         moreTo: "More to",
         youMayAlsoLove: "YOU MAY ALSO LOVE",
         perks: "Product benefits",
+        saveProduct: "Save product",
+        editProduct: "Edit product",
+        backToDashboard: "Back to dashboard",
 
+        // Shop
+        shopBreadcrumb: "Shop",
+        shopHeading: "Find your next favorite.",
+        shopDescription: "Explore thoughtful essentials made for everyday living.",
+        categories: "Categories",
+        filterNote: "Find exactly what you're looking for.",
+        freeShippingNote: "Free shipping on orders over $200.",
+        searchCollection: "Search the collection...",
+        sortProducts: "Sort products",
+        featured: "Featured",
+        priceLowHigh: "Price: Low to High",
+        priceHighLow: "Price: High to Low",
+        nameAZ: "Name: A to Z",
+        under200: "Under $200",
+        over200: "$200 and above",
+        searchButton: "Search",
+        noProductsFound: "No products found",
+        tryAnotherSearch: "Try another search or adjust your filters.",
+        browseAll: "Browse all products",
+
+        // Cart
+        yourSelection: "YOUR SELECTION",
+        shoppingBagHeading: "Your shopping bag.",
+        shoppingBagDescription: "Everything you've picked, all in one place.",
+        emptyBag: "Your bag is empty.",
+        emptyBagDescription: "Looks like you haven't added anything yet.",
+        exploreCollection: "Explore the collection",
+        yourItems: "Your items",
+        remove: "Remove",
+        continueShopping: "Continue shopping",
+        orderSummary: "Order summary",
+        subtotal: "Subtotal",
+        shipping: "Shipping",
+        proceedCheckout: "Proceed to checkout",
+        checkoutPaymentNote: "Payment details will be collected at checkout.",
         updating: "Updating…",
         cartUpdated: "Cart updated.",
         savingQuantity: "Saving your latest quantity…",
-        free: "FREE",
         freeShippingUnlocked: "✓ You've unlocked free shipping!",
         addMoreForShipping: "Add {amount} more for free shipping.",
         invalidQuantity: "Enter a quantity from {min} to {max}.",
         updateError: "Could not update this quantity. Please try again.",
 
+        // Checkout
+        almostThere: "ALMOST THERE",
+        checkoutHeading: "Complete your order.",
+        checkoutDescription: "Add your delivery details and choose a payment method.",
+        shippingInformation: "Shipping information",
+        fullName: "Full name",
+        yourFullName: "Your full name",
+        emailAddress: "Email address",
+        phoneNumber: "Phone number",
+        phonePlaceholder: "Your phone number",
+        city: "City",
+        yourCity: "Your city",
+        deliveryAddress: "Delivery address",
+        addressPlaceholder: "Your full delivery address",
+        orderNotes: "Order notes",
+        orderNotesPlaceholder: "Any additional information? (Optional)",
+        paymentMethod: "Payment method",
+        choosePaymentMethod: "Choose a payment method",
+        cashOnDelivery: "Cash on delivery",
+        creditDebitCard: "Credit / Debit Card",
+        mobileWallet: "Mobile Wallet",
+        cardholderName: "Cardholder name",
+        cardholderPlaceholder: "Name on card",
+        cardNumber: "Card number",
+        expiryMonth: "Expiry month",
+        expiryYear: "Expiry year",
+        walletProvider: "Wallet provider",
+        chooseWallet: "Choose your wallet",
+        walletPhone: "Wallet phone number",
+        onlinePaymentsNotice: "Online payment information is collected for this coursework checkout experience.",
+        paymentDisclaimer: "No real online payment is processed.",
+        placeOrder: "Place order",
+        yourOrder: "Your order",
+        paymentDisclaimerShort: "No real payment is processed.",
+
+        // Success
+        thankYouNOVA: "THANK YOU FOR SHOPPING NOVA",
+        orderSuccessHeading: "It's officially",
+        yours: "yours.",
+        orderSuccessDescription: "Your order has been placed successfully. No real shipment is arranged and no online payment is processed.",
+        orderReference: "ORDER REFERENCE",
+        orderTotal: "Order total",
+        keepExploring: "Keep exploring",
+
+        // Profile
+        yourNovaAccount: "YOUR NOVA ACCOUNT",
+        my: "My",
+        profile: "profile.",
+        profileIntro: "Keep your contact details up to date.",
+        saveChanges: "Save changes",
+        viewMyOrders: "View my orders",
+
+        // Orders
+        ordersIntro: "A little history of the things you picked.",
+        noOrdersYet: "No orders yet",
+        noOrdersDescription: "When you place an order, it will show up here.",
+        exploreShop: "Explore the shop",
+        backToProfile: "Back to profile",
+
+        // Login
+        goodToSeeYouAgain: "GOOD TO SEE YOU AGAIN",
+        welcome: "Welcome",
+        back: "back.",
+        loginIntro: "Log in to view your profile and order history.",
+        usernameOrEmail: "Username or email",
+        yourUsernameOrEmail: "Your username or email",
+        password: "Password",
+        yourPassword: "Your password",
+        accountType: "Account type",
+        normalUser: "Normal user",
+        keepSignedIn: "Keep me signed in for this session",
+        newToNova: "New to NOVA?",
+        createAccount: "Create an account",
+
+        // Register
+        welcomeToNova: "WELCOME TO NOVA",
+        createYour: "Create your",
+        account: "account.",
+        registerIntro: "Save your details and keep track of your orders in one place.",
+        username: "Username",
+        chooseUsername: "Choose a username",
+        yourPhoneNumber: "Your phone number",
+        passwordPlaceholder: "At least 8 characters",
+        passwordRequirements: "Use 8 or more characters, including a number, uppercase and lowercase letters, and a special character.",
+        confirmPassword: "Confirm password",
+        repeatPassword: "Repeat your password",
+        alreadyHaveAccount: "Already have an account?",
+
+        // Admin dashboard
+        storeManagement: "STORE MANAGEMENT",
+        dashboard: "dashboard.",
+        addProduct: "+ Add product",
+        manageCategories: "Manage categories",
+        revenue: "REVENUE",
+        product: "Product",
+        actions: "Actions",
+        view: "View",
+        edit: "Edit",
+        delete: "Delete",
+        recentOrders: "Recent orders",
+        order: "Order",
+        productAction: "Add a",
+        addProductAction: "Add a",
+        editProductAction: "Edit",
+
+        // Admin product form
+        chooseCategory: "Choose a category",
+        priceWithCurrency: "Price ($)",
+        oldPrice: "Old price ($)",
+        imageUrl: "Image URL",
+        imageUrlPlaceholder: "https://...",
+        badge: "Badge",
+        featuredProduct: "Featured product",
+        productDescription: "Description",
+
+        // Admin categories
+        manage: "Manage",
+        addCategory: "Add category",
+        update: "Update",
+        renameUpdatesProducts: "Renaming this category also updates associated products.",
+
+        // Status values
+        newStatus: "New",
+        processingStatus: "Processing",
+        shippedStatus: "Shipped",
+        deliveredStatus: "Delivered",
+        cancelledStatus: "Cancelled",
+
+        // Theme
         switchToLight: "Switch to light mode",
         switchToDark: "Switch to dark mode",
 
+        // Password visibility
         showPassword: "Show password",
         hidePassword: "Hide password",
         showConfirmPassword: "Show confirm password",
@@ -78,10 +258,11 @@ const translations = {
     },
 
     ar: {
+        // General
         home: "الرئيسية",
         shop: "المتجر",
         admin: "الإدارة",
-        orders: "طلباتي",
+        orders: "الطلبات",
         login: "تسجيل الدخول",
         register: "إنشاء حساب",
         logout: "تسجيل الخروج",
@@ -97,16 +278,31 @@ const translations = {
         menu: "فتح القائمة",
         changeLanguage: "تغيير اللغة",
         toggleTheme: "تغيير الوضع الليلي",
+        save: "حفظ",
+        cancel: "إلغاء",
+        name: "الاسم",
+        description: "الوصف",
+        category: "القسم",
+        price: "السعر",
+        stock: "المخزون",
+        rating: "التقييم",
+        products: "المنتجات",
+        customer: "العميل",
+        total: "الإجمالي",
+        status: "الحالة",
+        date: "التاريخ",
+        details: "التفاصيل.",
+        quantity: "الكمية",
+        quantityShort: "الكمية:",
+        items: "منتج",
+        free: "مجاني",
 
+        // Product cards and details
         addFavorite: "أضف إلى المفضلة",
         removeFavorite: "إزالة من المفضلة",
         addToBag: "أضف إلى السلة",
-        quantity: "الكمية",
         inStock: "● متوفر وجاهز للشحن",
         outOfStock: "● غير متوفر",
-        stock: "المخزون",
-        save: "حفظ",
-
         noReviews: "لا توجد مراجعات حتى الآن",
         noReviewsYet: "لا توجد مراجعات حتى الآن",
         noReviewsFirst: "لا توجد مراجعات حتى الآن. كن أول من يراجع هذا المنتج.",
@@ -116,7 +312,6 @@ const translations = {
         customerVoices: "آراء العملاء",
         reviews: "المراجعات",
         reviewCount: "مراجعات",
-        rating: "التقييم",
         chooseStars: "اختر تقييمك",
         yourReview: "مراجعتك",
         reviewPlaceholder: "شاركنا تجربتك مع هذا المنتج...",
@@ -126,24 +321,190 @@ const translations = {
         reviewedProduct: "لقد أضفت مراجعة لهذا المنتج بالفعل.",
         signIn: "تسجيل الدخول",
         toWriteReview: "لكتابة مراجعة أو التصويت.",
-
         moreToExplore: "اكتشف المزيد",
         moreTo: "المزيد من",
         youMayAlsoLove: "قد يعجبك أيضًا",
         perks: "مميزات المنتج",
+        saveProduct: "حفظ المنتج",
+        editProduct: "تعديل المنتج",
+        backToDashboard: "العودة إلى لوحة التحكم",
 
+        // Shop
+        shopBreadcrumb: "المتجر",
+        shopHeading: "اعثر على منتجك المفضل القادم.",
+        shopDescription: "اكتشف منتجات مختارة بعناية لتناسب حياتك اليومية.",
+        categories: "الأقسام",
+        filterNote: "اعثر على ما تبحث عنه بسهولة.",
+        freeShippingNote: "شحن مجاني للطلبات التي تزيد عن 200 دولار.",
+        searchCollection: "ابحث في المنتجات...",
+        sortProducts: "ترتيب المنتجات",
+        featured: "مميز",
+        priceLowHigh: "السعر: من الأقل للأعلى",
+        priceHighLow: "السعر: من الأعلى للأقل",
+        nameAZ: "الاسم: من أ إلى ي",
+        under200: "أقل من 200 دولار",
+        over200: "200 دولار فأكثر",
+        searchButton: "بحث",
+        noProductsFound: "لم يتم العثور على منتجات",
+        tryAnotherSearch: "جرّب بحثًا آخر أو غيّر خيارات التصفية.",
+        browseAll: "عرض كل المنتجات",
+
+        // Cart
+        yourSelection: "اختياراتك",
+        shoppingBagHeading: "سلة التسوق الخاصة بك.",
+        shoppingBagDescription: "كل المنتجات التي اخترتها في مكان واحد.",
+        emptyBag: "سلتك فارغة.",
+        emptyBagDescription: "يبدو أنك لم تضف أي منتجات بعد.",
+        exploreCollection: "استكشف المنتجات",
+        yourItems: "منتجاتك",
+        remove: "إزالة",
+        continueShopping: "متابعة التسوق",
+        orderSummary: "ملخص الطلب",
+        subtotal: "المجموع الفرعي",
+        shipping: "الشحن",
+        proceedCheckout: "إتمام الشراء",
+        checkoutPaymentNote: "سيتم إدخال تفاصيل الدفع في صفحة إتمام الطلب.",
         updating: "جارٍ التحديث…",
         cartUpdated: "تم تحديث السلة.",
         savingQuantity: "جارٍ حفظ الكمية الجديدة…",
-        free: "مجاني",
         freeShippingUnlocked: "✓ لقد حصلت على الشحن المجاني!",
         addMoreForShipping: "أضف منتجات بقيمة {amount} للحصول على الشحن المجاني.",
         invalidQuantity: "أدخل كمية من {min} إلى {max}.",
         updateError: "تعذر تحديث الكمية. حاول مرة أخرى.",
 
+        // Checkout
+        almostThere: "أوشكت على الانتهاء",
+        checkoutHeading: "أكمل طلبك.",
+        checkoutDescription: "أدخل بيانات التوصيل واختر طريقة الدفع.",
+        shippingInformation: "بيانات التوصيل",
+        fullName: "الاسم بالكامل",
+        yourFullName: "اكتب اسمك بالكامل",
+        emailAddress: "البريد الإلكتروني",
+        phoneNumber: "رقم الهاتف",
+        phonePlaceholder: "اكتب رقم هاتفك",
+        city: "المدينة",
+        yourCity: "اكتب مدينتك",
+        deliveryAddress: "عنوان التوصيل",
+        addressPlaceholder: "اكتب عنوان التوصيل بالكامل",
+        orderNotes: "ملاحظات الطلب",
+        orderNotesPlaceholder: "هل لديك أي معلومات إضافية؟ (اختياري)",
+        paymentMethod: "طريقة الدفع",
+        choosePaymentMethod: "اختر طريقة الدفع",
+        cashOnDelivery: "الدفع عند الاستلام",
+        creditDebitCard: "بطاقة ائتمان أو خصم",
+        mobileWallet: "محفظة إلكترونية",
+        cardholderName: "اسم صاحب البطاقة",
+        cardholderPlaceholder: "الاسم المكتوب على البطاقة",
+        cardNumber: "رقم البطاقة",
+        expiryMonth: "شهر الانتهاء",
+        expiryYear: "سنة الانتهاء",
+        walletProvider: "مقدم خدمة المحفظة",
+        chooseWallet: "اختر محفظتك",
+        walletPhone: "رقم هاتف المحفظة",
+        onlinePaymentsNotice: "يتم جمع بيانات الدفع ضمن تجربة إتمام الشراء الخاصة بالمشروع الدراسي.",
+        paymentDisclaimer: "لا تتم معالجة أي مدفوعات إلكترونية حقيقية.",
+        placeOrder: "تأكيد الطلب",
+        yourOrder: "طلبك",
+        paymentDisclaimerShort: "لا تتم معالجة أي مدفوعات حقيقية.",
+
+        // Success
+        thankYouNOVA: "شكرًا لتسوقك من NOVA",
+        orderSuccessHeading: "أصبح الآن",
+        yours: "ملكك.",
+        orderSuccessDescription: "تم تسجيل طلبك بنجاح. لا يتم ترتيب شحنة حقيقية ولا تتم معالجة أي مدفوعات إلكترونية.",
+        orderReference: "رقم الطلب",
+        orderTotal: "إجمالي الطلب",
+        keepExploring: "واصل الاستكشاف",
+
+        // Profile
+        yourNovaAccount: "حسابك في NOVA",
+        my: "ملفي",
+        profile: "الشخصي.",
+        profileIntro: "حافظ على تحديث بيانات التواصل الخاصة بك.",
+        saveChanges: "حفظ التغييرات",
+        viewMyOrders: "عرض طلباتي",
+
+        // Orders
+        ordersIntro: "سجل بسيط بالمنتجات التي اخترتها.",
+        noOrdersYet: "لا توجد طلبات حتى الآن",
+        noOrdersDescription: "عندما تقوم بإنشاء طلب، سيظهر هنا.",
+        exploreShop: "استكشف المتجر",
+        backToProfile: "العودة إلى الملف الشخصي",
+
+        // Login
+        goodToSeeYouAgain: "سعداء برؤيتك مجددًا",
+        welcome: "مرحبًا",
+        back: "بعودتك.",
+        loginIntro: "سجّل الدخول لعرض ملفك الشخصي وسجل طلباتك.",
+        usernameOrEmail: "اسم المستخدم أو البريد الإلكتروني",
+        yourUsernameOrEmail: "اكتب اسم المستخدم أو البريد الإلكتروني",
+        password: "كلمة المرور",
+        yourPassword: "اكتب كلمة المرور",
+        accountType: "نوع الحساب",
+        normalUser: "مستخدم عادي",
+        keepSignedIn: "الاحتفاظ بتسجيل الدخول لهذه الجلسة",
+        newToNova: "جديد في NOVA؟",
+        createAccount: "أنشئ حسابًا",
+
+        // Register
+        welcomeToNova: "مرحبًا بك في NOVA",
+        createYour: "أنشئ",
+        account: "حسابك.",
+        registerIntro: "احفظ بياناتك وتابع طلباتك من مكان واحد.",
+        username: "اسم المستخدم",
+        chooseUsername: "اختر اسم مستخدم",
+        yourPhoneNumber: "اكتب رقم هاتفك",
+        passwordPlaceholder: "8 أحرف على الأقل",
+        passwordRequirements: "استخدم 8 أحرف أو أكثر، مع رقم وحروف كبيرة وصغيرة ورمز خاص.",
+        confirmPassword: "تأكيد كلمة المرور",
+        repeatPassword: "أعد كتابة كلمة المرور",
+        alreadyHaveAccount: "لديك حساب بالفعل؟",
+
+        // Admin dashboard
+        storeManagement: "إدارة المتجر",
+        dashboard: "لوحة التحكم.",
+        addProduct: "+ إضافة منتج",
+        manageCategories: "إدارة الأقسام",
+        revenue: "الإيرادات",
+        product: "المنتج",
+        actions: "الإجراءات",
+        view: "عرض",
+        edit: "تعديل",
+        delete: "حذف",
+        recentOrders: "أحدث الطلبات",
+        order: "الطلب",
+        productAction: "إضافة",
+        addProductAction: "إضافة",
+        editProductAction: "تعديل",
+
+        // Admin product form
+        chooseCategory: "اختر قسمًا",
+        priceWithCurrency: "السعر ($)",
+        oldPrice: "السعر القديم ($)",
+        imageUrl: "رابط الصورة",
+        imageUrlPlaceholder: "https://...",
+        badge: "شارة المنتج",
+        featuredProduct: "منتج مميز",
+        productDescription: "الوصف",
+
+        // Admin categories
+        manage: "إدارة",
+        addCategory: "إضافة قسم",
+        update: "تحديث",
+        renameUpdatesProducts: "تغيير اسم القسم يحدّث الأقسام المرتبطة بالمنتجات أيضًا.",
+
+        // Status values
+        newStatus: "جديد",
+        processingStatus: "قيد التجهيز",
+        shippedStatus: "تم الشحن",
+        deliveredStatus: "تم التوصيل",
+        cancelledStatus: "ملغي",
+
+        // Theme
         switchToLight: "التبديل إلى الوضع الفاتح",
         switchToDark: "التبديل إلى الوضع الداكن",
 
+        // Password visibility
         showPassword: "إظهار كلمة المرور",
         hidePassword: "إخفاء كلمة المرور",
         showConfirmPassword: "إظهار تأكيد كلمة المرور",
@@ -206,6 +567,66 @@ const updateTranslatedText = (element, text) => {
 
 
 // ========================================
+// ORDER STATUS TRANSLATION
+// ========================================
+
+const getStatusTranslationKey = (status) => {
+    const keys = {
+        New: 'newStatus',
+        Processing: 'processingStatus',
+        Shipped: 'shippedStatus',
+        Delivered: 'deliveredStatus',
+        Cancelled: 'cancelledStatus'
+    };
+
+    return keys[status] ?? null;
+};
+
+const translateOrderStatuses = (dictionary) => {
+    document.querySelectorAll('[data-order-status]').forEach((element) => {
+        const status = element.dataset.orderStatus;
+        const key = getStatusTranslationKey(status);
+
+        if (key && dictionary[key]) {
+            element.textContent = dictionary[key];
+        }
+    });
+
+    document.querySelectorAll('[data-order-status-option]').forEach((element) => {
+        const status = element.dataset.orderStatusOption;
+        const key = getStatusTranslationKey(status);
+
+        if (key && dictionary[key]) {
+            element.textContent = dictionary[key];
+        }
+    });
+};
+
+
+// ========================================
+// PAYMENT METHOD TRANSLATION
+// ========================================
+
+const translatePaymentMethods = (dictionary) => {
+    document.querySelectorAll('[data-payment-method]').forEach((element) => {
+        const method = element.dataset.paymentMethod;
+
+        const methods = {
+            Cash: 'cashOnDelivery',
+            Card: 'creditDebitCard',
+            Wallet: 'mobileWallet'
+        };
+
+        const key = methods[method];
+
+        if (key && dictionary[key]) {
+            element.textContent = dictionary[key];
+        }
+    });
+};
+
+
+// ========================================
 // APPLY LANGUAGE
 // ========================================
 
@@ -223,6 +644,16 @@ const applyLanguage = (language) => {
         if (dictionary[key] !== undefined) {
             updateTranslatedText(element, dictionary[key]);
         }
+    });
+
+    // Dynamic add/edit product heading
+    document.querySelectorAll('[data-i18n="productAction"]').forEach((element) => {
+        const isNew = element.dataset.isNew === 'True' ||
+            element.dataset.isNew === 'true';
+
+        element.textContent = isNew
+            ? dictionary.addProductAction
+            : dictionary.editProductAction;
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
@@ -248,6 +679,9 @@ const applyLanguage = (language) => {
             element.setAttribute('aria-label', dictionary[key]);
         }
     });
+
+    translateOrderStatuses(dictionary);
+    translatePaymentMethods(dictionary);
 
     const languageButton = document.getElementById('languageBtn');
 
