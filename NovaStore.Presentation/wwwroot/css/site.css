@@ -258,3 +258,492 @@ input[type="password"]::-ms-clear {
         height: clamp(250px, 45svh, 350px);
     }
 }
+
+/* =========================================
+   NOVA - DARK MODE & LIGHT MODE
+========================================= */
+
+/* Light Mode - Default */
+:root {
+    color-scheme: light;
+
+    --ink: #171b17;
+    --muted: #747970;
+    --cream: #f7f7f1;
+    --line: #e5e7de;
+    --accent: #d8ef80;
+    --dark: #19221b;
+
+    --page-bg: #ffffff;
+    --surface-bg: #ffffff;
+    --card-bg: #f7f7f1;
+    --input-bg: #ffffff;
+    --text-main: #171b17;
+    --border-main: #e5e7de;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink: #f1f3ed;
+    --muted: #a5ada1;
+    --cream: #242a25;
+    --line: #3b443d;
+    --accent: #d8ef80;
+    --dark: #111813;
+
+    --page-bg: #171b18;
+    --surface-bg: #202620;
+    --card-bg: #252d27;
+    --input-bg: #252d27;
+    --text-main: #f1f3ed;
+    --border-main: #3b443d;
+}
+
+/* Main */
+body {
+    background: var(--page-bg);
+    color: var(--text-main);
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.header {
+    background: var(--surface-bg);
+    border-color: var(--border-main);
+}
+
+.navsearch {
+    border-color: var(--border-main);
+}
+
+.navsearch input {
+    background: transparent;
+    color: var(--text-main);
+}
+
+.navsearch input::placeholder {
+    color: var(--muted);
+}
+
+/* Navigation */
+.navlinks a,
+.account-link,
+.logout-form button {
+    color: var(--text-main);
+}
+
+.mobile-nav {
+    background: var(--surface-bg);
+    border-color: var(--border-main);
+}
+
+.hamburger {
+    color: var(--text-main);
+}
+
+/* Hero and banners */
+.hero,
+.page-banner {
+    background: var(--card-bg);
+}
+
+.hero-copy > p,
+.page-banner p {
+    color: var(--muted);
+}
+
+.hero-image-tag {
+    background: var(--surface-bg);
+    color: var(--text-main);
+}
+
+.hero-image-tag small {
+    color: var(--muted);
+}
+
+/* Benefits and sections */
+.benefits {
+    border-color: var(--border-main);
+}
+
+.benefits > div {
+    border-color: var(--border-main);
+}
+
+.benefits small {
+    color: var(--muted);
+}
+
+/* Product cards */
+.product-photo {
+    background: var(--card-bg);
+}
+
+.product-badge,
+.view-pill {
+    background: var(--surface-bg);
+    color: var(--text-main);
+}
+
+.product-meta {
+    color: var(--muted);
+}
+
+.product-title {
+    color: var(--text-main);
+}
+
+.prices del {
+    color: var(--muted);
+}
+
+.add-round {
+    background: var(--surface-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+/* Shop */
+.filters > a {
+    border-color: var(--border-main);
+}
+
+.filter-note {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.shop-toolbar select,
+.search-field {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.shop-toolbar select option {
+    background: var(--surface-bg);
+    color: var(--text-main);
+}
+
+/* Product details */
+.detail-photo {
+    background: var(--card-bg);
+}
+
+.detail-info {
+    color: var(--text-main);
+}
+
+.detail-description,
+.detail-rating,
+.breadcrumbs {
+    color: var(--muted);
+}
+
+.detail-rule {
+    border-color: var(--border-main);
+}
+
+.buy-row input {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.detail-favorite-form .favorite-btn {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+/* Cart */
+.cart-item {
+    border-color: var(--border-main);
+}
+
+.cart-name {
+    color: var(--text-main);
+}
+
+.qty-form input {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.summary {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.summary-total {
+    border-color: var(--border-main);
+}
+
+/* Checkout */
+.form-grid input,
+.form-grid textarea,
+.form-grid select,
+.admin-login input {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+    color: var(--muted);
+}
+
+.payment-notice {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.payment-notice p {
+    color: var(--muted);
+}
+
+.checkout-line {
+    border-color: var(--border-main);
+}
+
+/* Empty and success pages */
+.empty p,
+.success > p {
+    color: var(--muted);
+}
+
+.success-card {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.success-card > div {
+    border-color: var(--border-main);
+}
+
+/* Account pages */
+.account-page {
+    background: var(--page-bg);
+}
+
+.account-card {
+    background: var(--surface-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.account-form input:not([type="checkbox"]),
+.account-form select {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-main);
+}
+
+.account-form input::placeholder {
+    color: var(--muted);
+}
+
+.account-intro,
+.account-switch {
+    color: var(--muted);
+}
+
+.orders-empty {
+    background: var(--card-bg);
+}
+
+.order-card {
+    border-color: var(--border-main);
+}
+
+.order-card-meta {
+    border-color: var(--border-main);
+    color: var(--muted);
+}
+
+.order-card-meta strong {
+    color: var(--text-main);
+}
+
+/* Admin */
+.stats > div {
+    background: var(--card-bg);
+}
+
+.admin-table th,
+.admin-table td {
+    border-color: var(--border-main);
+}
+
+.admin-table td {
+    color: var(--text-main);
+}
+
+/* Reviews */
+.review-card {
+    border-color: var(--border-main);
+}
+
+.review-byline time {
+    color: var(--muted);
+}
+
+/* Password fields */
+.password-toggle {
+    color: var(--muted);
+}
+
+.password-toggle:hover {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+/* Favorites */
+.favorite-btn {
+    background: var(--surface-bg);
+}
+
+/* Newsletter */
+html[data-theme="dark"] .newsletter {
+    background: #303a2b;
+    color: #f1f3ed;
+}
+
+html[data-theme="dark"] .newsletter p {
+    color: #c2cbb8;
+}
+
+/* Footer */
+.footer {
+    background: #17221a;
+    color: #ffffff;
+}
+
+/* Toast */
+.toast {
+    background: var(--dark);
+    color: #ffffff;
+}
+
+/* Theme and language buttons */
+.preferences {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preference-btn {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--border-main);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.preference-btn:hover {
+    border-color: #9bc646;
+    transform: translateY(-2px);
+}
+
+.preference-btn:focus-visible {
+    outline: 2px solid #9bc646;
+    outline-offset: 3px;
+}
+
+/* RTL support */
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+html[dir="rtl"] .nav,
+html[dir="rtl"] .navright,
+html[dir="rtl"] .navlinks,
+html[dir="rtl"] .preferences {
+    direction: rtl;
+}
+
+html[dir="rtl"] .footer-bottom,
+html[dir="rtl"] .section-heading,
+html[dir="rtl"] .product-bottom {
+    direction: rtl;
+}
+
+html[dir="rtl"] .hero-image-tag {
+    direction: rtl;
+    left: 60px;
+    right: -35px;
+}
+
+html[dir="rtl"] .hero-orbit {
+    right: auto;
+    left: -25px;
+}
+
+html[dir="rtl"] .product-badge,
+html[dir="rtl"] .view-pill {
+    left: auto;
+    right: 14px;
+}
+
+html[dir="rtl"] .favorite-form {
+    right: auto;
+    left: 14px;
+}
+
+html[dir="rtl"] .cartcount {
+    right: auto;
+    left: -13px;
+}
+
+html[dir="rtl"] .password-field input {
+    padding-right: 15px !important;
+    padding-left: 48px !important;
+}
+
+html[dir="rtl"] .password-toggle {
+    right: auto;
+    left: 8px;
+}
+
+html[dir="rtl"] .hero-image-tag {
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .footer-top {
+    direction: rtl;
+}
+
+html[dir="rtl"] .mobile-nav {
+    align-items: flex-start;
+}
+
+@media (max-width: 800px) {
+    .preferences {
+        gap: 5px;
+    }
+
+    .preference-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+    }
+
+    html[dir="rtl"] .hero-image-tag {
+        left: 25px;
+        right: -12px;
+    }
+
+    html[dir="rtl"] .hero-orbit {
+        left: -13px;
+    }
+}
