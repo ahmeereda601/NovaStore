@@ -13,7 +13,8 @@ builder.Services.AddDataProtection()
         new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys"))
     );
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddViewOptions(options => options.HtmlHelperOptions.ClientValidationEnabled = false);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
