@@ -886,3 +886,46 @@ html[data-theme="dark"] ::selection {
     background: #9bc646;
     color: #19221b;
 }
+html[data-theme="dark"] .sale,
+html[data-theme="dark"] .order-status {
+    background: #303a2b;
+    color: #d8ef80;
+    border: 1px solid #556b3d;
+}
+
+html[data-theme="dark"] .avatars span:nth-child(1),
+html[data-theme="dark"] .avatars span:nth-child(2),
+html[data-theme="dark"] .avatars span:nth-child(3) {
+    color: #19221b;
+}
+
+html[data-theme="dark"] .remove-btn {
+    background: #331f1e;
+    border-color: #633834;
+    color: #ff9488;
+}
+
+html[data-theme="dark"] .remove-btn:hover,
+html[data-theme="dark"] .remove-btn:focus-visible {
+    background: #a74336;
+    border-color: #c96c5e;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .detail-favorite-form .favorite-btn:hover {
+    background: #48272b;
+    color: #ff7777;
+    border-color: #754047;
+}
+
+html[data-theme="dark"] .account-switch a,
+html[data-theme="dark"] .admin-table a,
+html[data-theme="dark"] .admin-table button {
+    color: #d8ef80;
+}
+
+html[data-theme="dark"] .validation,
+html[data-theme="dark"] .field-error,
+html[data-theme="dark"] .reviews-section .validation {
+    color: #ff8a7a;
+}
