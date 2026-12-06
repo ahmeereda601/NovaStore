@@ -18,7 +18,7 @@
             Log in to view your profile and order history.
         </p>
 
-        <form asp-action="Login" method="post" class="account-form" id="loginForm">
+        <form asp-action="Login" method="post" class="account-form" id="loginForm" novalidate>
             <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
 
             <div asp-validation-summary="ModelOnly" class="validation"></div>
