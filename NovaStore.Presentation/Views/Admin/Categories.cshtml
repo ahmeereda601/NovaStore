@@ -27,18 +27,18 @@
         <p class="validation">@error</p>
     }
 
-    <form asp-action="AddCategory" method="post" class="checkout-form">
+    <form asp-action="AddCategory" method="post" class="checkout-form" novalidate>
         <h2 data-i18n="addCategory">Add category</h2>
 
         <div class="form-grid">
             <label>
                 <span data-i18n="name">Name</span>
-                <input name="Name" maxlength="80" required />
+                <input name="Name" />
             </label>
 
             <label>
                 <span data-i18n="description">Description</span>
-                <input name="Description" maxlength="300" />
+                <input name="Description" />
             </label>
         </div>
 
@@ -68,17 +68,14 @@
 
                     <tr>
                         <td>
-                            <form asp-action="EditCategory" method="post" class="inline">
+                            <form asp-action="EditCategory" method="post" class="inline" novalidate>
                                 <input type="hidden" name="Id" value="@category.Id" />
 
                                 <input name="Name"
-                                       value="@category.Name"
-                                       maxlength="80"
-                                       required />
+                                       value="@category.Name" />
 
                                 <input name="Description"
-                                       value="@category.Description"
-                                       maxlength="300" />
+                                       value="@category.Description" />
 
                                 <button type="submit" data-i18n="save">Save</button>
                             </form>
