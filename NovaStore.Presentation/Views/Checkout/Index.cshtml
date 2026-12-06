@@ -104,7 +104,8 @@
             <div class="field">
                 <label asp-for="Email" data-i18n="emailAddress">Email address</label>
                 <input asp-for="Email"
-                       type="email"
+                       type="text"
+                       inputmode="email"
                        placeholder="you@example.com" />
                 <span asp-validation-for="Email" class="field-error"></span>
             </div>
@@ -182,7 +183,6 @@
                     </label>
                     <input asp-for="CardNumber"
                            placeholder="XXXX XXXX XXXX XXXX"
-                           maxlength="19"
                            inputmode="numeric"
                            autocomplete="off" />
                     <span asp-validation-for="CardNumber" class="field-error"></span>
@@ -192,7 +192,6 @@
                     <label asp-for="ExpiryMonth" data-i18n="expiryMonth">Expiry month</label>
                     <input asp-for="ExpiryMonth"
                            placeholder="MM"
-                           maxlength="2"
                            inputmode="numeric" />
                     <span asp-validation-for="ExpiryMonth" class="field-error"></span>
                 </div>
@@ -201,7 +200,6 @@
                     <label asp-for="ExpiryYear" data-i18n="expiryYear">Expiry year</label>
                     <input asp-for="ExpiryYear"
                            placeholder="YY"
-                           maxlength="2"
                            inputmode="numeric" />
                     <span asp-validation-for="ExpiryYear" class="field-error"></span>
                 </div>
@@ -211,7 +209,6 @@
                     <input asp-for="CVV"
                            type="password"
                            placeholder="XXX"
-                           maxlength="3"
                            inputmode="numeric"
                            autocomplete="off" />
                     <span asp-validation-for="CVV" class="field-error"></span>
@@ -320,6 +317,8 @@
 
     const cardNumberInput = document.getElementById("CardNumber");
     const cvvInput = document.getElementById("CVV");
+    const expiryMonthInput = document.getElementById("ExpiryMonth");
+    const expiryYearInput = document.getElementById("ExpiryYear");
 
     function updatePaymentFields() {
         cardFields.style.display =
@@ -342,6 +341,12 @@
     // Allow exactly three numeric digits in the CVV field.
     cvvInput.addEventListener("input", function () {
         this.value = this.value.replace(/\D/g, "").slice(0, 3);
+    });
+
+    [expiryMonthInput, expiryYearInput].forEach((input) => {
+        input.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 2);
+        });
     });
 
     function showError(input, message) {
