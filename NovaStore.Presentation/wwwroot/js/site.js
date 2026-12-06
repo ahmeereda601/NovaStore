@@ -1029,9 +1029,11 @@ if (cart) {
         const item = input.closest('[data-cart-item]');
         const status = item?.querySelector('[data-quantity-status]');
 
-        const quantity = Number.parseInt(input.value, 10);
-        const minimum = Number.parseInt(input.min, 10) || 1;
-        const maximum = Number.parseInt(input.max, 10);
+        const quantity = /^\d+$/.test(input.value.trim())
+            ? Number.parseInt(input.value, 10)
+            : NaN;
+        const minimum = Number.parseInt(input.dataset.minimum, 10) || 1;
+        const maximum = Number.parseInt(input.dataset.maximum, 10);
 
         const previous = Number.parseInt(
             input.dataset.savedQuantity ?? input.defaultValue,
@@ -1169,16 +1171,15 @@ if (cart) {
             });
 
             const changedInput = quantityInputs.find((quantityInput) => {
-                const current = Number.parseInt(
-                    quantityInput.value,
-                    10
-                );
+                const current = /^\d+$/.test(quantityInput.value.trim())
+                    ? Number.parseInt(quantityInput.value, 10)
+                    : NaN;
 
                 const minimum =
-                    Number.parseInt(quantityInput.min, 10) || 1;
+                    Number.parseInt(quantityInput.dataset.minimum, 10) || 1;
 
                 const maximum =
-                    Number.parseInt(quantityInput.max, 10);
+                    Number.parseInt(quantityInput.dataset.maximum, 10);
 
                 const saved = Number.parseInt(
                     quantityInput.dataset.savedQuantity ??

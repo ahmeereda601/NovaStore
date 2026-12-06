@@ -18,7 +18,7 @@
             Save your details and keep track of your orders in one place.
         </p>
 
-        <form asp-action="Register" method="post" class="account-form" id="registerForm">
+        <form asp-action="Register" method="post" class="account-form" id="registerForm" novalidate>
             <div asp-validation-summary="ModelOnly" class="validation"></div>
 
             <label asp-for="FullName" data-i18n="fullName">Full name</label>
@@ -37,6 +37,8 @@
 
             <label asp-for="Email" data-i18n="emailAddress">Email address</label>
             <input asp-for="Email"
+                   type="text"
+                   inputmode="email"
                    autocomplete="email"
                    placeholder="you@example.com" />
             <span asp-validation-for="Email" class="field-error"></span>

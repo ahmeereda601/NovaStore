@@ -13,6 +13,8 @@ public class RegisterInput
     public string UserName { get; set; } = "";
 
     [Required, EmailAddress, StringLength(150)]
+    [RegularExpression(@"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$",
+        ErrorMessage = "Enter an email address with a domain and extension, such as name@domain.com.")]
     public string Email { get; set; } = "";
 
     [Required(ErrorMessage = "Please enter your phone number.")]
