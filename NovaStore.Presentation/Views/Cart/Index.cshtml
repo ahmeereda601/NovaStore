@@ -79,6 +79,7 @@
                             <form asp-action="Update"
                                   method="post"
                                   class="qty-form"
+                                  novalidate
                                   data-quantity-form>
 
                                 <input type="hidden"
@@ -91,9 +92,9 @@
                                 </label>
 
                                 <input id="quantity-@item.Product.Id"
-                                       type="number"
-                                       min="1"
-                                       max="@item.Product.Stock"
+                                       type="text"
+                                       data-minimum="1"
+                                       data-maximum="@item.Product.Stock"
                                        name="quantity"
                                        value="@item.Quantity"
                                        inputmode="numeric"

@@ -103,6 +103,7 @@
             <form asp-controller="Cart"
                   asp-action="Add"
                   method="post"
+                  novalidate
                   class="detail-form">
 
                 @Html.AntiForgeryToken()
@@ -114,10 +115,9 @@
                 <div class="buy-row">
 
                     <input id="qty"
-                           type="number"
+                           type="text"
                            name="quantity"
-                           min="1"
-                           max="@product.Stock"
+                           inputmode="numeric"
                            value="1" />
 
                     <button class="btn btn-dark"
@@ -232,6 +232,7 @@
             <form asp-action="AddReview"
                   method="post"
                   class="checkout-form review-form"
+                  novalidate
                   id="review-form">
 
                 @Html.AntiForgeryToken()
@@ -270,7 +271,6 @@
 
                     <textarea name="Text"
                               rows="4"
-                              maxlength="2000"
                               placeholder="Share your experience (3–2,000 characters)"
                               data-i18n-placeholder="reviewPlaceholder">@Model.ReviewInput.Text</textarea>
                 </label>
