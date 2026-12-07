@@ -1,4 +1,3 @@
-```csharp
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using NovaStore.DataAccess.Models;
