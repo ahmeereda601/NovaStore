@@ -10,6 +10,8 @@ namespace NovaStore.Presentation.Controllers;
 
 public class ShopController : Controller
 {
+    private const decimal PriceFilterLimit = 2000m;
+
     private readonly IStoreService _store;
     private readonly IUserService _users;
 
@@ -32,9 +34,9 @@ public class ShopController : Controller
                 x.Description.Contains(q, StringComparison.OrdinalIgnoreCase));
 
         if (sort == "under")
-            all = all.Where(x => x.Price < 200);
+            all = all.Where(x => x.Price < PriceFilterLimit);
         else if (sort == "over")
-            all = all.Where(x => x.Price > 200);
+            all = all.Where(x => x.Price > PriceFilterLimit);
 
         all = sort switch
         {
