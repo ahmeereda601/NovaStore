@@ -1,4 +1,3 @@
-
 @model CheckoutInput
 
 @{
@@ -243,9 +242,12 @@
                     </label>
 
                     <input asp-for="WalletPhone"
-                           placeholder="01xxxxxxxxx"
-                           data-i18n-placeholder="phonePlaceholder"
-                           inputmode="numeric" />
+                           type="tel"
+                           placeholder="01 xxx xxx xxx"
+                           inputmode="numeric"
+                           maxlength="11"
+                           minlength="11"
+                           autocomplete="tel-national" />
 
                     <span asp-validation-for="WalletPhone" class="field-error"></span>
                 </div>
@@ -319,6 +321,7 @@
     const cvvInput = document.getElementById("CVV");
     const expiryMonthInput = document.getElementById("ExpiryMonth");
     const expiryYearInput = document.getElementById("ExpiryYear");
+    const walletPhoneInput = document.getElementById("WalletPhone");
 
     function updatePaymentFields() {
         cardFields.style.display =
@@ -347,6 +350,11 @@
         input.addEventListener("input", function () {
             this.value = this.value.replace(/\D/g, "").slice(0, 2);
         });
+    });
+
+    // Allow only 11 numeric digits in the wallet phone field.
+    walletPhoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 11);
     });
 
     function showError(input, message) {
@@ -454,7 +462,10 @@
             } else clearError(provider);
 
             if (!/^01[0125]\d{8}$/.test(walletPhone.value)) {
-                showError(walletPhone, "Enter a valid Egyptian phone number.");
+                showError(
+                    walletPhone,
+                    "Enter a valid 11-digit Egyptian wallet number starting with 01."
+                );
                 valid = false;
             } else clearError(walletPhone);
         }
