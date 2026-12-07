@@ -42,6 +42,7 @@ const translations = {
         quantityShort: "Qty:",
         items: "item(s)",
         free: "FREE",
+        currencyLabel: "EGP",
 
         // Home page
         heroEyebrow: "THE NEW STANDARD IN EVERYDAY",
@@ -350,6 +351,7 @@ const translations = {
         quantityShort: "الكمية:",
         items: "منتج",
         free: "مجاني",
+        currencyLabel: "ج.م",
 
         // Home page
         heroEyebrow: "المعيار الجديد للحياة اليومية",
