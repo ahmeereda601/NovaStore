@@ -1,10 +1,10 @@
-
+```cshtml
 @model List<CartDisplay>
 
 @{
     ViewData["Title"] = "Your bag";
     var subtotal = Model.Sum(x => x.Total);
-    var shipping = subtotal >= 200 ? 0 : 15;
+    var shipping = subtotal >= 1500 ? 0 : 15;
 }
 
 <section class="page-banner">
@@ -40,7 +40,7 @@
     {
         <div class="cart-layout"
              id="cart"
-             data-shipping-threshold="200"
+             data-shipping-threshold="1500"
              data-shipping-fee="15">
 
             <div>
@@ -74,7 +74,7 @@
                                 @item.Product.Name
                             </a>
 
-                            <b>$@item.Product.Price.ToString("0.00")</b>
+                            <b>@item.Product.Price.ToString("N2") ج.م</b>
 
                             <form asp-action="Update"
                                   method="post"
@@ -112,7 +112,7 @@
                         <div class="cart-item-end">
 
                             <b data-line-total>
-                                $@item.Total.ToString("0.00")
+                                @item.Total.ToString("N2") ج.م
                             </b>
 
                             <form asp-action="Remove"
@@ -152,25 +152,25 @@
 
                 <div>
                     <span data-i18n="subtotal">Subtotal</span>
-                    <b data-subtotal>$@subtotal.ToString("0.00")</b>
+                    <b data-subtotal>@subtotal.ToString("N2") ج.م</b>
                 </div>
 
                 <div>
                     <span data-i18n="shipping">Shipping</span>
                     <b data-shipping>
-                        @(shipping == 0 ? "FREE" : $"${shipping:0.00}")
+                        @(shipping == 0 ? "FREE" : $"{shipping:N2} ج.م")
                     </b>
                 </div>
 
                 <div class="summary-total">
                     <span data-i18n="total">Total</span>
-                    <b data-total>$@((subtotal + shipping).ToString("0.00"))</b>
+                    <b data-total>@((subtotal + shipping).ToString("N2")) ج.م</b>
                 </div>
 
                 <p data-shipping-message>
-                    @(subtotal >= 200
+                    @(subtotal >= 1500
                         ? "✓ You've unlocked free shipping!"
-                        : $"Add ${(200 - subtotal):0.00} more for free shipping.")
+                        : $"Add {(1500 - subtotal).ToString("N2")} ج.م more for free shipping.")
                 </p>
 
                 <a class="btn btn-dark full"
@@ -190,3 +190,4 @@
     }
 
 </div>
+```
