@@ -1,3 +1,4 @@
+```cshtml
 @model List<CartDisplay>
 
 @{
@@ -184,7 +185,8 @@
                     </b>
                 </div>
 
-                <p data-shipping-message>
+                <p data-shipping-message
+                   data-subtotal="@subtotal">
                     @(subtotal >= 1500
                         ? "✓ You've unlocked free shipping!"
                         : $"Add {(1500 - subtotal).ToString("N2")} EGP more for free shipping.")
@@ -207,3 +209,4 @@
     }
 
 </div>
+```
