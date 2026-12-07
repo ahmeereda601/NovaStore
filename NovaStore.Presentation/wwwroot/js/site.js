@@ -1,3 +1,4 @@
+```javascript
 // ========================================
 // NOVASTORE - LANGUAGE & THEME SETTINGS
 // ========================================
@@ -13,7 +14,7 @@ const translations = {
         register: "Register",
         logout: "Log out",
         favorites: "Favorites",
-        announcement: "Free shipping on orders over $200",
+        announcement: "Free shipping on orders over 1500 EGP",
         footerDescription: "Thoughtful essentials for everyday living.",
         explore: "Explore",
         allProducts: "All Products",
@@ -58,7 +59,7 @@ const translations = {
         scrollToExplore: "SCROLL TO EXPLORE ↓",
         thoughtfullyCurated: "Thoughtfully curated",
         onlyThingsWeLove: "Only the things we truly love",
-        freeShippingBenefit: "Free shipping over $200",
+        freeShippingBenefit: "Free shipping over 1500 EGP",
         deliveredDoorstep: "Delivered to your doorstep",
         madeForLifestyle: "Made for your lifestyle",
         qualityYouCanCount: "Quality you can count on",
@@ -116,8 +117,8 @@ const translations = {
         editProduct: "Edit product",
         backToDashboard: "Back to dashboard",
         perkQuality: "✧ Carefully curated quality",
-perkShipping: "↗ Free shipping over $200",
-perkEveryday: "♡ Made for everyday living",
+        perkShipping: "↗ Free shipping over 1500 EGP",
+        perkEveryday: "♡ Made for everyday living",
 
         // Shop
         shopBreadcrumb: "Shop",
@@ -125,15 +126,15 @@ perkEveryday: "♡ Made for everyday living",
         shopDescription: "Explore thoughtful essentials made for everyday living.",
         categories: "Categories",
         filterNote: "Find exactly what you're looking for.",
-        freeShippingNote: "Free shipping on orders over $200.",
+        freeShippingNote: "Free shipping on orders over 1500 EGP.",
         searchCollection: "Search the collection...",
         sortProducts: "Sort products",
         featured: "Featured",
         priceLowHigh: "Price: Low to High",
         priceHighLow: "Price: High to Low",
         nameAZ: "Name: A to Z",
-        under200: "Under $200",
-        over200: "$200 and above",
+        under200: "Under 2000 EGP",
+        over200: "2000 EGP and above",
         searchButton: "Search",
         noProductsFound: "No products found",
         tryAnotherSearch: "Try another search or adjust your filters.",
@@ -279,8 +280,8 @@ perkEveryday: "♡ Made for everyday living",
 
         // Admin product form
         chooseCategory: "Choose a category",
-        priceWithCurrency: "Price ($)",
-        oldPrice: "Old price ($)",
+        priceWithCurrency: "Price (EGP)",
+        oldPrice: "Old price (EGP)",
         imageUrl: "Image URL",
         imageUrlPlaceholder: "https://...",
         badge: "Badge",
@@ -321,7 +322,7 @@ perkEveryday: "♡ Made for everyday living",
         register: "إنشاء حساب",
         logout: "تسجيل الخروج",
         favorites: "المفضلة",
-        announcement: "شحن مجاني للطلبات التي تزيد عن 200 دولار",
+        announcement: "شحن مجاني للطلبات التي تزيد عن 1500 جنيه",
         footerDescription: "منتجات مختارة بعناية لتناسب حياتك اليومية.",
         explore: "استكشف",
         allProducts: "كل المنتجات",
@@ -366,7 +367,7 @@ perkEveryday: "♡ Made for everyday living",
         scrollToExplore: "مرر لاكتشاف المزيد ↓",
         thoughtfullyCurated: "اختيارات منتقاة بعناية",
         onlyThingsWeLove: "فقط المنتجات التي نحبها حقًا",
-        freeShippingBenefit: "شحن مجاني للطلبات فوق 200 دولار",
+        freeShippingBenefit: "شحن مجاني للطلبات فوق 1500 جنيه",
         deliveredDoorstep: "يصل إلى باب منزلك",
         madeForLifestyle: "مصمم ليناسب أسلوب حياتك",
         qualityYouCanCount: "جودة يمكنك الاعتماد عليها",
@@ -424,8 +425,8 @@ perkEveryday: "♡ Made for everyday living",
         editProduct: "تعديل المنتج",
         backToDashboard: "العودة إلى لوحة التحكم",
         perkQuality: "✧ جودة مختارة بعناية",
-perkShipping: "↗ شحن مجاني للطلبات فوق 200 دولار",
-perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
+        perkShipping: "↗ شحن مجاني للطلبات فوق 1500 جنيه",
+        perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
 
         // Shop
         shopBreadcrumb: "المتجر",
@@ -433,15 +434,15 @@ perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
         shopDescription: "اكتشف منتجات مختارة بعناية لتناسب حياتك اليومية.",
         categories: "الأقسام",
         filterNote: "اعثر على ما تبحث عنه بسهولة.",
-        freeShippingNote: "شحن مجاني للطلبات التي تزيد عن 200 دولار.",
+        freeShippingNote: "شحن مجاني للطلبات التي تزيد عن 1500 جنيه.",
         searchCollection: "ابحث في المنتجات...",
         sortProducts: "ترتيب المنتجات",
         featured: "مميز",
         priceLowHigh: "السعر: من الأقل للأعلى",
         priceHighLow: "السعر: من الأعلى للأقل",
         nameAZ: "الاسم: من أ إلى ي",
-        under200: "أقل من 200 دولار",
-        over200: "200 دولار فأكثر",
+        under200: "أقل من 2000 جنيه",
+        over200: "2000 جنيه فأكثر",
         searchButton: "بحث",
         noProductsFound: "لم يتم العثور على منتجات",
         tryAnotherSearch: "جرّب بحثًا آخر أو غيّر خيارات التصفية.",
@@ -587,8 +588,8 @@ perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
 
         // Admin product form
         chooseCategory: "اختر قسمًا",
-        priceWithCurrency: "السعر ($)",
-        oldPrice: "السعر القديم ($)",
+        priceWithCurrency: "السعر (ج.م)",
+        oldPrice: "السعر القديم (ج.م)",
         imageUrl: "رابط الصورة",
         imageUrlPlaceholder: "https://...",
         badge: "شارة المنتج",
@@ -732,6 +733,8 @@ const translatePaymentMethods = (dictionary) => {
         }
     });
 };
+
+
 // ========================================
 // PRODUCT BADGE TRANSLATION
 // ========================================
@@ -789,6 +792,7 @@ const translateProductBadges = (dictionary) => {
     });
 };
 
+
 // ========================================
 // PRODUCT DESCRIPTION TRANSLATION
 // ========================================
@@ -805,6 +809,7 @@ const translateProductDescriptions = (language) => {
         }
     });
 };
+
 
 // ========================================
 // APPLY LANGUAGE
@@ -866,10 +871,10 @@ const applyLanguage = (language) => {
     });
 
     translateOrderStatuses(dictionary);
-translatePaymentMethods(dictionary);
-translateProductBadges(dictionary);
-translateProductDescriptions(selectedLanguage);
-    
+    translatePaymentMethods(dictionary);
+    translateProductBadges(dictionary);
+    translateProductDescriptions(selectedLanguage);
+
     const languageButton = document.getElementById('languageBtn');
 
     if (languageButton) {
@@ -1002,10 +1007,13 @@ document.querySelectorAll('img').forEach((img) => {
 const cart = document.getElementById('cart');
 
 if (cart) {
-    const currency = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD'
+    const numberFormat = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
+
+    const formatEGP = (value) =>
+        `${numberFormat.format(value)} ج.م`;
 
     let updateTimer;
     let updateInFlight = false;
@@ -1122,18 +1130,18 @@ if (cart) {
                 String(result.quantity);
 
             item.querySelector('[data-line-total]').textContent =
-                currency.format(result.lineTotal);
+                formatEGP(result.lineTotal);
 
             cart.querySelector('[data-subtotal]').textContent =
-                currency.format(result.subtotal);
+                formatEGP(result.subtotal);
 
             cart.querySelector('[data-shipping]').textContent =
                 result.shipping === 0
                     ? translate('free')
-                    : currency.format(result.shipping);
+                    : formatEGP(result.shipping);
 
             cart.querySelector('[data-total]').textContent =
-                currency.format(result.total);
+                formatEGP(result.total);
 
             cart.querySelector('[data-cart-items-count]').textContent =
                 result.cartQuantity;
@@ -1148,7 +1156,7 @@ if (cart) {
                 result.subtotal >= threshold
                     ? translate('freeShippingUnlocked')
                     : translate('addMoreForShipping', {
-                        amount: currency.format(
+                        amount: formatEGP(
                             threshold - result.subtotal
                         )
                     });
@@ -1315,4 +1323,4 @@ document.querySelectorAll('[data-password-toggle]')
                 ?.toggleAttribute('hidden', !showPassword);
         });
     });
-
+```
