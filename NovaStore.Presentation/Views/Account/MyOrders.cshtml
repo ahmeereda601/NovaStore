@@ -1,4 +1,3 @@
-
 @model List<NovaStore.DataAccess.Models.Order>
 
 @{
@@ -59,7 +58,10 @@
                             <span data-i18n="items">item(s)</span>
                         </span>
 
-                        <strong>@order.Total.ToString("N2") ج.م</strong>
+                        <strong>
+                            @order.Total.ToString("N2")
+                            <span data-i18n="currencyLabel">EGP</span>
+                        </strong>
                     </div>
 
                     <div class="order-products">
@@ -76,7 +78,10 @@
                                     </small>
                                 </span>
 
-                                <b>@((item.Price * item.Quantity).ToString("N2")) ج.م</b>
+                                <b>
+                                    @((item.Price * item.Quantity).ToString("N2"))
+                                    <span data-i18n="currencyLabel">EGP</span>
+                                </b>
                             </div>
                         }
                     </div>
