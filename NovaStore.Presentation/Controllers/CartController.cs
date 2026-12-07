@@ -129,4 +129,3 @@ public class CartController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
-```
