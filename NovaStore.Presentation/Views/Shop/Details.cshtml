@@ -67,19 +67,26 @@
                 }
             </div>
 
-            <div class="detail-prices">
-                <b>@product.Price.ToString("N2") ج.م</b>
+            
+<div class="detail-prices">
+    <b>
+        @product.Price.ToString("N2")
+        <span data-i18n="currencyLabel">EGP</span>
+    </b>
 
-                @if (product.OldPrice > product.Price)
-                {
-                    <del>@product.OldPrice.ToString("N2") ج.م</del>
+    @if (product.OldPrice > product.Price)
+    {
+        <del>
+            @product.OldPrice.ToString("N2")
+            <span data-i18n="currencyLabel">EGP</span>
+        </del>
 
-                    <span class="sale">
-                        <span data-i18n="save">SAVE</span>
-                        @Math.Round((product.OldPrice - product.Price) / product.OldPrice * 100)%
-                    </span>
-                }
-            </div>
+        <span class="sale">
+            <span data-i18n="save">SAVE</span>
+            @Math.Round((product.OldPrice - product.Price) / product.OldPrice * 100)%
+        </span>
+    }
+</div>
 
             <p class="detail-description"
                data-product-description
