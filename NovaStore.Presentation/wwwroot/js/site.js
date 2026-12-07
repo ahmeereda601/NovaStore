@@ -134,7 +134,7 @@ const translations = {
         priceHighLow: "Price: High to Low",
         nameAZ: "Name: A to Z",
         under200: "Under 2000 EGP",
-        over200: "2000 EGP and above",
+over200: "Over 2000 EGP",
         searchButton: "Search",
         noProductsFound: "No products found",
         tryAnotherSearch: "Try another search or adjust your filters.",
