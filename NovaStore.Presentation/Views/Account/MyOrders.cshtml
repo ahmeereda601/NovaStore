@@ -59,7 +59,7 @@
                             <span data-i18n="items">item(s)</span>
                         </span>
 
-                        <strong>$@order.Total.ToString("0.00")</strong>
+                        <strong>@order.Total.ToString("N2") ج.م</strong>
                     </div>
 
                     <div class="order-products">
@@ -76,7 +76,7 @@
                                     </small>
                                 </span>
 
-                                <b>$@((item.Price * item.Quantity).ToString("0.00"))</b>
+                                <b>@((item.Price * item.Quantity).ToString("N2")) ج.م</b>
                             </div>
                         }
                     </div>
