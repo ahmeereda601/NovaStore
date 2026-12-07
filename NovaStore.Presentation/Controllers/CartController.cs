@@ -1,3 +1,4 @@
+```csharp
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using NovaStore.DataAccess.Models;
@@ -66,7 +67,7 @@ public class CartController : Controller
 
         var lines = HttpContext.Session.Details(_store);
         var subtotal = lines.Sum(x => x.Total);
-        var shipping = subtotal >= 200 ? 0 : 15;
+        var shipping = subtotal >= 1500 ? 0 : 15;
 
         if (WantsJson())
         {
@@ -129,3 +130,4 @@ public class CartController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+```
