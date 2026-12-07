@@ -28,6 +28,7 @@ public class CheckoutController : Controller
 
         return View(new CheckoutInput());
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Index(CheckoutInput input)
@@ -63,7 +64,7 @@ public class CheckoutController : Controller
         }
 
         var sub = lines.Sum(x => x.Total);
-        var shipping = sub >= 200 ? 0 : 15;
+        var shipping = sub >= 1500 ? 0 : 15;
 
         var order = new Order
         {
@@ -84,6 +85,7 @@ public class CheckoutController : Controller
                 Image = x.Product.Image
             }).ToList()
         };
+
         _store.AddOrder(order);
 
         foreach (var line in lines)
@@ -98,6 +100,7 @@ public class CheckoutController : Controller
         }
 
         HttpContext.Session.SetCart(new Cart());
+
         var customerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (!string.IsNullOrEmpty(customerId))
             _store.SaveCart(customerId, new Cart());
@@ -108,9 +111,11 @@ public class CheckoutController : Controller
     private List<CartDisplay> CurrentLines()
     {
         var customerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         if (!string.IsNullOrEmpty(customerId))
         {
             var savedCart = _store.CartForUser(customerId);
+
             if (savedCart is not null)
             {
                 HttpContext.Session.SetCart(savedCart);
