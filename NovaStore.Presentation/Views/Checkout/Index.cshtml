@@ -1,4 +1,3 @@
-
 @model CheckoutInput
 
 @{
@@ -289,23 +288,42 @@
                     </small>
                 </span>
 
-                <b>@item.Total.ToString("N2") ج.م</b>
+                <b>
+                    @item.Total.ToString("N2")
+                    <span data-i18n="currencyLabel">EGP</span>
+                </b>
             </div>
         }
 
         <div>
             <span data-i18n="subtotal">Subtotal</span>
-            <b>@sub.ToString("N2") ج.م</b>
+            <b>
+                @sub.ToString("N2")
+                <span data-i18n="currencyLabel">EGP</span>
+            </b>
         </div>
 
         <div>
             <span data-i18n="shipping">Shipping</span>
-            <b>@(shipping == 0 ? "FREE" : shipping.ToString("N2") + " ج.م")</b>
+            <b>
+                @if (shipping == 0)
+                {
+                    <span data-i18n="free">FREE</span>
+                }
+                else
+                {
+                    @shipping.ToString("N2")
+                    <span data-i18n="currencyLabel">EGP</span>
+                }
+            </b>
         </div>
 
         <div class="summary-total">
             <span data-i18n="total">Total</span>
-            <b>@((sub + shipping).ToString("N2")) ج.م</b>
+            <b>
+                @((sub + shipping).ToString("N2"))
+                <span data-i18n="currencyLabel">EGP</span>
+            </b>
         </div>
 
     </aside>
