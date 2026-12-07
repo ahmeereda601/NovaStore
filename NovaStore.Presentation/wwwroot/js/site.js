@@ -1,4 +1,3 @@
-```javascript
 // ========================================
 // NOVASTORE - LANGUAGE & THEME SETTINGS
 // ========================================
@@ -14,7 +13,7 @@ const translations = {
         register: "Register",
         logout: "Log out",
         favorites: "Favorites",
-        announcement: "Free shipping on orders over 1500 EGP",
+        announcement: "Free shipping on orders of 1500 EGP or more",
         footerDescription: "Thoughtful essentials for everyday living.",
         explore: "Explore",
         allProducts: "All Products",
@@ -59,7 +58,7 @@ const translations = {
         scrollToExplore: "SCROLL TO EXPLORE ↓",
         thoughtfullyCurated: "Thoughtfully curated",
         onlyThingsWeLove: "Only the things we truly love",
-        freeShippingBenefit: "Free shipping over 1500 EGP",
+        freeShippingBenefit: "Free shipping on orders of 1500 EGP or more",
         deliveredDoorstep: "Delivered to your doorstep",
         madeForLifestyle: "Made for your lifestyle",
         qualityYouCanCount: "Quality you can count on",
@@ -117,7 +116,7 @@ const translations = {
         editProduct: "Edit product",
         backToDashboard: "Back to dashboard",
         perkQuality: "✧ Carefully curated quality",
-        perkShipping: "↗ Free shipping over 1500 EGP",
+        perkShipping: "↗ Free shipping on orders of 1500 EGP or more",
         perkEveryday: "♡ Made for everyday living",
 
         // Shop
@@ -126,7 +125,7 @@ const translations = {
         shopDescription: "Explore thoughtful essentials made for everyday living.",
         categories: "Categories",
         filterNote: "Find exactly what you're looking for.",
-        freeShippingNote: "Free shipping on orders over 1500 EGP.",
+        freeShippingNote: "Free shipping on orders of 1500 EGP or more.",
         searchCollection: "Search the collection...",
         sortProducts: "Sort products",
         featured: "Featured",
@@ -322,7 +321,7 @@ const translations = {
         register: "إنشاء حساب",
         logout: "تسجيل الخروج",
         favorites: "المفضلة",
-        announcement: "شحن مجاني للطلبات التي تزيد عن 1500 جنيه",
+        announcement: "شحن مجاني للطلبات بقيمة 1500 جنيه أو أكثر",
         footerDescription: "منتجات مختارة بعناية لتناسب حياتك اليومية.",
         explore: "استكشف",
         allProducts: "كل المنتجات",
@@ -367,7 +366,7 @@ const translations = {
         scrollToExplore: "مرر لاكتشاف المزيد ↓",
         thoughtfullyCurated: "اختيارات منتقاة بعناية",
         onlyThingsWeLove: "فقط المنتجات التي نحبها حقًا",
-        freeShippingBenefit: "شحن مجاني للطلبات فوق 1500 جنيه",
+        freeShippingBenefit: "شحن مجاني للطلبات بقيمة 1500 جنيه أو أكثر",
         deliveredDoorstep: "يصل إلى باب منزلك",
         madeForLifestyle: "مصمم ليناسب أسلوب حياتك",
         qualityYouCanCount: "جودة يمكنك الاعتماد عليها",
@@ -425,7 +424,7 @@ const translations = {
         editProduct: "تعديل المنتج",
         backToDashboard: "العودة إلى لوحة التحكم",
         perkQuality: "✧ جودة مختارة بعناية",
-        perkShipping: "↗ شحن مجاني للطلبات فوق 1500 جنيه",
+        perkShipping: "↗ شحن مجاني للطلبات بقيمة 1500 جنيه أو أكثر",
         perkEveryday: "♡ مصمم ليناسب حياتك اليومية",
 
         // Shop
@@ -434,7 +433,7 @@ const translations = {
         shopDescription: "اكتشف منتجات مختارة بعناية لتناسب حياتك اليومية.",
         categories: "الأقسام",
         filterNote: "اعثر على ما تبحث عنه بسهولة.",
-        freeShippingNote: "شحن مجاني للطلبات التي تزيد عن 1500 جنيه.",
+        freeShippingNote: "شحن مجاني للطلبات بقيمة 1500 جنيه أو أكثر.",
         searchCollection: "ابحث في المنتجات...",
         sortProducts: "ترتيب المنتجات",
         featured: "مميز",
@@ -1323,4 +1322,3 @@ document.querySelectorAll('[data-password-toggle]')
                 ?.toggleAttribute('hidden', !showPassword);
         });
     });
-```
