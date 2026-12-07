@@ -1,10 +1,11 @@
+
 @model CheckoutInput
 
 @{
     ViewData["Title"] = "Checkout";
     var lines = (List<CartDisplay>)ViewBag.Lines;
     var sub = lines.Sum(x => x.Total);
-    var shipping = sub >= 200 ? 0 : 15;
+    var shipping = sub >= 1500 ? 0 : 15;
 }
 
 <style>
@@ -288,23 +289,23 @@
                     </small>
                 </span>
 
-                <b>$@item.Total.ToString("0.00")</b>
+                <b>@item.Total.ToString("N2") ج.م</b>
             </div>
         }
 
         <div>
             <span data-i18n="subtotal">Subtotal</span>
-            <b>$@sub.ToString("0.00")</b>
+            <b>@sub.ToString("N2") ج.م</b>
         </div>
 
         <div>
             <span data-i18n="shipping">Shipping</span>
-            <b>@(shipping == 0 ? "FREE" : "$" + shipping.ToString("0.00"))</b>
+            <b>@(shipping == 0 ? "FREE" : shipping.ToString("N2") + " ج.م")</b>
         </div>
 
         <div class="summary-total">
             <span data-i18n="total">Total</span>
-            <b>$@((sub + shipping).ToString("0.00"))</b>
+            <b>@((sub + shipping).ToString("N2")) ج.م</b>
         </div>
 
     </aside>
