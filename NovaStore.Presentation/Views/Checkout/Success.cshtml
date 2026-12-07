@@ -53,17 +53,17 @@
 
         <div>
             <span data-i18n="subtotal">Subtotal</span>
-            <b>$@Model.Subtotal.ToString("0.00")</b>
+            <b>@Model.Subtotal.ToString("N2") ج.م</b>
         </div>
 
         <div>
             <span data-i18n="shipping">Shipping</span>
-            <b>@(Model.Shipping == 0 ? "FREE" : "$" + Model.Shipping.ToString("0.00"))</b>
+            <b>@(Model.Shipping == 0 ? "FREE" : Model.Shipping.ToString("N2") + " ج.م")</b>
         </div>
 
         <div>
             <span data-i18n="orderTotal">Order total</span>
-            <b>$@Model.Total.ToString("0.00")</b>
+            <b>@Model.Total.ToString("N2") ج.م</b>
         </div>
 
         <div>
