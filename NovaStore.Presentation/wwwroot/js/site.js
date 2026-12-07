@@ -1011,9 +1011,9 @@ if (cart) {
         maximumFractionDigits: 2
     });
 
-    const formatEGP = (value) =>
-        `${numberFormat.format(value)} ج.م`;
-
+  const formatEGP = (value) =>
+    `${numberFormat.format(value)} ${currentLanguage() === 'ar' ? 'ج.م' : 'EGP'}`;
+    
     let updateTimer;
     let updateInFlight = false;
 
