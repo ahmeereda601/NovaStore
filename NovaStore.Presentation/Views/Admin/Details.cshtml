@@ -1,3 +1,4 @@
+```cshtml
 @model Product
 
 @{
@@ -29,7 +30,8 @@
 
             <p>
                 <span data-i18n="price">Price:</span>
-                @Model.Price.ToString("N2") ج.م
+                @Model.Price.ToString("N2")
+                <span data-i18n="currencyLabel">EGP</span>
             </p>
 
             <p>
@@ -52,3 +54,4 @@
         </div>
     </div>
 </div>
+```
