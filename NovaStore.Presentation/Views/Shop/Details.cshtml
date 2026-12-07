@@ -1,4 +1,3 @@
-
 @model ProductDetailsViewModel
 
 @{
@@ -69,11 +68,11 @@
             </div>
 
             <div class="detail-prices">
-                <b>$@product.Price.ToString("0.00")</b>
+                <b>@product.Price.ToString("N2") ج.م</b>
 
                 @if (product.OldPrice > product.Price)
                 {
-                    <del>$@product.OldPrice.ToString("0.00")</del>
+                    <del>@product.OldPrice.ToString("N2") ج.م</del>
 
                     <span class="sale">
                         <span data-i18n="save">SAVE</span>
@@ -129,7 +128,6 @@
                 </div>
             </form>
 
-            <!-- FAVORITE BUTTON -->
             <form asp-controller="Shop"
                   asp-action="@(isFavorite ? "RemoveFavorite" : "AddFavorite")"
                   method="post"
@@ -161,13 +159,12 @@
 
             <div class="detail-perks">
                 <div data-i18n="perkQuality">✧ Carefully curated quality</div>
-                <div data-i18n="perkShipping">↗ Free shipping over $200</div>
+                <div data-i18n="perkShipping">↗ Free shipping over 1500 EGP</div>
                 <div data-i18n="perkEveryday">♡ Made for everyday living</div>
             </div>
 
         </div>
     </div>
-
 
     <!-- REVIEWS SECTION -->
     <section class="section reviews-section" id="reviews">
@@ -220,12 +217,10 @@
             </div>
         </div>
 
-
         @if (TempData["ReviewError"] is string reviewError)
         {
             <p class="validation">@reviewError</p>
         }
-
 
         @if (Model.IsAuthenticated && !Model.HasReviewed)
         {
@@ -304,14 +299,12 @@
             </p>
         }
 
-
         @if (Model.Reviews.Count == 0)
         {
             <p data-i18n="noReviewsFirst">
                 No reviews yet. Be the first to review this product.
             </p>
         }
-
 
         @foreach (var review in Model.Reviews)
         {
@@ -371,7 +364,6 @@
         }
 
     </section>
-
 
     <!-- RELATED PRODUCTS -->
     @if (related.Count > 0)
