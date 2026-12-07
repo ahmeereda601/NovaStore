@@ -40,10 +40,10 @@
         <div class="filter-note">
             <span data-i18n="filterNote">✳ Good things, great prices.</span>
             <br />
-           <span>
-    <span data-i18n="freeShippingNote">Free shipping on orders 1500+</span>
-    <span data-i18n="currencyLabel">EGP</span>
-</span>
+            <span>
+                <span data-i18n="freeShippingNote">Free shipping on orders 1500+</span>
+                <span data-i18n="currencyLabel">EGP</span>
+            </span>
         </div>
     </aside>
 
@@ -83,12 +83,16 @@
                     Name A–Z
                 </option>
 
-<option value="under" selected="@(ViewBag.Sort == "under")" data-i18n="under200">
-    Under 2000
-</option>
+                <option value="under" selected="@(ViewBag.Sort == "under")" data-i18n="under200">
+                    Under 2000
+                </option>
+
                 <option value="over" selected="@(ViewBag.Sort == "over")" data-i18n="over200">
-    Over 2000
-</option>
+                    Over 2000
+                </option>
+
+            </select>
+
             <button type="submit"
                     class="btn btn-dark search-btn"
                     data-i18n="searchButton">
