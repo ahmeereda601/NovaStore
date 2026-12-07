@@ -1175,15 +1175,15 @@ if (cart) {
             );
 
             const threshold = Number(cart.dataset.shippingThreshold);
+const shippingMessage = cart.querySelector('[data-shipping-message]');
 
-            cart.querySelector('[data-shipping-message]').textContent =
-                result.subtotal >= threshold
-                    ? translate('freeShippingUnlocked')
-                    : translate('addMoreForShipping', {
-                        amount: formatEGP(
-                            threshold - result.subtotal
-                        )
-                    });
+shippingMessage.dataset.subtotal = String(result.subtotal);
+
+shippingMessage.textContent = result.subtotal >= threshold
+    ? translate('freeShippingUnlocked')
+    : translate('addMoreForShipping', {
+        amount: formatEGP(threshold - result.subtotal)
+    });
 
             status.textContent = hasNewerInput
                 ? translate('savingQuantity')
