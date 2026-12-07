@@ -1,4 +1,3 @@
-```csharp
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using NovaStore.DataAccess.Models;
@@ -130,4 +129,3 @@ public class CartController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
-```

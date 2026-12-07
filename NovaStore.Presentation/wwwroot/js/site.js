@@ -871,10 +871,33 @@ const applyLanguage = (language) => {
         }
     });
 
-    translateOrderStatuses(dictionary);
-    translatePaymentMethods(dictionary);
-    translateProductBadges(dictionary);
-    translateProductDescriptions(selectedLanguage);
+   translateOrderStatuses(dictionary);
+translatePaymentMethods(dictionary);
+translateProductBadges(dictionary);
+translateProductDescriptions(selectedLanguage);
+
+// Update cart shipping message when the language changes
+const cartElement = document.getElementById('cart');
+const shippingMessage = cartElement?.querySelector('[data-shipping-message]');
+
+if (cartElement && shippingMessage) {
+    const subtotal = Number(shippingMessage.dataset.subtotal ?? 0);
+  const threshold = Number(cartElement.dataset.shippingThreshold ?? 1500);
+
+const formattedAmount =
+    new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(Math.max(0, threshold - subtotal)) +
+    (selectedLanguage === 'ar' ? ' ج.م' : ' EGP');
+
+shippingMessage.textContent = subtotal >= threshold
+    ? dictionary.freeShippingUnlocked
+    : dictionary.addMoreForShipping.replaceAll(
+        '{amount}',
+        formattedAmount
+    );
+}
 
     const languageButton = document.getElementById('languageBtn');
 
@@ -1152,15 +1175,15 @@ if (cart) {
             );
 
             const threshold = Number(cart.dataset.shippingThreshold);
+const shippingMessage = cart.querySelector('[data-shipping-message]');
 
-            cart.querySelector('[data-shipping-message]').textContent =
-                result.subtotal >= threshold
-                    ? translate('freeShippingUnlocked')
-                    : translate('addMoreForShipping', {
-                        amount: formatEGP(
-                            threshold - result.subtotal
-                        )
-                    });
+shippingMessage.dataset.subtotal = String(result.subtotal);
+
+shippingMessage.textContent = result.subtotal >= threshold
+    ? translate('freeShippingUnlocked')
+    : translate('addMoreForShipping', {
+        amount: formatEGP(threshold - result.subtotal)
+    });
 
             status.textContent = hasNewerInput
                 ? translate('savingQuantity')
