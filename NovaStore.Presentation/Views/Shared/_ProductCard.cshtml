@@ -1,4 +1,3 @@
-
 @model Product
 
 @{
@@ -73,11 +72,11 @@
 
     <div class="product-bottom">
         <div class="prices">
-            <b>$@Model.Price.ToString("0.00")</b>
+            <b>@Model.Price.ToString("N2") ج.م</b>
 
             @if (Model.OldPrice > Model.Price)
             {
-                <del>$@Model.OldPrice.ToString("0.00")</del>
+                <del>@Model.OldPrice.ToString("N2") ج.م</del>
             }
         </div>
 
