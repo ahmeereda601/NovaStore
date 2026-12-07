@@ -1,4 +1,3 @@
-
 @model Product
 
 @{
@@ -30,7 +29,7 @@
 
             <p>
                 <span data-i18n="price">Price:</span>
-                $@Model.Price.ToString("0.00")
+                @Model.Price.ToString("N2") ج.م
             </p>
 
             <p>
